@@ -69,7 +69,7 @@ enum StatistikBlocks {
     static func comparable(_ other: DateInterval, to main: DateInterval, now: Date = Date(), calendar: Calendar = .current) -> DateInterval {
         guard main.contains(now) else { return other }
         let days = (calendar.dateComponents([.day], from: calendar.startOfDay(for: main.start), to: calendar.startOfDay(for: now)).day ?? 0) + 1
-        guard let end = calendar.date(byAdding: .day, value: days, to: calendar.startOfDay(for: other.start)) else { return other }
+        guard let end = calendar.date(byAdding: .day, value: days, to: other.start) else { return other }
         return DateInterval(start: other.start, end: min(end, other.end))
     }
 
