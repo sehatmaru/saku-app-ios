@@ -110,13 +110,29 @@ final class DraftStore: ObservableObject {
 
     // MARK: Reference data
 
+    /// A draft made in one workspace and opened after switching points at wallets and categories that do not exist here
+    /// (the server would refuse them). Those picks are cleared so the person chooses again (Backlog 20, A7 "draf pilih ulang").
+    func dropChoicesNotHere() {
+        let accountIds = Set(accounts.map(\.id)), categoryIds = Set(categories.map(\.id))
+        var changed = false
+        for index in drafts.indices {
+            if let id = drafts[index].accountId, !accountIds.contains(id) { drafts[index].accountId = nil; changed = true }
+            if let id = drafts[index].counterpartyAccountId, !accountIds.contains(id) { drafts[index].counterpartyAccountId = nil; changed = true }
+            if let id = drafts[index].categoryId, !categoryIds.contains(id) { drafts[index].categoryId = nil; changed = true }
+        }
+        if changed { persist() }
+    }
+
     /// Reloads wallets, categories and recent transactions; keeps the old ones when offline.
     func refreshReferenceData(userId: String) async {
         async let accountsTask = SupabaseRepository.shared.fetchAccounts(userId: userId)
         async let categoriesTask = SupabaseRepository.shared.fetchCategories()
         async let transactionsTask = TransactionStore.shared.fetchAll(userId: userId)
-        if let fetched = try? await accountsTask { accounts = fetched }
-        if let fetched = try? await categoriesTask { categories = fetched }
+        let fetchedAccounts = try? await accountsTask
+        let fetchedCategories = try? await categoriesTask
+        if let fetchedAccounts { accounts = fetchedAccounts }
+        if let fetchedCategories { categories = fetchedCategories }
+        if fetchedAccounts != nil, fetchedCategories != nil { dropChoicesNotHere() }
         if let fetched = try? await transactionsTask { recent = fetched }
         // Installments and registered bills, read only for the "already recorded" match (Enhancement 3).
         let cardIds = accounts.filter(\.isCreditCard).map(\.id)
