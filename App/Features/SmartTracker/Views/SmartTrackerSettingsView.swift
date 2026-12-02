@@ -80,17 +80,17 @@ struct SmartTrackerSettingsView: View {
         .padding(.bottom, 12)
     }
 
-    /// One menu row to the page that explains how data is processed.
+    /// One menu row that opens the privacy policy on the Saku site.
     private var privacyRow: some View {
-        NavigationLink(destination: SmartTrackerPrivacyPage().detailPage()) {
+        Link(destination: LegalLinks.privacy) {
             HStack(spacing: 14) {
                 Image(systemName: "lock.shield").font(.system(size: 20)).foregroundStyle(Color.appTextSecondary).frame(width: 24)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Cara data diproses")).font(.app(17)).foregroundStyle(Color.appText)
+                    Text(L("Kebijakan Privasi")).font(.app(17)).foregroundStyle(Color.appText)
                     Text(L("Apa yang dikirim, dibuang, dan disimpan")).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary)
                 }
                 Spacer(minLength: 8)
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
+                Image(systemName: "arrow.up.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
                     .frame(minHeight: 44)
             }
             .padding(.horizontal, 24).padding(.vertical, 12).frame(minHeight: 64).contentShape(Rectangle())
@@ -144,7 +144,7 @@ struct SmartTrackerSettingsView: View {
                     Text(verbatim: "Plus").font(.app(11, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
                         .padding(.horizontal, 8).padding(.vertical, 2).background(Color.appPrimary.opacity(0.12), in: Capsule())
                 }
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
+                Image(systemName: "arrow.up.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
                     .frame(minHeight: 44)
             }
             .padding(.horizontal, 24).padding(.vertical, 12).frame(minHeight: 64).contentShape(Rectangle())

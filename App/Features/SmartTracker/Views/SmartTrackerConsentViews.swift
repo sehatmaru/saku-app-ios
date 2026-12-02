@@ -21,49 +21,6 @@ enum SmartWay: CaseIterable {
     }
 }
 
-/// Profil › Smart Tracker › Cara data diproses, as a page of its own: the same section labels and rows as the Smart Tracker settings.
-struct SmartTrackerPrivacyPage: View {
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                section(L("Dikirim"))
-                row("arrow.up.right", L("Apa yang dikirim"), L("Teks, nama dompet, dan nama kategorimu, hanya saat AI menyala, ke Anthropic (penyedia AI Claude) di Amerika Serikat. Tidak dipakai melatih model."))
-                row("mic", L("Suara"), L("Dikenali oleh pengenalan suara Apple. Saku hanya mengirim teksnya."))
-                row("lock", L("Apa yang dibuang di perangkat"), L("Nomor panjang, kode OTP, dan gambar mentah tidak ikut dikirim."))
-                section(L("Disimpan"))
-                row("tray", L("Apa yang disimpan"), L("Transaksi yang kamu simpan dan jatah AI (selama AI menyala)."))
-                row("doc.text", L("Teks asli dan gambar"), L("Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Saku tidak menyimpan kalimatnya; Anthropic menyimpannya paling lama 30 hari untuk keamanan."))
-                section(L("Hapus"))
-                row("trash", L("Cara menghapus"), L("Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari."))
-            }
-            .padding(.top, 8).padding(.bottom, 40)
-        }
-        .scrollIndicators(.hidden)
-        .background(Color.appBackground)
-        .navigationTitle(L("Cara data diproses"))
-        .navigationBarTitleDisplayMode(.inline)
-        .hidesSmartButton()
-    }
-
-    private func section(_ text: String) -> some View {
-        Text(text).font(.app(13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
-            .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 2)
-    }
-
-    private func row(_ icon: String, _ title: String, _ detail: String) -> some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: icon).font(.system(size: 20)).foregroundStyle(Color.appTextSecondary).frame(width: 24).padding(.top, 2)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(title).font(.app(17)).foregroundStyle(Color.appText)
-                Text(detail).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 24).padding(.vertical, 12).frame(minHeight: 64, alignment: .top)
-        .accessibilityElement(children: .combine)
-    }
-}
-
 struct FlowLayout: Layout {
     var spacing: CGFloat = 6
 
