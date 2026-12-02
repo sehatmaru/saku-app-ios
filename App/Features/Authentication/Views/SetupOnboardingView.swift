@@ -197,21 +197,18 @@ struct SetupOnboardingView: View {
             case 5:
                 PrimaryButton(title: L("Lanjut")) { move(to: 6) }
             case 6:
-                PrimaryButton(title: L("Lanjut")) { move(to: 7) }
-                skipButton
+                SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati semua"),
+                                 onPrimary: { move(to: 7) }, onSecondary: { finish() })
             case 7:
                 if isGuest {
-                    PrimaryButton(title: L("Mulai pakai Saku")) { finish() }
+                    SmartSheetFooter(primary: L("Mulai pakai Saku"), onPrimary: { finish() })
                 } else {
-                    PrimaryButton(title: L("Lanjut")) { move(to: 8) }
+                    SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati semua"),
+                                     onPrimary: { move(to: 8) }, onSecondary: { finish() })
                 }
-                if !isGuest { skipButton }
             default:
-                PrimaryButton(title: L("Coba 7 hari"), isLoading: buyingPlus) { joinPlus() }
-                Button { finish() } label: {
-                    Text("Nanti saja").font(.app(17, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
-                        .frame(maxWidth: .infinity).frame(height: 48)
-                }
+                SmartSheetFooter(primary: L("Coba 7 hari"), isBusy: buyingPlus, secondary: L("Nanti saja"),
+                                 onPrimary: { joinPlus() }, onSecondary: { finish() })
             }
         }
         .padding(.horizontal, 24)
@@ -223,14 +220,6 @@ struct SetupOnboardingView: View {
                 .frame(height: 32)
                 .offset(y: -32)
                 .allowsHitTesting(false)
-        }
-    }
-
-    /// Steps 6 to 8 are all optional: this saves the setup as it stands.
-    private var skipButton: some View {
-        Button { finish() } label: {
-            Text("Lewati semua").font(.app(15, weight: .medium)).foregroundStyle(Color.appTextSecondary)
-                .frame(maxWidth: .infinity).frame(height: 40)
         }
     }
 
