@@ -2793,12 +2793,12 @@
         }
       }
     },
-    "Akun tamu hanya ada di iPhone ini. Jika keluar atau app dihapus, datanya tidak bisa dibuka lagi.": {
+    "Akun tamu tidak punya email atau kata sandi. Jika keluar atau app dihapus, datanya tidak bisa dibuka lagi dan dihapus setelah 90 hari tidak dibuka.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A guest account lives only on this iPhone. If you sign out or delete the app, its data can't be opened again."
+            "value": "A guest account has no email or password. If you sign out or delete the app, the data cannot be opened again and is deleted after 90 days without opening."
           }
         }
       }
@@ -5249,6 +5249,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not available on your iOS yet"
+          }
+        }
+      }
+    },
+    "Belum tertaut ke akun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not linked to an account"
           }
         }
       }
@@ -8013,16 +8023,6 @@
         }
       }
     },
-    "Data hanya di perangkat ini": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Data stays on this device only"
-          }
-        }
-      }
-    },
     "Data mentah untuk diolah sendiri": {
       "localizations": {
         "en": {
@@ -8043,22 +8043,22 @@
         }
       }
     },
-    "Data tamu di iPhone ini tidak akan ikut dan tidak bisa dipulihkan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The guest data on this iPhone won't come along and can't be recovered."
-          }
-        }
-      }
-    },
     "Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Guest data is deleted if Saku is not opened for 90 days. Link your account to keep your data safe."
+          }
+        }
+      }
+    },
+    "Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This guest data does not move with you and is deleted after 30 days. It cannot be recovered."
           }
         }
       }
@@ -8153,12 +8153,12 @@
         }
       }
     },
-    "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu di iPhone ini tidak ikut).": {
+    "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your data here will be saved to this account. If this Google/Apple account already has a Saku account, you'll be asked whether to switch to it (the guest data on this iPhone won't come along)."
+            "value": "Your data here will be saved to this account. If this Google/Apple account already has a Saku account, you'll be asked whether to switch to it (this guest data won't come along)."
           }
         }
       }
@@ -12823,12 +12823,12 @@
         }
       }
     },
-    "Kamu masuk sebagai tamu. Setelah keluar, data di akun tamu ini tidak bisa dibuka lagi.": {
+    "Kamu masuk sebagai tamu. Setelah keluar, data akun tamu ini tidak bisa dibuka lagi dan dihapus setelah 90 hari.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You're signed in as a guest. After signing out, this guest account's data can't be opened again."
+            "value": "You are signed in as a guest. After signing out, this guest account's data cannot be opened again and is deleted after 90 days."
           }
         }
       }
@@ -14583,12 +14583,12 @@
         }
       }
     },
-    "Koneksi terputus. Datamu masih aman di iPhone ini. Coba lagi sebentar lagi.": {
+    "Koneksi terputus. Datamu masih aman. Coba lagi sebentar lagi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The connection dropped. Your data is still safe on this iPhone. Try again in a moment."
+            "value": "Connection lost. Your data is still safe. Try again in a moment."
           }
         }
       }
@@ -27795,12 +27795,12 @@
         }
       }
     },
-    "Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman di iPhone ini.": {
+    "Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verify this Google account's email first, then try again. Your data is still safe on this iPhone."
+            "value": "Verify the email of this Google account first, then try again. Your data is still safe."
           }
         }
       }

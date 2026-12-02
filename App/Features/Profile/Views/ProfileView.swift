@@ -156,7 +156,7 @@ struct ProfileView: View {
             .confirmDialog(isPresented: $showLogoutAlert, icon: "rectangle.portrait.and.arrow.right", destructive: true,
                            title: L("Keluar dari Saku?"),
                            message: authViewModel.currentUser?.isGuest == true
-                               ? L("Kamu masuk sebagai tamu. Setelah keluar, data di akun tamu ini tidak bisa dibuka lagi.")
+                               ? L("Kamu masuk sebagai tamu. Setelah keluar, data akun tamu ini tidak bisa dibuka lagi dan dihapus setelah 90 hari.")
                                : L("Kamu akan keluar. Datamu tetap tersimpan."),
                            confirmTitle: L("Keluar")) { showLogoutAlert = false; authViewModel.logout() }
         }
@@ -175,7 +175,7 @@ struct ProfileView: View {
                     .font(.app(20, weight: .semibold))
                     .tracking(-0.2)
                     .foregroundStyle(Color.appText)
-                Text(isGuest ? L("Data hanya di perangkat ini") : authViewModel.currentUser?.email ?? "")
+                Text(isGuest ? L("Belum tertaut ke akun") : authViewModel.currentUser?.email ?? "")
                     .font(.app(14))
                     .foregroundStyle(Color.appTextSecondary)
                 if !isGuest {

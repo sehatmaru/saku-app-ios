@@ -24,7 +24,7 @@ enum GuestLinkStep: Equatable {
     case emailUnverified
     /// "Akun Google ini sudah terdaftar. Mau beralih ke akun itu?"
     case askSwitch
-    /// "Data tamu di iPhone ini tidak akan ikut dan tidak bisa dipulihkan."
+    /// "Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan."
     case confirmSwitch
     case working(String)
     case failed(String)
@@ -460,7 +460,7 @@ final class AuthViewModel: ObservableObject {
             } catch let error as NSError where error.domain == kGIDSignInErrorDomain && error.code == GIDSignInError.canceled.rawValue {
                 guestLinkStep = .none
             } catch {
-                guestLinkStep = .failed(L("Koneksi terputus. Datamu masih aman di iPhone ini. Coba lagi sebentar lagi."))
+                guestLinkStep = .failed(L("Koneksi terputus. Datamu masih aman. Coba lagi sebentar lagi."))
             }
         }
     }

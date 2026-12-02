@@ -149,7 +149,7 @@ struct SetupNameStep: View {
     private var guestNote: some View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: "iphone").font(.system(size: 20)).foregroundStyle(Color.appTextSecondary)
-            Text("Akun tamu hanya ada di iPhone ini. Jika keluar atau app dihapus, datanya tidak bisa dibuka lagi.")
+            Text("Akun tamu tidak punya email atau kata sandi. Jika keluar atau app dihapus, datanya tidak bisa dibuka lagi dan dihapus setelah 90 hari tidak dibuka.")
                 .font(.app(14)).lineSpacing(3).foregroundStyle(Color.appBody)
                 .fixedSize(horizontal: false, vertical: true)
         }

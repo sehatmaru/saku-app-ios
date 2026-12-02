@@ -259,7 +259,7 @@ struct GuestLinkSheet: View {
             badge("icloud.and.arrow.up", tint: .appPrimary, fill: Color.appPrimary.opacity(0.12))
             Text("Simpan datamu ke akun ini?").font(.app(22, weight: .semibold)).lineSpacing(2).padding(.top, 16)
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu di iPhone ini tidak ikut).")
+            Text("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).")
                 .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
                 .fixedSize(horizontal: false, vertical: true)
             Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
@@ -274,7 +274,7 @@ struct GuestLinkSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             badge("envelope", tint: .appTextSecondary, fill: Color.appFill)
             Text("Email belum terverifikasi").font(.app(22, weight: .semibold)).padding(.top, 16)
-            Text("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman di iPhone ini.")
+            Text("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman.")
                 .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
                 .fixedSize(horizontal: false, vertical: true)
             primary(L("Coba lagi")) { authViewModel.retryLink() }.padding(.top, 28)
@@ -315,7 +315,7 @@ struct GuestLinkSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             badge("exclamationmark.triangle", tint: .appError, fill: Color(light: 0xFDECEC, dark: 0x3A1D1F))
             Text("Sebelum beralih").font(.app(22, weight: .semibold)).padding(.top, 16)
-            Text("Data tamu di iPhone ini tidak akan ikut dan tidak bisa dipulihkan.")
+            Text("Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan.")
                 .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
                 .fixedSize(horizontal: false, vertical: true)
             if let summary = authViewModel.switchSummary { chips(summary).padding(.top, 16) }
