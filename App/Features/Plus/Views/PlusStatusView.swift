@@ -128,10 +128,11 @@ struct PlusStatusView: View {
         case .trial:
             big = "\(left)"; unit = L("hari lagi"); tag = nil
             let trialPlan = plus.entitlement.plan
-            caption = L("Ditagih %@ · %@ per %@", until, PlusPricing.price(trialPlan), trialPlan == .monthly ? L("bulan") : L("tahun"))
+            caption = PlusPricing.price(trialPlan).map { L("Ditagih %@ · %@ per %@", until, $0, trialPlan == .monthly ? L("bulan") : L("tahun")) }
+                ?? L("Ditagih %@ sesuai harga di App Store", until)
         case .active:
             let monthly = plus.entitlement.plan == .monthly
-            big = PlusPricing.price(monthly ? .monthly : .yearly); unit = monthly ? L("per bulan") : L("per tahun"); tag = L("Aktif")
+            big = PlusPricing.price(monthly ? .monthly : .yearly) ?? "–"; unit = monthly ? L("per bulan") : L("per tahun"); tag = L("Aktif")
 
             caption = L("Ditagih berikutnya %@", until)
         case .grace:

@@ -61,17 +61,10 @@ enum LegalLinks {
     static var privacy: URL { URL(string: base + (english ? "/en/privacy" : "/privasi"))! }
 }
 
-/// Sample prices until the App Store products exist (Epic 11 US3). Not final.
+/// Prices come from the App Store only. nil until the products loaded: nothing here is ever a sample number.
 enum PlusPricing {
-    static let yearly = "Rp149.000"
-    static let yearlyStrike = "Rp228.000"
-    static let yearlyPerMonth = "Rp12.417"
-    static let monthly = "Rp19.000"
-    static let launchUntil = "31 Okt 2026"
-
-    /// The App Store's price for a plan when the products loaded, else the sample.
-    @MainActor static func price(_ plan: PlusPlan) -> String {
-        PlusPurchases.shared.products[plan]?.displayPrice ?? (plan == .monthly ? monthly : yearly)
+    @MainActor static func price(_ plan: PlusPlan) -> String? {
+        PlusPurchases.shared.products[plan]?.displayPrice
     }
 }
 
@@ -91,14 +84,24 @@ struct PlusPaywallView: View {
     @ObservedObject private var purchases = PlusPurchases.shared
     @State private var restoring = false
 
-    /// The App Store's own price when the products loaded; the sample prices until then (US3).
-    private var yearlyPrice: String { purchases.products[.yearly]?.displayPrice ?? PlusPricing.yearly }
-    private var monthlyPrice: String { purchases.products[.monthly]?.displayPrice ?? PlusPricing.monthly }
-    private var yearlyPerMonth: String {
-        guard let p = purchases.products[.yearly] else { return PlusPricing.yearlyPerMonth }
+    /// The App Store's own prices. nil while the products have not loaded.
+    private var yearlyPrice: String? { purchases.products[.yearly]?.displayPrice }
+    private var monthlyPrice: String? { purchases.products[.monthly]?.displayPrice }
+    private var chosenPrice: String? { yearly ? yearlyPrice : monthlyPrice }
+    private var yearlyPerMonth: String? {
+        guard let p = purchases.products[.yearly] else { return nil }
         return (p.price / 12).formatted(p.priceFormatStyle)
     }
-    private var price: String { yearly ? "\(yearlyPrice)/\(L("tahun"))" : "\(monthlyPrice)/\(L("bulan"))" }
+    /// Twelve monthly payments, for the struck-through comparison. Only when both plans loaded and yearly really is cheaper.
+    private var twelveMonths: String? {
+        guard let m = purchases.products[.monthly], let y = purchases.products[.yearly], m.price * 12 > y.price else { return nil }
+        return (m.price * 12).formatted(m.priceFormatStyle)
+    }
+    /// "Gratis 7 hari, lalu ..." with the price when it is known.
+    private var trialLine: String {
+        guard let chosenPrice else { return L("Gratis 7 hari, lalu sesuai harga di App Store. Batalkan kapan saja.") }
+        return L("Gratis 7 hari, lalu %@. Batalkan kapan saja.", "\(chosenPrice)/\(yearly ? L("tahun") : L("bulan"))")
+    }
 
     var body: some View {
         withPurchaseUI(asPage ? AnyView(pageBody) : AnyView(sheetBody))
@@ -137,7 +140,7 @@ struct PlusPaywallView: View {
             VStack(alignment: .leading, spacing: 0) {
                 planSwitch
                 priceBlock.padding(.top, 20)
-                Text(L("Gratis 7 hari, lalu %@. Batalkan kapan saja.", price))
+                Text(trialLine)
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
             }
             .stEnter(2)
@@ -154,12 +157,20 @@ struct PlusPaywallView: View {
         .presentationDetents([.medium, .large])
     }
 
-    /// Auto-renewal terms, the launch-price line, and the links the App Store asks for.
+    private var renewalPhrase: String {
+        switch (yearly, chosenPrice) {
+        case (true, let p?): L("setiap tahun sebesar %@", p)
+        case (false, let p?): L("setiap bulan sebesar %@", p)
+        case (true, nil): L("setiap tahun")
+        case (false, nil): L("setiap bulan")
+        }
+    }
+
+    /// Auto-renewal terms and the links the App Store asks for.
     private var legalBlock: some View {
         VStack(spacing: 0) {
-            Text(L("Harga peluncuran sampai %@", PlusPricing.launchUntil) + ". "
-                 + L("Langganan diperpanjang otomatis %@ kecuali dimatikan minimal 24 jam sebelum periode berakhir. Pembayaran ditagih ke Apple ID. Kelola atau batalkan di Pengaturan App Store.",
-                   yearly ? L("setiap tahun sebesar %@", yearlyPrice) : L("setiap bulan sebesar %@", monthlyPrice)))
+            Text(L("Langganan diperpanjang otomatis %@ kecuali dimatikan minimal 24 jam sebelum periode berakhir. Pembayaran ditagih ke Apple ID. Kelola atau batalkan di Pengaturan App Store.",
+                   renewalPhrase))
                 .font(.app(11)).foregroundStyle(Color.appTextTertiary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).padding(.top, 12)
             HStack(spacing: 16) {
@@ -182,9 +193,8 @@ struct PlusPaywallView: View {
             ])
         }
         pageList(title: L("Catat otomatis"), tint: .appPrimary, rows: [
-            ("bell", L("Dari notifikasi bank"), L("BCA, GoPay, dan lainnya jadi draf"), nil),
+            ("bell", L("Dari notifikasi bank"), L("BCA, GoPay, dan lainnya jadi draf. Butuh Pintasan di iOS 27+"), nil),
             ("receipt", L("Dari foto struk"), L("Jumlah, toko, dan tanggal terisi"), nil),
-            ("envelope", L("Dari email"), L("Teruskan email, draf siap disimpan"), nil),
         ])
         pageList(title: L("Tanpa batas"), tint: .appTextSecondary, rows: [
             ("wallet.bifold", L("Dompet uang aktif"), nil, FreeLimits.moneyWallets),
@@ -231,7 +241,7 @@ struct PlusPaywallView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 10) {
                 PrimaryButton(title: L("Coba gratis 7 hari"), isLoading: isBuying) { startTrial() }
-                Text(L("Gratis 7 hari, lalu %@. Batalkan kapan saja.", price))
+                Text(trialLine)
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
             }
@@ -350,7 +360,7 @@ struct PlusPaywallView: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 // the chosen price pulses once each time the plan changes
-                Text(yearly ? yearlyPrice : monthlyPrice).font(.app(44, weight: .light)).tracking(-1).monospacedDigit()
+                Text(chosenPrice ?? "–").font(.app(44, weight: .light)).tracking(-1).monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Color.appText)
                     .keyframeAnimator(initialValue: 1.0, trigger: pulse) { content, scale in
                         content.scaleEffect(scale, anchor: .leading)
@@ -360,9 +370,16 @@ struct PlusPaywallView: View {
                     }
                 Text("/" + (yearly ? L("tahun") : L("bulan"))).font(.app(16)).foregroundStyle(Color.appTextSecondary)
             }
-            if yearly {
-                (Text(L("Setara %@/bln", yearlyPerMonth)) + Text(" · ") + Text(PlusPricing.yearlyStrike).strikethrough().foregroundColor(Color.appTextTertiary))
-                    .font(.app(13)).foregroundStyle(Color.appTextSecondary)
+            if yearly, let perMonth = yearlyPerMonth {
+                if let strike = twelveMonths {
+                    (Text(L("Setara %@/bln", perMonth)) + Text(" · ") + Text(strike).strikethrough().foregroundColor(Color.appTextTertiary)
+                     + Text(" " + L("dibanding bayar bulanan")))
+                        .font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                } else {
+                    Text(L("Setara %@/bln", perMonth)).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                }
+            } else if yearly {
+                EmptyView()
             } else {
                 Text(L("Ditagih tiap bulan")).font(.app(13)).foregroundStyle(Color.appTextSecondary)
             }

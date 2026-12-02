@@ -12,7 +12,7 @@ struct PlusBanner: Equatable {
     let body: String
     let action: String
 
-    static func pick(for entitlement: Entitlement, now: Date = Date(), dismissed: Set<String>) -> PlusBanner? {
+    @MainActor static func pick(for entitlement: Entitlement, now: Date = Date(), dismissed: Set<String>) -> PlusBanner? {
         let until = entitlement.until.map(AccountDeletion.dayText) ?? ""
         let banner: PlusBanner?
         switch entitlement.phase(at: now) {
@@ -30,19 +30,22 @@ struct PlusBanner: Equatable {
     }
 
     /// The banner for a situation; also used to preview it in test builds.
-    static func make(_ kind: Kind, until: String) -> PlusBanner? {
-        switch kind {
+    @MainActor static func make(_ kind: Kind, until: String) -> PlusBanner? {
+        let yearly = PlusPricing.price(.yearly)
+        return switch kind {
         case .grace:
             PlusBanner(kind: .grace, key: "grace-\(until)", title: L("Pembayaran belum berhasil"),
                        body: L("Plus tetap terbuka sampai %@. Perbarui metode pembayaran di App Store.", until),
                        action: L("Perbarui pembayaran"))
         case .trialEnding(days: 2):
             PlusBanner(kind: kind, key: "trial-2-\(until)", title: L("Trial berakhir 2 hari lagi"),
-                       body: L("Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, PlusPricing.yearly),
+                       body: yearly.map { L("Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, $0) }
+                           ?? L("Setelah %@, Saku Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until),
                        action: L("Lihat detail"))
         case .trialEnding(days: 1):
             PlusBanner(kind: kind, key: "trial-1-\(until)", title: L("Trial berakhir besok"),
-                       body: L("Besok, %@, %@ ditagih untuk 1 tahun Saku Plus.", until, PlusPricing.yearly),
+                       body: yearly.map { L("Besok, %@, %@ ditagih untuk 1 tahun Saku Plus.", until, $0) }
+                           ?? L("Besok, %@, Saku Plus ditagih lewat App Store.", until),
                        action: L("Kelola di App Store"))
         case .trialEnding: nil
         }

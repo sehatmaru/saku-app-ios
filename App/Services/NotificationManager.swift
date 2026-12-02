@@ -174,8 +174,10 @@ final class NotificationManager: @unchecked Sendable {
         guard entitlement.status == .trial, let until = entitlement.until else { return }
         let price = await MainActor.run { PlusPricing.price(entitlement.plan) }
         let per = entitlement.plan == .monthly ? L("bulan") : L("tahun")
+        let body = price.map { L("Setelah itu ditagih %@ per %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.", $0, per) }
+            ?? L("Setelah itu ditagih sesuai harga di App Store. Batalkan kapan saja di Pengaturan iPhone › Apple ID.")
         await add(id: Self.plusTrialID, title: L("Trial Saku Plus berakhir 2 hari lagi"),
-                  body: L("Setelah itu ditagih %@ per %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.", price, per),
+                  body: body,
                   daysBefore: 2, date: until)
     }
 
