@@ -21,73 +21,25 @@ enum SmartWay: CaseIterable {
     }
 }
 
-/// What is sent, removed, kept and how to delete it (design 1g). A sheet with a medium and a large detent, opened from the
-/// agreement sheet and from Profil › Smart Tracker.
-/// The four things to know about how Smart Tracker handles data: shared by the sheet (consent) and the page (settings).
-private struct PrivacyPoints: View {
-    /// icon, title, one-line summary, full text
-    static var points: [(String, String, String, String)] {
-        [("arrow.up.right", L("Apa yang dikirim"), L("Hanya teks. Tidak dipakai melatih AI."),
-          L("Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat untuk dibaca AI. Anthropic menyimpannya paling lama 30 hari untuk keamanan, tidak dipakai melatih model. Suara dikenali oleh Apple di iPhone-mu; Saku hanya mengirim teksnya.")),
-         ("lock", L("Apa yang dibuang di perangkat"), L("Nomor panjang dan kode OTP. Gambar mentah tidak pernah dikirim."),
-          L("Nomor panjang (rekening, kartu) dan kode OTP dihapus sebelum teks dikirim. Gambar mentah tidak pernah dikirim.")),
-         ("tray", L("Apa yang disimpan"), L("Transaksi yang kamu simpan dan jatah AI."),
-          L("Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Saku tidak menyimpan kalimat yang dikirim ke AI; Anthropic menyimpannya paling lama 30 hari untuk keamanan. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.")),
-         ("trash", L("Cara menghapus"), L("Profil, lalu Hapus akun."), L("Buka Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari."))]
-    }
-
-    @State private var open: Int?
-
-    var body: some View {
-        VStack(spacing: 6) {
-            ForEach(Array(Self.points.enumerated()), id: \.offset) { index, point in
-                let isOpen = open == index
-                Button {
-                    withAnimation(.settle(0.3)) { open = isOpen ? nil : index }
-                } label: {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .top, spacing: 14) {
-                            Image(systemName: point.0).font(.system(size: 18, weight: .medium)).foregroundStyle(Color.appPrimary)
-                                .frame(width: 40, height: 40).background(Color.appPrimary.opacity(0.12), in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(point.1).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
-                                Text(point.2).font(.app(15)).foregroundStyle(Color.appTextSecondary)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            Spacer(minLength: 0)
-                            Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold))
-                                .foregroundStyle(Color.appTextTertiary).rotationEffect(.degrees(isOpen ? 180 : 0)).padding(.top, 14)
-                        }
-                        if isOpen {
-                            Text(point.3).font(.app(15)).lineSpacing(4).foregroundStyle(Color.appBody)
-                                .fixedSize(horizontal: false, vertical: true).padding(.leading, 54)
-                                .transition(.opacity)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 24).padding(.vertical, 12)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-    }
-}
-
+/// What is sent, removed, kept and how to delete it (design 1g): the Smart Tracker frame with four promises, opened
+/// from the agreement sheet.
 struct SmartTrackerPrivacySheet: View {
     @Environment(\.dismiss) private var dismiss
 
+    /// The full wording is on Profil › Smart Tracker › Cara data diproses.
+    private var promises: [SmartPromise] {
+        [SmartPromise(icon: "arrow.up.right", title: L("Dikirim hanya teks"),
+                      detail: L("Hanya saat AI menyala, ke Anthropic di Amerika Serikat. Tidak dipakai melatih model.")),
+         SmartPromise(icon: "lock", title: L("Dibersihkan di HP-mu"),
+                      detail: L("Nomor panjang dan kode OTP dibuang. Gambar mentah tidak pernah dikirim.")),
+         SmartPromise(icon: "tray", title: L("Yang disimpan"),
+                      detail: L("Transaksi yang kamu simpan dan jatah AI. Anthropic menyimpan teks paling lama 30 hari untuk keamanan.")),
+         SmartPromise(icon: "trash", title: L("Hapus kapan saja"),
+                      detail: L("Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari."))]
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text(L("Cara data diproses")).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
-                .padding(.horizontal, 24).padding(.top, 20)
-            Text(L("Ketuk satu poin untuk membaca selengkapnya."))
-                .font(.app(15)).foregroundStyle(Color.appTextSecondary)
-                .padding(.horizontal, 24).padding(.top, 4).padding(.bottom, 12)
-            PrivacyPoints()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .filterSheet(fullHeight: true) {
+        SmartSheet(tone: .neutral, icon: "hand.raised", title: L("Cara data diproses"), promises: promises) {
             SmartSheetFooter(primary: L("Selesai"), onPrimary: { dismiss() })
         }
     }

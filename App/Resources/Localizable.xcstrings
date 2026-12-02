@@ -8553,6 +8553,16 @@
         }
       }
     },
+    "Dibersihkan di HP-mu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleaned on your phone"
+          }
+        }
+      }
+    },
     "Dibuang otomatis": {
       "localizations": {
         "en": {
@@ -8869,6 +8879,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sent"
+          }
+        }
+      }
+    },
+    "Dikirim hanya teks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only text is sent"
           }
         }
       }
@@ -11143,6 +11163,16 @@
         }
       }
     },
+    "Hanya saat AI menyala, ke Anthropic di Amerika Serikat. Tidak dipakai melatih model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while AI is on, to Anthropic in the United States. Not used to train models."
+          }
+        }
+      }
+    },
     "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat untuk dibaca AI. Anthropic menyimpannya paling lama 30 hari untuk keamanan, tidak dipakai melatih model. Suara dikenali oleh Apple di iPhone-mu; Saku hanya mengirim teksnya.": {
       "localizations": {
         "en": {
@@ -11439,6 +11469,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove photo"
+          }
+        }
+      }
+    },
+    "Hapus kapan saja": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete anytime"
           }
         }
       }
@@ -14219,16 +14259,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the back of your iPhone, the screen becomes a draft"
-          }
-        }
-      }
-    },
-    "Ketuk satu poin untuk membaca selengkapnya.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap a point to read more."
           }
         }
       }
@@ -17539,6 +17569,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Long numbers (accounts, cards) and OTP codes are removed before the text is sent. Raw images are never sent."
+          }
+        }
+      }
+    },
+    "Nomor panjang dan kode OTP dibuang. Gambar mentah tidak pernah dikirim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long numbers and OTP codes are removed. Raw images are never sent."
           }
         }
       }
@@ -26875,6 +26915,16 @@
         }
       }
     },
+    "Transaksi yang kamu simpan dan jatah AI. Anthropic menyimpan teks paling lama 30 hari untuk keamanan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transactions you save and your AI quota. Anthropic keeps text for up to 30 days for safety."
+          }
+        }
+      }
+    },
     "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
       "localizations": {
         "en": {
@@ -28171,6 +28221,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What Saku remembers"
+          }
+        }
+      }
+    },
+    "Yang disimpan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is stored"
           }
         }
       }
