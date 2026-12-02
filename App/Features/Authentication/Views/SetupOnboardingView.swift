@@ -43,7 +43,8 @@ struct SetupOnboardingView: View {
     @State private var notification: SetupNotificationState = .idle
     @State private var joinsPlus = false
     @State private var phase: Phase = .steps
-    @State private var plusUnavailable = false
+    @State private var buyingPlus = false
+    @State private var plusError: String?
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var pickedWallets: [GuestWallet] { picked.compactMap { id in GuestWallet.all.first { $0.id == id } } }
@@ -124,7 +125,7 @@ struct SetupOnboardingView: View {
             authViewModel.errorMessage = nil
             if name.isEmpty { name = initialName }
         }
-        .alert(L("Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka."), isPresented: $plusUnavailable) {
+        .alert(plusError ?? "", isPresented: Binding(get: { plusError != nil }, set: { if !$0 { plusError = nil } })) {
             Button("OK", role: .cancel) {}
         }
     }
@@ -206,7 +207,7 @@ struct SetupOnboardingView: View {
                 }
                 if !isGuest { skipButton }
             default:
-                PrimaryButton(title: L("Coba 7 hari")) { joinPlus() }
+                PrimaryButton(title: L("Coba 7 hari"), isLoading: buyingPlus) { joinPlus() }
                 Button { finish() } label: {
                     Text("Nanti saja").font(.app(17, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
                         .frame(maxWidth: .infinity).frame(height: 48)
@@ -233,9 +234,26 @@ struct SetupOnboardingView: View {
         }
     }
 
+    /// The trial starts through the App Store, the same purchase as the paywall (yearly plan). Cancelling stays here
+    /// without a message; success saves the setup and opens the Plus welcome.
     private func joinPlus() {
-        guard PlusStore.isInternalBuild else { plusUnavailable = true; return }
-        finish(joiningPlus: true)
+        guard !buyingPlus else { return }
+        buyingPlus = true
+        Task {
+            defer { buyingPlus = false }
+            let purchases = PlusPurchases.shared
+            await purchases.loadProducts()
+            if purchases.products.isEmpty, PlusStore.isInternalBuild { finish(joiningPlus: true); return }
+            switch await purchases.purchase(.yearly) {
+            case .success: finish(joiningPlus: true)
+            case .cancelled: break
+            case .pending: plusError = L("Pembelian menunggu persetujuan. Plus terbuka begitu disetujui.")
+            case .failed:
+                plusError = purchases.productsFailed
+                    ? L("Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                    : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
+            }
+        }
     }
 
     /// Saves everything; success replaces this view (the welcome screen takes over), failure shows the retry screen.

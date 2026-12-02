@@ -308,12 +308,16 @@ final class AuthViewModel: ObservableObject {
         }
         if !isGuest { SmartTrackerConsent.markPromptSeen(for: profileId.uuidString) }
         var joinedPlus = false
-        if setup.joinsPlus, PlusStore.isInternalBuild {
-            // Until StoreKit exists the trial starts on the server through the internal test switch, like the paywall.
-            if (try? await SupabaseSDK.setTestPlusState("trial7")) != nil,
-               let session = try? await SupabaseSDK.client.auth.session {
-                _ = try? await SupabaseSDK.fetchProfile(authUserId: session.user.id)
-                joinedPlus = PlusStore.shared.isPlus
+        if setup.joinsPlus {
+            if PlusStore.shared.isPlus {
+                joinedPlus = true // bought through the App Store just before
+            } else if PlusStore.isInternalBuild {
+                // Debug builds without StoreKit products start the trial on the server through the test switch, like the paywall.
+                if (try? await SupabaseSDK.setTestPlusState("trial7")) != nil,
+                   let session = try? await SupabaseSDK.client.auth.session {
+                    _ = try? await SupabaseSDK.fetchProfile(authUserId: session.user.id)
+                    joinedPlus = PlusStore.shared.isPlus
+                }
             }
         }
         return SetupWelcome(name: setup.name, wallets: setup.wallets.count,
