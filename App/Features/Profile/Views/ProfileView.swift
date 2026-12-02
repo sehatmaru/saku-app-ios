@@ -491,13 +491,15 @@ struct ProfileView: View {
                 
             }
 
-            if PlusStore.isInternalBuild {
+            #if DEBUG
+            do {
                 NavigationLink(destination: TestMenuView().detailPage()) {
                     row(icon: "hammer", title: "Menu uji") { chevron }
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(RowPressStyle())
             }
+            #endif
 
             logoutButton
         }

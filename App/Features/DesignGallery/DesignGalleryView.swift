@@ -1,5 +1,7 @@
 import SwiftUI
 
+#if DEBUG
+
 // TESTING ONLY: Profil > Menu uji > Galeri komponen. The real components, in the tokens of Docs/DesignSystem. Removed with Menu uji before release.
 
 struct DesignGalleryView: View {
@@ -159,3 +161,5 @@ struct DesignGalleryView: View {
         .buttonStyle(PressScaleStyle())
     }
 }
+
+#endif

@@ -1,6 +1,8 @@
 import SwiftUI
 
-/// Profil › Menu uji (internal and TestFlight builds only): every test trigger in one place. Plus state, the Beranda
+#if DEBUG
+
+/// Profil › Menu uji (Debug builds only): every test trigger in one place. Plus state, the Beranda
 /// notices and the Smart Tracker sheets. Removed before the App Store release.
 struct TestMenuView: View {
     @ObservedObject private var plus = PlusStore.shared
@@ -173,3 +175,5 @@ struct TestMenuView: View {
         }
     }
 }
+
+#endif
