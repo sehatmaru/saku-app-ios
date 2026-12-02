@@ -53,10 +53,12 @@ enum PlusReason: Identifiable, Equatable {
     }
 }
 
-/// The pages the App Store asks for next to a subscription. Placeholders until the site pages exist.
-enum PlusLinks {
-    static let terms = URL(string: "https://saku.id/syarat")!
-    static let privacy = URL(string: "https://saku.id/privasi")!
+/// The legal pages the App Store asks for, in the language of the app. One base address, so moving the site is one edit.
+enum LegalLinks {
+    static let base = "https://saku-web-two.vercel.app"
+    private static var english: Bool { AppLanguage.code == "en" }
+    static var terms: URL { URL(string: base + (english ? "/en/terms" : "/syarat"))! }
+    static var privacy: URL { URL(string: base + (english ? "/en/privacy" : "/privasi"))! }
 }
 
 /// Sample prices until the App Store products exist (Epic 11 US3). Not final.
@@ -161,8 +163,8 @@ struct PlusPaywallView: View {
                 .font(.app(11)).foregroundStyle(Color.appTextTertiary).multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity).padding(.top, 12)
             HStack(spacing: 16) {
-                Link("Syarat", destination: PlusLinks.terms)
-                Link("Kebijakan Privasi", destination: PlusLinks.privacy)
+                Link("Syarat", destination: LegalLinks.terms)
+                Link("Kebijakan Privasi", destination: LegalLinks.privacy)
                 Button { restore() } label: { Text(restoring ? L("Memeriksa...") : L("Pulihkan pembelian")) }.disabled(restoring || isBuying)
             }
             .font(.app(12, weight: .medium)).foregroundStyle(Color.appTextSecondary).frame(maxWidth: .infinity).padding(.top, 8)

@@ -23763,6 +23763,16 @@
         }
       }
     },
+    "Syarat dan Ketentuan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terms and Conditions"
+          }
+        }
+      }
+    },
     "Tabungan liburan": {
       "localizations": {
         "en": {

@@ -491,6 +491,18 @@ struct ProfileView: View {
                 
             }
 
+            ForEach([("lock.shield", L("Kebijakan Privasi"), LegalLinks.privacy), ("doc.text", L("Syarat dan Ketentuan"), LegalLinks.terms)], id: \.1) { icon, title, url in
+                Link(destination: url) {
+                    row(icon: icon, title: title) {
+                        Image(systemName: "arrow.up.right")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Color.appTextTertiary)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(RowPressStyle())
+            }
+
             #if DEBUG
             do {
                 NavigationLink(destination: TestMenuView().detailPage()) {

@@ -6,6 +6,22 @@ struct SignInView: View {
     @State private var showsGuest = false
     @State private var logoTask: Task<Void, Never>?
 
+    /// "By continuing you agree to the Terms and the Privacy Policy", the two names open the pages.
+    private var consentText: AttributedString {
+        func link(_ title: String, _ url: URL) -> AttributedString {
+            var part = AttributedString(title)
+            part.link = url
+            part.foregroundColor = Color.appText
+            part.underlineStyle = .single
+            return part
+        }
+        return AttributedString(L("Dengan melanjutkan, kamu menyetujui "))
+            + link(L("Syarat dan Ketentuan"), LegalLinks.terms)
+            + AttributedString(L(" dan "))
+            + link(L("Kebijakan Privasi"), LegalLinks.privacy)
+            + AttributedString(".")
+    }
+
     var body: some View {
         ZStack {
             if showsGuest {
@@ -99,11 +115,8 @@ struct SignInView: View {
                 }
                 .buttonStyle(.plain)
 
-                (Text("Dengan melanjutkan, kamu menyetujui ")
-                 + Text("Ketentuan Layanan").foregroundStyle(Color.appText)
-                 + Text(" dan ")
-                 + Text("Kebijakan Privasi").foregroundStyle(Color.appText)
-                 + Text("."))
+                Text(consentText)
+                    .tint(Color.appText)
                     .font(.app(12))
                     .foregroundStyle(Color(light: 0x8E8E93, dark: 0x8E8E93))
                     .multilineTextAlignment(.center)
