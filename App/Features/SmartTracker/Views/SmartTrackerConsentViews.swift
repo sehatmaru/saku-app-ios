@@ -21,30 +21,6 @@ enum SmartWay: CaseIterable {
     }
 }
 
-/// What is sent, removed, kept and how to delete it (design 1g): the Smart Tracker frame with four promises, opened
-/// from the agreement sheet.
-struct SmartTrackerPrivacySheet: View {
-    @Environment(\.dismiss) private var dismiss
-
-    /// The full wording is on Profil › Smart Tracker › Cara data diproses.
-    private var promises: [SmartPromise] {
-        [SmartPromise(icon: "arrow.up.right", title: L("Dikirim hanya teks"),
-                      detail: L("Hanya saat AI menyala, ke Anthropic di Amerika Serikat. Tidak dipakai melatih model.")),
-         SmartPromise(icon: "lock", title: L("Dibersihkan di HP-mu"),
-                      detail: L("Nomor panjang dan kode OTP dibuang. Gambar mentah tidak pernah dikirim.")),
-         SmartPromise(icon: "tray", title: L("Yang disimpan"),
-                      detail: L("Transaksi yang kamu simpan dan jatah AI. Anthropic menyimpan teks paling lama 30 hari untuk keamanan.")),
-         SmartPromise(icon: "trash", title: L("Hapus kapan saja"),
-                      detail: L("Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari."))]
-    }
-
-    var body: some View {
-        SmartSheet(tone: .neutral, icon: "hand.raised", title: L("Cara data diproses"), promises: promises) {
-            SmartSheetFooter(primary: L("Selesai"), onPrimary: { dismiss() })
-        }
-    }
-}
-
 /// Profil › Smart Tracker › Cara data diproses, as a page of its own: the same section labels and rows as the Smart Tracker settings.
 struct SmartTrackerPrivacyPage: View {
     var body: some View {
@@ -128,7 +104,6 @@ struct SmartTrackerConsentSheet: View {
     /// Menu uji: shows the sheet without saving an agreement.
     var isPreview = false
     @Environment(\.dismiss) private var dismiss
-    @State private var showsDetails = false
 
     private var promises: [(String, String)] {
         [("globe", L("Teks yang kamu masukkan dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat.")),
@@ -154,8 +129,8 @@ struct SmartTrackerConsentSheet: View {
             }
             Text(L("AI mati. Smart Tracker tetap jalan dengan aturan di perangkat."))
                 .font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
-            Button { showsDetails = true } label: {
-                Text(L("Cara data diproses")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
+            Link(destination: LegalLinks.privacy) {
+                Text(L("Kebijakan Privasi")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
                     .frame(minHeight: 44)
             }
         }
@@ -166,7 +141,6 @@ struct SmartTrackerConsentSheet: View {
             SmartSheetFooter(primary: L("Setuju dan aktifkan AI"), secondary: L("Nanti saja"), onPrimary: agree, onSecondary: decline)
         }
         .background(Color.appBackground)
-        .sheet(isPresented: $showsDetails) { SmartTrackerPrivacySheet() }
     }
 
     private func agree() {
