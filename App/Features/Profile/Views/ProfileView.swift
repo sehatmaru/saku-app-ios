@@ -325,6 +325,10 @@ struct ProfileView: View {
                 .font(.app(15)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
+            Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
+                .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 8)
             GuestUpgradeButtons().padding(.top, 18)
         }
         .padding(20)

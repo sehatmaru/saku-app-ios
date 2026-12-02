@@ -38,6 +38,11 @@ enum SupabaseSDK {
         try await client.rpc("mark_guest_abandoned").execute()
     }
 
+    /// A guest session is open: the server notes it (once an hour) and lifts the abandoned mark. Guests idle for 90 days are deleted.
+    static func touchGuestSeen() async throws {
+        try await client.rpc("touch_guest_seen").execute()
+    }
+
     static func clearGuestAbandoned() async throws {
         try await client.rpc("clear_guest_abandoned").execute()
     }

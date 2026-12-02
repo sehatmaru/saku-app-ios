@@ -529,10 +529,11 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    /// A guest session that is back in use (app opened again) is not abandoned.
+    /// A guest session that is back in use (app opened again) is not abandoned. The server also notes the visit, which
+    /// keeps the account from the 90-day idle clean-up.
     private func clearAbandonedMarkIfGuest() async {
         guard currentUser?.isGuest == true else { return }
-        try? await SupabaseSDK.clearGuestAbandoned()
+        try? await SupabaseSDK.touchGuestSeen()
     }
 
     /// What lives on this device for one account: the agreement, drafts, what Saku learned, the Plus state, and

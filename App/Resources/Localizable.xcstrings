@@ -8053,6 +8053,16 @@
         }
       }
     },
+    "Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guest data is deleted if Saku is not opened for 90 days. Link your account to keep your data safe."
+          }
+        }
+      }
+    },
     "Data tamu yang akan ditinggalkan": {
       "localizations": {
         "en": {

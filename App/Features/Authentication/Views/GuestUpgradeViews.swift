@@ -262,6 +262,9 @@ struct GuestLinkSheet: View {
             Text("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu di iPhone ini tidak ikut).")
                 .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
                 .fixedSize(horizontal: false, vertical: true)
+            Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
+                .font(.app(14)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 12)
+                .fixedSize(horizontal: false, vertical: true)
             primary(L("Lanjut")) { authViewModel.continueGuestLink() }.padding(.top, 24)
             plain(L("Batal")) { authViewModel.cancelSwitch() }.padding(.top, 6)
         }
