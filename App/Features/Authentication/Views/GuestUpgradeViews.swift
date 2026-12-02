@@ -185,34 +185,44 @@ struct GuestLinkSheet: View {
             }
         }
         .padding(.horizontal, 24)
-        .padding(.top, 28)
-        .padding(.bottom, 12)
+        .padding(.top, 20)
         .frame(maxWidth: .infinity, alignment: .leading)
         .animation(.settle(0.35), value: authViewModel.guestLinkStep)
+        .filterSheet { footer }
     }
 
-    private func badge(_ symbol: String, tint: Color, fill: Color) -> some View {
-        Image(systemName: symbol)
-            .font(.system(size: 22, weight: .semibold)).foregroundStyle(tint)
-            .frame(width: 48, height: 48).background(fill, in: Circle())
-    }
-
-    private func primary(_ title: String, color: Color = .appPrimary, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title).font(.app(17, weight: .semibold)).foregroundStyle(.white)
-                .frame(maxWidth: .infinity).frame(height: 52).background(color, in: Capsule())
+    /// The buttons of the step, in the one footer every sheet uses.
+    @ViewBuilder private var footer: some View {
+        switch authViewModel.guestLinkStep {
+        case .beforeLogin:
+            SmartSheetFooter(primary: L("Lanjut"), secondary: L("Batal"),
+                             onPrimary: { authViewModel.continueGuestLink() }, onSecondary: { authViewModel.cancelSwitch() })
+        case .emailUnverified, .failed:
+            SmartSheetFooter(primary: L("Coba lagi"), secondary: L("Tutup"),
+                             onPrimary: { authViewModel.retryLink() }, onSecondary: { authViewModel.cancelSwitch() })
+        case .askSwitch:
+            SmartSheetFooter(primary: L("Beralih ke akun itu"), secondary: L("Batal"),
+                             onPrimary: { authViewModel.askSwitchConfirmation() }, onSecondary: { authViewModel.cancelSwitch() })
+        case .confirmSwitch:
+            SmartSheetFooter(primary: L("Beralih"), destructive: true, secondary: L("Batal"),
+                             onPrimary: { authViewModel.switchToExistingAccount() }, onSecondary: { authViewModel.cancelSwitch() })
+        case .working:
+            SmartSheetFooter(primary: L("Sebentar ya"), isBusy: true)
+        case .none:
+            EmptyView()
         }
-        .buttonStyle(PressScaleStyle())
     }
 
-    private func plain(_ title: String, enabled: Bool = true, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title).font(.app(17, weight: .semibold))
-                .foregroundStyle(enabled ? Color.appPrimary : Color.appTextTertiary)
-                .frame(maxWidth: .infinity).frame(height: 52)
+    /// Title 22 bold and the line under it, as on every sheet.
+    private func heading(_ title: String, _ text: String? = nil) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
+                .fixedSize(horizontal: false, vertical: true)
+            if let text {
+                Text(text).font(.app(15)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
-        .buttonStyle(.plain)
-        .disabled(!enabled)
     }
 
     private func chip(_ symbol: String, _ text: String) -> some View {
@@ -221,7 +231,7 @@ struct GuestLinkSheet: View {
             Text(text).font(.app(14, weight: .medium))
         }
         .padding(.horizontal, 12).padding(.vertical, 6)
-        .background(Color.appFill, in: Capsule())
+        .background(Color.appSheetField, in: Capsule())
     }
 
     private func chips(_ summary: (wallets: Int, transactions: Int)) -> some View {
@@ -250,106 +260,69 @@ struct GuestLinkSheet: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 16).padding(.vertical, 14)
-        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.appBorder, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
+        .background(Color.appSheetField, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
     /// Before the Google screen opens. The text is the same for every account, so it never says whether one exists.
     private var beforeLogin: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            badge("icloud.and.arrow.up", tint: .appPrimary, fill: Color.appPrimary.opacity(0.12))
-            Text("Simpan datamu ke akun ini?").font(.app(22, weight: .semibold)).lineSpacing(2).padding(.top, 16)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).")
-                .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 12) {
+            heading(L("Simpan datamu ke akun ini?"),
+                    L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
             Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
-                .font(.app(14)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 12)
+                .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
-            primary(L("Lanjut")) { authViewModel.continueGuestLink() }.padding(.top, 24)
-            plain(L("Batal")) { authViewModel.cancelSwitch() }.padding(.top, 6)
         }
     }
 
     private var emailUnverified: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            badge("envelope", tint: .appTextSecondary, fill: Color.appFill)
-            Text("Email belum terverifikasi").font(.app(22, weight: .semibold)).padding(.top, 16)
-            Text("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman.")
-                .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
-                .fixedSize(horizontal: false, vertical: true)
-            primary(L("Coba lagi")) { authViewModel.retryLink() }.padding(.top, 28)
-            plain(L("Tutup")) { authViewModel.cancelSwitch() }.padding(.top, 6)
-        }
+        heading(L("Email belum terverifikasi"), L("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman."))
     }
 
     private var ask: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            badge("arrow.left.arrow.right", tint: .appPrimary, fill: Color.appPrimary.opacity(0.12))
-            Text("Akun Google ini sudah terdaftar. Mau beralih ke akun itu?")
-                .font(.app(22, weight: .semibold)).lineSpacing(2).padding(.top, 16)
-                .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 18) {
+            heading(L("Akun Google ini sudah terdaftar. Mau beralih ke akun itu?"))
             VStack(spacing: 0) {
                 leaving
                 Image(systemName: "arrow.down").font(.system(size: 16, weight: .medium))
                     .foregroundStyle(Color.appTextSecondary).padding(.vertical, 4)
                 if let email = authViewModel.switchTargetEmail {
-                HStack(spacing: 12) {
-                    Image("GoogleLogo").resizable().scaledToFit().frame(width: 20, height: 20)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text("Akun tujuan · kamu akan masuk ke").font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                        Text(email).font(.app(16, weight: .semibold))
+                    HStack(spacing: 12) {
+                        Image("GoogleLogo").resizable().scaledToFit().frame(width: 20, height: 20)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("Akun tujuan · kamu akan masuk ke").font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                            Text(email).font(.app(16, weight: .semibold))
+                        }
+                        Spacer(minLength: 0)
                     }
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 16).padding(.vertical, 14)
-                .background(Color.appFill, in: RoundedRectangle(cornerRadius: 16))
+                    .padding(.horizontal, 16).padding(.vertical, 14)
+                    .background(Color.appSheetField, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 }
             }
-            .padding(.top, 18)
-            primary(L("Beralih ke akun itu")) { authViewModel.askSwitchConfirmation() }.padding(.top, 24)
-            plain(L("Batal")) { authViewModel.cancelSwitch() }.padding(.top, 6)
         }
     }
 
     private var confirm: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            badge("exclamationmark.triangle", tint: .appError, fill: Color(light: 0xFDECEC, dark: 0x3A1D1F))
-            Text("Sebelum beralih").font(.app(22, weight: .semibold)).padding(.top, 16)
-            Text("Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan.")
-                .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
-                .fixedSize(horizontal: false, vertical: true)
-            if let summary = authViewModel.switchSummary { chips(summary).padding(.top, 16) }
-            primary(L("Beralih"), color: .appError) { authViewModel.switchToExistingAccount() }.padding(.top, 28)
-            plain(L("Batal")) { authViewModel.cancelSwitch() }.padding(.top, 6)
+        VStack(alignment: .leading, spacing: 16) {
+            heading(L("Sebelum beralih"), L("Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan."))
+            if let summary = authViewModel.switchSummary { chips(summary) }
         }
     }
 
     private func working(_ text: String) -> some View {
-        VStack(spacing: 16) {
-            ProgressView().controlSize(.large).tint(Color.appPrimary).padding(.top, 20)
-            Text(text).font(.app(20, weight: .semibold))
-            Text("Sebentar ya, jangan tutup Saku.").font(.app(15)).foregroundStyle(Color.appTextSecondary)
-            plain(L("Batal"), enabled: false) {}.padding(.top, 8)
+        VStack(alignment: .leading, spacing: 18) {
+            heading(text, L("Sebentar ya, jangan tutup Saku."))
+            ProgressView().controlSize(.large).tint(Color.appPrimary)
         }
-        .frame(maxWidth: .infinity)
     }
 
     private func failed(_ message: String) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            badge("wifi.slash", tint: .appTextSecondary, fill: Color.appFill)
-            Text("Belum berhasil menautkan").font(.app(22, weight: .semibold)).padding(.top, 16)
-            Text(message).font(.app(16)).foregroundStyle(Color.appTextSecondary).lineSpacing(3).padding(.top, 8)
-                .fixedSize(horizontal: false, vertical: true)
-            primary(L("Coba lagi")) { authViewModel.retryLink() }.padding(.top, 28)
-            plain(L("Tutup")) { authViewModel.cancelSwitch() }.padding(.top, 6)
-        }
+        heading(L("Belum berhasil menautkan"), message)
     }
 }
 
 /// Shows the sheet while there is something to ask or tell, and the toast once a guest has saved their account.
 struct GuestLinkPresentation: ViewModifier {
     @EnvironmentObject private var authViewModel: AuthViewModel
-    @State private var sheetHeight: CGFloat = 380
 
     private var isWorking: Bool {
         if case .working = authViewModel.guestLinkStep { return true }
@@ -364,13 +337,7 @@ struct GuestLinkPresentation: ViewModifier {
             )) {
                 GuestLinkSheet()
                     .environmentObject(authViewModel)
-                    .background(GeometryReader { geo in
-                        Color.clear.onAppear { sheetHeight = geo.size.height }
-                            .onChange(of: geo.size.height) { _, height in sheetHeight = height }
-                    })
-                    .filterSheet()
-
-                    // solid white as in the design, not the system's translucent sheet
+                    // solid background as in the design, not the system's translucent sheet
                     .background(Color.appBackground)
                     .interactiveDismissDisabled(isWorking)
             }
