@@ -14223,6 +14223,16 @@
         }
       }
     },
+    "Ketuk satu poin untuk membaca selengkapnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a point to read more."
+          }
+        }
+      }
+    },
     "Ketuk untuk isi nominal": {
       "localizations": {
         "en": {

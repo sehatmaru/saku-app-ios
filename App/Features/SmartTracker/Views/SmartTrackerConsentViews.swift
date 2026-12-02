@@ -36,19 +36,39 @@ private struct PrivacyPoints: View {
          ("trash", L("Cara menghapus"), L("Profil, lalu Hapus akun."), L("Buka Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari."))]
     }
 
+    @State private var open: Int?
+
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(Self.points.enumerated()), id: \.offset) { _, point in
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 14) {
-                        Image(systemName: point.0).font(.system(size: 20)).foregroundStyle(Color.appPrimary).frame(width: 24)
-                        Text(point.1).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
+        VStack(spacing: 6) {
+            ForEach(Array(Self.points.enumerated()), id: \.offset) { index, point in
+                let isOpen = open == index
+                Button {
+                    withAnimation(.settle(0.3)) { open = isOpen ? nil : index }
+                } label: {
+                    VStack(alignment: .leading, spacing: 10) {
+                        HStack(alignment: .top, spacing: 14) {
+                            Image(systemName: point.0).font(.system(size: 18, weight: .medium)).foregroundStyle(Color.appPrimary)
+                                .frame(width: 40, height: 40).background(Color.appPrimary.opacity(0.12), in: Circle())
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(point.1).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
+                                Text(point.2).font(.app(15)).foregroundStyle(Color.appTextSecondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "chevron.down").font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(Color.appTextTertiary).rotationEffect(.degrees(isOpen ? 180 : 0)).padding(.top, 14)
+                        }
+                        if isOpen {
+                            Text(point.3).font(.app(15)).lineSpacing(4).foregroundStyle(Color.appBody)
+                                .fixedSize(horizontal: false, vertical: true).padding(.leading, 54)
+                                .transition(.opacity)
+                        }
                     }
-                    Text(point.3).font(.app(15)).lineSpacing(4).foregroundStyle(Color.appBody).padding(.leading, 38)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 24).padding(.vertical, 12)
+                    .contentShape(Rectangle())
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 24).padding(.vertical, 14)
-                .overlay(alignment: .top) { Rectangle().fill(Color.appDivider).frame(height: 1) }
+                .buttonStyle(.plain)
             }
         }
     }
@@ -60,7 +80,10 @@ struct SmartTrackerPrivacySheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(L("Cara data diproses")).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
-                .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 8)
+                .padding(.horizontal, 24).padding(.top, 20)
+            Text(L("Ketuk satu poin untuk membaca selengkapnya."))
+                .font(.app(15)).foregroundStyle(Color.appTextSecondary)
+                .padding(.horizontal, 24).padding(.top, 4).padding(.bottom, 12)
             PrivacyPoints()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
