@@ -154,12 +154,13 @@ final class PlusStore: ObservableObject {
                            plan: defaults.string(forKey: planKey).flatMap(PlusPlan.init(rawValue:)) ?? .yearly)
     }
 
-    /// The test switch is for builds that are not on the App Store: debug or TestFlight (US8).
+    /// The test tools are for Debug builds only. TestFlight and App Review builds carry a sandbox receipt too, so
+    /// the receipt is no longer a way in.
     static var isInternalBuild: Bool {
         #if DEBUG
         true
         #else
-        Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt"
+        false
         #endif
     }
 }
