@@ -58,24 +58,15 @@ struct SmartTrackerPrivacySheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Text(L("Cara data diproses")).font(.app(20, weight: .semibold))
-                Spacer()
-                Button { dismiss() } label: {
-                    Text(L("Selesai")).font(.app(17, weight: .semibold)).foregroundStyle(Color.appPrimary).frame(minHeight: 44)
-                }
-            }
-            .padding(.horizontal, 24).padding(.top, 8).frame(minHeight: 52)
-            ScrollView {
-                PrivacyPoints().padding(.bottom, 34)
-            }
-            .sheetScrollSlack()
+        VStack(alignment: .leading, spacing: 0) {
+            Text(L("Cara data diproses")).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
+                .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 8)
+            PrivacyPoints()
         }
-        .background(Color.appBackground)
-        .adaptiveSheet()
-        .presentationDragIndicator(.visible)
-        .presentationCornerRadius(28)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .filterSheet(fullHeight: true) {
+            SmartSheetFooter(primary: L("Selesai"), onPrimary: { dismiss() })
+        }
     }
 }
 
