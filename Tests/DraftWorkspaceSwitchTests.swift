@@ -5,7 +5,7 @@ import XCTest
 @MainActor
 final class DraftWorkspaceSwitchTests: XCTestCase {
     private let here = Account(id: "here", name: "BNC", type: .bank, icon: nil, isArchived: false, isDefault: true,
-                               openingBalance: 0, currentBalance: 0)
+                               openingBalance: 0, currentBalance: 0, creditLimit: nil, dueDate: nil)
 
     func testPicksFromAnotherWorkspaceAreCleared() {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("draft-switch-\(UUID().uuidString).json")
