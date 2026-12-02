@@ -962,7 +962,7 @@ extension SupabaseRepository {
 
 /// Timings of the loads that feed the lists, readable in Console under the "perf" category.
 enum PerfLog {
-    private static let logger = Logger(subsystem: "id.saku.app", category: "perf")
+    private static let logger = Logger(subsystem: "id.saku.apps", category: "perf")
 
     static func fetch(_ name: String, rows: Int, since start: Date) {
         let ms = Int(Date().timeIntervalSince(start) * 1000)

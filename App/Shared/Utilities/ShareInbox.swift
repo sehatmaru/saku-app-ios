@@ -3,7 +3,7 @@ import Foundation
 /// Text shared to Saku from other apps. The share extension appends here (App Group file); the app
 /// reads it when it becomes active, turns it into drafts, and empties it. Compiled into both targets.
 enum ShareInbox {
-    static let appGroup = "group.id.saku.app"
+    static let appGroup = "group.id.saku.apps"
 
     private static var url: URL? {
         FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroup)?.appendingPathComponent("share-inbox.json")
