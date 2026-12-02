@@ -51,8 +51,8 @@ final class WorkspaceStore: ObservableObject {
     var active: Workspace? { spaces.first { $0.id == activeId } ?? personal }
     var shared: [Workspace] { spaces.filter { !$0.isPersonal } }
     var owned: [Workspace] { shared.filter(\.isOwner) }
-    /// Beranda shows the switcher only for testers and internal builds until Workspace opens for everyone, after stage 7 (K30).
-    var showsSwitcher: Bool { PlusStore.shared.isTester || PlusStore.isInternalBuild }
+    /// Workspace is open to everyone (MVP, Keputusan 41). The name stays: it also decides where the switcher and the Workspace rows show.
+    var showsSwitcher: Bool { true }
     var activeIsPersonal: Bool { active?.isPersonal ?? true }
     /// K35: a shared Workspace calls the cycle date "Awal periode"; Workspace Pribadi keeps "Tanggal gajian". Same data and maths.
     static func paydayTitle(shared: Bool) -> String { shared ? L("Awal periode") : L("Tanggal gajian") }
