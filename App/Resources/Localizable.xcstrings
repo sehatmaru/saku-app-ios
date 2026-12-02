@@ -2063,6 +2063,16 @@
         }
       }
     },
+    ", termasuk penyimpanan datamu di server di India.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", including storing your data on servers in India."
+          }
+        }
+      }
+    },
     ". Belum ada pemasukan tercatat di periode ini.": {
       "localizations": {
         "en": {
@@ -3093,6 +3103,16 @@
         }
       }
     },
+    "Anthropic menyimpan teks itu paling lama 30 hari untuk keamanan, tidak dipakai melatih model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic keeps that text for up to 30 days for safety and does not use it to train models."
+          }
+        }
+      }
+    },
     "Apa itu Workspace?": {
       "localizations": {
         "en": {
@@ -3469,6 +3489,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "BCA, GoPay, and others become drafts"
+          }
+        }
+      }
+    },
+    "BCA, GoPay, dan lainnya jadi draf. Butuh Pintasan di iOS 27+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BCA, GoPay, and more become drafts. Needs Shortcuts on iOS 27+"
           }
         }
       }
@@ -5539,6 +5569,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tomorrow, %@, %@ is charged for 1 year of Saku Plus."
+          }
+        }
+      }
+    },
+    "Besok, %@, Saku Plus ditagih lewat App Store.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow, %@, Saku Plus is billed through the App Store."
           }
         }
       }
@@ -8953,6 +8993,16 @@
         }
       }
     },
+    "Ditagih %@ sesuai harga di App Store": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Billed on %@ at the App Store price"
+          }
+        }
+      }
+    },
     "Ditagih %@ · %@ per %@": {
       "localizations": {
         "en": {
@@ -10823,6 +10873,16 @@
         }
       }
     },
+    "Gratis 7 hari, lalu sesuai harga di App Store. Batalkan kapan saja.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free for 7 days, then the App Store price. Cancel anytime."
+          }
+        }
+      }
+    },
     "Gratis bulanan": {
       "localizations": {
         "en": {
@@ -11069,6 +11129,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only a marker: it doesn't change Net, budget or card bills."
+          }
+        }
+      }
+    },
+    "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat untuk dibaca AI. Anthropic menyimpannya paling lama 30 hari untuk keamanan, tidak dipakai melatih model. Suara dikenali oleh Apple di iPhone-mu; Saku hanya mengirim teksnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only while AI is on: the text you type, share, or read from an image, the result of voice recognition, and the names of your wallets and categories, without balances. The text is sent to Anthropic (the provider of the Claude AI) in the United States for the AI to read. Anthropic keeps it for up to 30 days for safety and does not use it to train models. Apple recognizes your voice on your iPhone; Saku only sends the text."
           }
         }
       }
@@ -22443,6 +22513,16 @@
         }
       }
     },
+    "Setelah %@, Saku Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After %@, Saku Plus is billed through the App Store. Cancel anytime before."
+          }
+        }
+      }
+    },
     "Setelah dibuat, Workspace tidak bisa dikembalikan menjadi pribadi.": {
       "localizations": {
         "en": {
@@ -22459,6 +22539,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "After that you are charged %@ per %@. Cancel any time in iPhone Settings › Apple ID."
+          }
+        }
+      }
+    },
+    "Setelah itu ditagih sesuai harga di App Store. Batalkan kapan saja di Pengaturan iPhone › Apple ID.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After that you are billed at the App Store price. Cancel anytime in iPhone Settings › Apple ID."
           }
         }
       }
@@ -24993,12 +25083,32 @@
         }
       }
     },
+    "Teks yang kamu masukkan dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text you enter is sent to Anthropic (the provider of the Claude AI) in the United States."
+          }
+        }
+      }
+    },
     "Teks yang kamu masukkan dikirim ke penyedia model bahasa.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The text you enter is sent to a language model provider."
+          }
+        }
+      }
+    },
+    "Teks, nama dompet, dan nama kategorimu, hanya saat AI menyala, ke Anthropic (penyedia AI Claude) di Amerika Serikat. Tidak dipakai melatih model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text, wallet names, and category names, only while AI is on, to Anthropic (the provider of the Claude AI) in the United States. Not used to train models."
           }
         }
       }
@@ -25499,6 +25609,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stays on your phone until you save or drop the draft, or disappears after 30 days. Saku's server does not store the sentence."
+          }
+        }
+      }
+    },
+    "Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Saku tidak menyimpan kalimatnya; Anthropic menyimpannya paling lama 30 hari untuk keamanan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stays on your phone until you save or discard the draft, or goes away on its own after 30 days. Saku's server does not keep the sentence; Anthropic keeps it for up to 30 days for safety."
           }
         }
       }
@@ -26751,6 +26871,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transactions you save, your AI quota count while AI is on. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save. Saku's server does not store the sentence sent to AI."
+          }
+        }
+      }
+    },
+    "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Saku tidak menyimpan kalimat yang dikirim ke AI; Anthropic menyimpannya paling lama 30 hari untuk keamanan. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transactions you save, and your AI quota count while AI is on. Saku's server does not keep the sentences sent to the AI; Anthropic keeps them for up to 30 days for safety. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save."
           }
         }
       }
@@ -28305,6 +28435,16 @@
         }
       }
     },
+    "dibanding bayar bulanan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compared with paying monthly"
+          }
+        }
+      }
+    },
     "dibeli %@": {
       "localizations": {
         "en": {
@@ -28755,12 +28895,32 @@
         }
       }
     },
+    "setiap bulan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every month"
+          }
+        }
+      }
+    },
     "setiap bulan sebesar %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "every month for %@"
+          }
+        }
+      }
+    },
+    "setiap tahun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every year"
           }
         }
       }
