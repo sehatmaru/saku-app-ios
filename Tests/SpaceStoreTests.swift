@@ -95,16 +95,6 @@ final class SpaceStoreTests: XCTestCase {
         XCTAssertNil(StubProtocol.last?.value(forHTTPHeaderField: "x-saku-space"))
     }
 
-    func testStaleWorkspaceFallsBackToPersonal() {
-        SpaceStore.setActive(sample)
-        struct Refused: Error, CustomStringConvertible { let description = "PostgrestError(message: \"space_forbidden\")" }
-        struct Other: Error {}
-        XCTAssertFalse(SpaceStore.recover(from: Other()))
-        XCTAssertEqual(SpaceStore.activeSpaceId, sample.lowercased())
-        XCTAssertTrue(SpaceStore.recover(from: Refused()))
-        XCTAssertNil(SpaceStore.activeSpaceId)
-    }
-
     func testProfileDecodesDefaultSpace() throws {
         let json = """
         {"id":"\(UUID().uuidString)","auth_user_id":"\(UUID().uuidString)","default_currency_code":"IDR","locale":"id","timezone":"Asia/Jakarta","default_space_id":"\(sample)"}

@@ -2,7 +2,7 @@ import SwiftUI
 
 #if DEBUG
 
-// TESTING ONLY: Profil > Menu uji > Galeri komponen. The real components, in the tokens of Docs/DesignSystem. Removed with Menu uji before release.
+// DEBUG ONLY: Profil > Menu uji > Galeri komponen. The real components, in the tokens of Docs/DesignSystem. Compiled in Debug builds only.
 
 struct DesignGalleryView: View {
     @State private var showsSheet = false

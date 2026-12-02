@@ -51,14 +51,6 @@ enum SpaceStore {
         let text = String(describing: error)
         return text.contains("space_forbidden") || text.contains("space_header_invalid")
     }
-
-    /// A.2: on such an error, forget the workspace so the next request lands in Workspace Pribadi. True when it did.
-    @discardableResult
-    static func recover(from error: Error) -> Bool {
-        guard isSpaceError(error) else { return false }
-        clear()
-        return true
-    }
 }
 
 /// `from()` and `rpc()` of the Supabase client with the `x-saku-space` header added. Used for everything that belongs to a
