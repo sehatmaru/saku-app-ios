@@ -15,6 +15,7 @@ struct SakuApp: App {
         WindowGroup {
             RootView()
                 .environmentObject(authViewModel)
+                .opensLegalLinksInApp()
                 .onChange(of: scenePhase) { _, phase in
                     guard phase == .active else { return }
                     DraftStore.shared.ingestSharedText()
