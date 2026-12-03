@@ -19,7 +19,7 @@ struct SignInView: View {
             + link(L("Syarat dan Ketentuan"), LegalLinks.terms)
             + AttributedString(L(" dan "))
             + link(L("Kebijakan Privasi"), LegalLinks.privacy)
-            + AttributedString(L(", termasuk penyimpanan datamu di server di India."))
+            + AttributedString(".")
     }
 
     var body: some View {
