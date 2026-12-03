@@ -59,7 +59,7 @@ struct AIQuotaView: View {
                     ForEach(quota.uses, id: \.label) { use in row(icon: use.icon, title: use.label, sub: nil, value: "\(use.count)", valueColor: Color.appText) }
                 }
                 .padding(.top, 6)
-                Text("Mencatat dengan mengetik biasa tidak memakai jatah. Jatah hanya terpakai saat AI membaca teks bebas, foto struk, atau email.")
+                Text("Mencatat dengan mengetik biasa tidak memakai jatah. Jatah hanya terpakai saat AI membaca teks bebas atau foto struk.")
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
 
                 if !plus.isPlus {

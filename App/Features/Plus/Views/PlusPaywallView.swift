@@ -470,7 +470,7 @@ private struct PlusSuccessView: View {
 
     private var tiles: [(String, String)] { [
         ("infinity", L("Tanpa batas")), ("bell.badge", L("Notifikasi bank")), ("camera", L("Foto struk")),
-        ("envelope", L("Email tagihan")), ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI lebih banyak")),
+        ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI tanpa batas")),
     ] }
 
     private var cta: String {

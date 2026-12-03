@@ -28,10 +28,10 @@ struct AIQuota: Equatable {
         }
     }
 
-    /// Used / total split the way the page lists it: free text, receipt photos, email.
+    /// Used / total split the way the page lists it: free text and receipt photos.
     var uses: [(icon: String, label: String, count: Int)] {
-        let text = Int((Double(used) * 0.6).rounded()), photo = Int((Double(used) * 0.3).rounded())
-        return [("textformat", L("Teks bebas"), text), ("camera", L("Foto struk"), photo), ("envelope", L("Email"), used - text - photo)]
+        let text = Int((Double(used) * 0.6).rounded()), photo = used - text
+        return [("textformat", L("Teks bebas"), text), ("camera", L("Foto struk"), photo)]
     }
 }
 

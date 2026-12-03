@@ -29,7 +29,7 @@ struct PlusStatusView: View {
     }
 
     private var features: [String] {
-        [L("Catat dari notifikasi"), L("Foto struk dan screenshot"), L("Penerusan email"), L("Laporan PDF")]
+        [L("Catat dari notifikasi"), L("Foto struk dan screenshot"), L("Laporan PDF")]
     }
 
     var body: some View {
@@ -185,7 +185,7 @@ struct PlusStatusView: View {
     private var tiles: some View {
         let locked = phase == .ended
         let items = [("infinity", L("Tanpa batas")), ("bell", L("Notifikasi bank")), ("camera", L("Foto struk")),
-                     ("envelope", L("Email tagihan")), ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI tanpa batas"))]
+                     ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI tanpa batas"))]
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
             ForEach(Array(items.enumerated()), id: \.offset) { index, item in
                 VStack(alignment: .leading, spacing: 8) {

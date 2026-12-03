@@ -2373,16 +2373,6 @@
         }
       }
     },
-    "AI lebih banyak": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More AI"
-          }
-        }
-      }
-    },
     "AI mati. Jatah tidak terpakai.": {
       "localizations": {
         "en": {
@@ -4389,16 +4379,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Purchases after this date go on next month's bill."
-          }
-        }
-      }
-    },
-    "Belanja · BCA · dari email": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shopping · BCA · from email"
           }
         }
       }
@@ -6993,22 +6973,12 @@
         }
       }
     },
-    "Catat dari notifikasi, foto struk, dan email terusan. Draf yang sudah ada tetap bisa disimpan.": {
+    "Catat dari notifikasi dan foto struk. Draf yang sudah ada tetap bisa disimpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Logging from notifications, receipt photos and forwarded email. Existing drafts can still be saved."
-          }
-        }
-      }
-    },
-    "Catat dari notifikasi, foto struk, dan penerusan email. Draf yang sudah ada tetap bisa disimpan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logging from notifications, receipt photos and forwarded email. Drafts you already have can still be saved."
+            "value": "Logging from notifications and receipt photos. Existing drafts can still be saved."
           }
         }
       }
@@ -7849,16 +7819,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "From wallet"
-          }
-        }
-      }
-    },
-    "Dari email": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From email"
           }
         }
       }
@@ -9653,16 +9613,6 @@
         }
       }
     },
-    "Draf · Belanja · dari email": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Draft · Shopping · from email"
-          }
-        }
-      }
-    },
     "Draf · Makan · dari notifikasi BCA": {
       "localizations": {
         "en": {
@@ -9849,16 +9799,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "This email is used to sign in and can't be changed here."
-          }
-        }
-      }
-    },
-    "Email tagihan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Billing email"
           }
         }
       }
@@ -16493,12 +16433,12 @@
         }
       }
     },
-    "Mencatat dengan mengetik biasa tidak memakai jatah. Jatah hanya terpakai saat AI membaca teks bebas, foto struk, atau email.": {
+    "Mencatat dengan mengetik biasa tidak memakai jatah. Jatah hanya terpakai saat AI membaca teks bebas atau foto struk.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Typing normally doesn't use your quota. It's only used when AI reads free text, receipt photos or email."
+            "value": "Typing normally doesn't use your quota. It's only used when AI reads free text or receipt photos."
           }
         }
       }
@@ -18449,16 +18389,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recorded by"
-          }
-        }
-      }
-    },
-    "Penerusan email": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Email forwarding"
           }
         }
       }
@@ -20993,12 +20923,12 @@
         }
       }
     },
-    "Sakuu Plus membuka semua batas dan mencatat otomatis dari bank, struk, dan email.": {
+    "Sakuu Plus membuka semua batas dan mencatat otomatis dari bank dan struk.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sakuu Plus lifts every limit and records automatically from your bank, receipts and email."
+            "value": "Sakuu Plus lifts every limit and records automatically from your bank and receipts."
           }
         }
       }
@@ -25589,16 +25519,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Closed"
-          }
-        }
-      }
-    },
-    "Teruskan email, draf siap disimpan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forward an email, the draft is ready to save"
           }
         }
       }
