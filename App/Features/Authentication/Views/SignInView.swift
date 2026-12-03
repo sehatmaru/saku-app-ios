@@ -40,21 +40,19 @@ struct SignInView: View {
 
     private var login: some View {
         VStack(spacing: 0) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Sakuu")
-                    .font(.wordmark(22))
-                    .tracking(-0.5)
-                    .foregroundStyle(.white)
-                    .padding(.top, 20)
-                    .padding(.leading, 24)
+            VStack(spacing: 20) {
                 Spacer(minLength: 16)
                 PocketLogo(isOpen: isLogoOpen, stagger: 0.14, duration: 1)
-                    .frame(maxWidth: 260, maxHeight: 260)
-                    .frame(maxWidth: .infinity)
+                    .frame(maxWidth: 240, maxHeight: 240)
                     .contentShape(Rectangle())
                     .onTapGesture { playLogo() }
-                    .padding(.bottom, 40)
+                Text("Sakuu")
+                    .font(.wordmark(40))
+                    .tracking(-1.4)
+                    .foregroundStyle(.white)
+                Spacer(minLength: 16)
             }
+            .frame(maxWidth: .infinity)
 
             sheet
         }
