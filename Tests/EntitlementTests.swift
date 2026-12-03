@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Epic 11 foundation: the one entitlement gate (US8) and the wallet limit (US9).
 @MainActor

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement 3 (SAKU-735): a notification that is already recorded as a running installment or an
 /// active recurring bill does not become a draft; it shows as an information row with Batalkan.

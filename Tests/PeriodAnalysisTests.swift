@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Analisis Periode (Fitur 7) US1: headline and projected score.
 @MainActor

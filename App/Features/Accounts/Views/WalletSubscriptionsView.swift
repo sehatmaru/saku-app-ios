@@ -139,7 +139,7 @@ struct WalletSubscriptionsView: View {
 
     /// Says up front that bills post themselves, so nobody adds them by hand as well.
     private var autoNote: some View {
-        Label("Tagihan dicatat otomatis sebagai pengeluaran saat kamu membuka Saku di tanggal tagih. Kalau baru dibuka setelahnya, tetap dicatat dengan tanggal tagihnya.",
+        Label("Tagihan dicatat otomatis sebagai pengeluaran saat kamu membuka Sakuu di tanggal tagih. Kalau baru dibuka setelahnya, tetap dicatat dengan tanggal tagihnya.",
               systemImage: "info.circle")
             .font(.app(13))
             .foregroundStyle(Color.appTextSecondary)

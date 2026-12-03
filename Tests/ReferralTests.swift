@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Fitur 2 (Referral): what the app does with the server's answers (TC 26-36).
 final class ReferralTests: XCTestCase {

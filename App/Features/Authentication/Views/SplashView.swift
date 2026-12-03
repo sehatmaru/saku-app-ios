@@ -22,7 +22,7 @@ struct SplashView: View {
 
             HStack(spacing: 12) {
                 logo
-                Text("Saku")
+                Text("Sakuu")
                     .font(.wordmark(40))
                     .tracking(-1.4)
                     .foregroundStyle(.white)

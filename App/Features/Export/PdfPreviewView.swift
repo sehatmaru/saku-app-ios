@@ -15,7 +15,7 @@ struct PdfPreviewView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
                 Text(L("Laporan PDF lengkap")).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
-                Text(L("Pratinjau %@. Analisis dan saran terbuka dengan Saku Plus.", periodLabel))
+                Text(L("Pratinjau %@. Analisis dan saran terbuka dengan Sakuu Plus.", periodLabel))
                     .font(.app(15)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
             }
 
@@ -42,7 +42,7 @@ struct PdfPreviewView: View {
         .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            SmartSheetFooter(primary: L("Buka dengan Saku Plus"), secondary: L("Nanti saja"),
+            SmartSheetFooter(primary: L("Buka dengan Sakuu Plus"), secondary: L("Nanti saja"),
                              onPrimary: { paywall = .pdfReport }, onSecondary: { dismiss() })
         }
         .presentationDetents([.large])
@@ -61,7 +61,7 @@ struct PdfPreviewView: View {
         VStack(alignment: .leading, spacing: 16) {
             VStack(alignment: .leading, spacing: 2) {
                 HStack {
-                    Text("Saku").font(.app(12, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                    Text("Sakuu").font(.app(12, weight: .semibold)).foregroundStyle(Color.appPrimary)
                     Spacer()
                     Text("Pratinjau").font(.app(11, weight: .semibold)).foregroundStyle(Color.appPrimary)
                         .padding(.horizontal, 8).padding(.vertical, 2).background(Color.appPrimary.opacity(0.12), in: Capsule())
@@ -135,7 +135,7 @@ struct PdfPreviewView: View {
                 VStack(spacing: 6) {
                     Image(systemName: "lock.fill").font(.system(size: 18)).foregroundStyle(Color.appPrimary)
                         .frame(width: 40, height: 40).background(Color.appBackground, in: Circle())
-                    Text("Analisis dan saran ada di Saku Plus").font(.app(13, weight: .medium)).foregroundStyle(Color.appText)
+                    Text("Analisis dan saran ada di Sakuu Plus").font(.app(13, weight: .medium)).foregroundStyle(Color.appText)
                 }
             }
         }

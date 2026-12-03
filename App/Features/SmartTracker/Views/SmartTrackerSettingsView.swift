@@ -67,7 +67,7 @@ struct SmartTrackerSettingsView: View {
                 if quota.isOut {
                     Text(L("Jatah habis. Dibaca dengan aturan di perangkat.")).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appError)
                         .padding(.horizontal, 24).padding(.top, 12)
-                    textLink(L("Lihat Saku Plus")) { plusReason = .aiHelp }.padding(.horizontal, 24).padding(.top, 4)
+                    textLink(L("Lihat Sakuu Plus")) { plusReason = .aiHelp }.padding(.horizontal, 24).padding(.top, 4)
                 } else if !aiOn && !quota.isPlus {
                     Text(L("AI mati. Jatah tidak terpakai.")).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary)
                         .padding(.horizontal, 24).padding(.top, 12)
@@ -169,7 +169,7 @@ struct SmartTrackerSettingsView: View {
             Text(L("Jatah AI bulan ini")).font(.app(15)).foregroundStyle(Color.appTextSecondary)
             if quota.isPlus {
                 Text(L("Tanpa batas")).font(.app(40, weight: .ultraLight)).tracking(-1).foregroundStyle(Color.appPrimary)
-                Text(L("Saku Plus aktif. AI tanpa batas.")).font(.app(13)).lineSpacing(3).foregroundStyle(Color.appTextSecondary)
+                Text(L("Sakuu Plus aktif. AI tanpa batas.")).font(.app(13)).lineSpacing(3).foregroundStyle(Color.appTextSecondary)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text("\(quota.left ?? 0)").font(.app(52, weight: .ultraLight)).tracking(-1.5).monospacedDigit()

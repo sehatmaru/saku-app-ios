@@ -270,7 +270,7 @@ struct WorkspaceHost: ViewModifier {
             .onChange(of: store.resetNotice) { _, notice in
                 guard notice else { return }
                 store.resetNotice = false
-                ToastCenter.shared.show(L("Workspace default-mu sudah tidak tersedia. Saku membuka Workspace Pribadi."))
+                ToastCenter.shared.show(L("Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi."))
                 if let personal = store.personal { Task { try? await store.setDefault(personal) } }
             }
             .fullScreenCover(isPresented: $showsWizard) {

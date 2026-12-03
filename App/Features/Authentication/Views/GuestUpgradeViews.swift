@@ -95,7 +95,7 @@ struct GuestUpgradeButtons: View {
             .buttonStyle(.plain)
             .disabled(authViewModel.isLinking)
 
-            Text("Kalau akun Google/Apple ini sudah punya akun Saku, kamu bisa beralih ke akun itu.")
+            Text("Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu bisa beralih ke akun itu.")
                 .font(.app(12)).foregroundStyle(Color.appTextSecondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
@@ -267,8 +267,8 @@ struct GuestLinkSheet: View {
     private var beforeLogin: some View {
         VStack(alignment: .leading, spacing: 12) {
             heading(L("Simpan datamu ke akun ini?"),
-                    L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
-            Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
+                    L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
+            Text(L("Data tamu dihapus bila Sakuu tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
                 .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -310,7 +310,7 @@ struct GuestLinkSheet: View {
 
     private func working(_ text: String) -> some View {
         VStack(alignment: .leading, spacing: 18) {
-            heading(text, L("Sebentar ya, jangan tutup Saku."))
+            heading(text, L("Sebentar ya, jangan tutup Sakuu."))
             ProgressView().controlSize(.large).tint(Color.appPrimary)
         }
     }

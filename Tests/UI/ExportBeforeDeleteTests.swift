@@ -36,7 +36,7 @@ final class ExportBeforeDeleteTests: XCTestCase {
         usleep(900_000)
         if !profil.isSelected { profil.tap() }
 
-        try XCTSkipIf(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Saku versi")).firstMatch.exists,
+        try XCTSkipIf(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Sakuu versi")).firstMatch.exists,
                       "guest account: Hapus akun is not offered")
 
         walkToConfirmation(app)

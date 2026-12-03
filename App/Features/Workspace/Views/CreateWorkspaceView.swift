@@ -463,7 +463,7 @@ struct CreateWorkspaceView: View {
         VStack(alignment: .leading, spacing: 16) {
             header(L("Kategori awal"), L("Pilih titik awal untuk kategori Workspace ini."))
             VStack(spacing: 12) {
-                choiceCard(L("Kategori bawaan Saku"), L("Mulai dengan daftar kategori standar."), icon: "square.grid.2x2", on: !copiesCategories, weight: .filled) { copiesCategories = false }
+                choiceCard(L("Kategori bawaan Sakuu"), L("Mulai dengan daftar kategori standar."), icon: "square.grid.2x2", on: !copiesCategories, weight: .filled) { copiesCategories = false }
                 choiceCard(L("Salin dari Workspace Pribadi"), L("Pakai kategori yang sudah kamu buat."), icon: "doc.on.doc", on: copiesCategories, weight: .filled) { copiesCategories = true }
             }
             infoNote(Text(L("Kategori tiap Workspace berdiri sendiri. Mengubahnya di sini tidak memengaruhi Workspace lain.")))
@@ -682,7 +682,7 @@ struct CreateWorkspaceView: View {
 
     private func shareText(_ invite: WorkspaceInvite) -> String {
         let until = invite.expiryDate.map { Self.expiryFormat.string(from: $0) } ?? ""
-        return L("Gabung ke Workspace %@ di Saku. Kode undangan: %@. Berlaku sampai %@.", trimmedName, InviteCode.grouped(invite.code), until)
+        return L("Gabung ke Workspace %@ di Sakuu. Kode undangan: %@. Berlaku sampai %@.", trimmedName, InviteCode.grouped(invite.code), until)
     }
 
     private static let expiryFormat: DateFormatter = {

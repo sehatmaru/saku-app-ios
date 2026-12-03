@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement 1 - Statistik Periode: the numbers behind the page.
 @MainActor
@@ -18,9 +18,9 @@ final class PeriodStatisticsTests: XCTestCase {
     private func date(_ y: Int, _ m: Int, _ d: Int) -> Date { calendar.date(from: DateComponents(year: y, month: m, day: d, hour: 12))! }
 
     private let categories = [
-        Saku.Category(id: "makan", name: "Makan", icon: nil, color: nil, type: .expense, systemKey: nil),
-        Saku.Category(id: "trans", name: "Transport", icon: nil, color: nil, type: .expense, systemKey: nil),
-        Saku.Category(id: "gaji", name: "Gaji", icon: nil, color: nil, type: .income, systemKey: nil),
+        Sakuu.Category(id: "makan", name: "Makan", icon: nil, color: nil, type: .expense, systemKey: nil),
+        Sakuu.Category(id: "trans", name: "Transport", icon: nil, color: nil, type: .expense, systemKey: nil),
+        Sakuu.Category(id: "gaji", name: "Gaji", icon: nil, color: nil, type: .income, systemKey: nil),
     ]
     private let accounts = [
         Account(id: "bca", name: "BCA", type: .bank, icon: nil, isArchived: false, isDefault: true, openingBalance: 0, creditLimit: nil, dueDate: nil),
@@ -177,7 +177,7 @@ final class PeriodStatisticsTests: XCTestCase {
 
     func testMoreThanFourCategoriesBecomeLainnya() {
         var f = fixture()
-        let many = (1...6).map { Saku.Category(id: "c\($0)", name: "K\($0)", icon: nil, color: nil, type: .expense, systemKey: nil) }
+        let many = (1...6).map { Sakuu.Category(id: "c\($0)", name: "K\($0)", icon: nil, color: nil, type: .expense, systemKey: nil) }
         f.transactions += many.enumerated().map { txn(.expense, Double(($0.offset + 1) * 100_000), $0.element.id, date(2026, 10, 3)) }
         let r = PeriodStatistics.make(transactions: f.transactions, categories: categories + many, accounts: accounts, budgetLines: [],
                                       cycle: cycle, interval: f.interval, now: f.now, calendar: calendar)

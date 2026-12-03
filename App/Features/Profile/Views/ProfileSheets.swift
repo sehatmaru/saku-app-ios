@@ -201,7 +201,7 @@ struct LanguageSheet: View {
             .padding(.horizontal, 24)
             .padding(.top, 18)
 
-            Text(L("Seluruh teks di Saku memakai bahasa yang dipilih."))
+            Text(L("Seluruh teks di Sakuu memakai bahasa yang dipilih."))
                 .font(.app(13))
                 .foregroundStyle(Color.appTextSecondary)
                 .frame(maxWidth: .infinity, alignment: .center)
@@ -560,7 +560,7 @@ struct ExportSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 8) {
                         plusPill
-                        Text(L("Laporan PDF khusus Saku Plus")).font(.app(15, weight: .semibold))
+                        Text(L("Laporan PDF khusus Sakuu Plus")).font(.app(15, weight: .semibold))
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         RoundedRectangle(cornerRadius: 4).fill(Color.appBorder).frame(height: 8).frame(maxWidth: 140, alignment: .leading)
@@ -684,13 +684,13 @@ struct ExportSheet: View {
         defer { isBuilding = false }
         let stamp = CsvExport.date(Date())
         let files: [(name: String, csv: String)] = [
-            ("saku-transaksi-\(stamp).csv", CsvExport.transactions(viewModel.scoped, accounts: viewModel.accounts,
+            ("sakuu-transaksi-\(stamp).csv", CsvExport.transactions(viewModel.scoped, accounts: viewModel.accounts,
                                                                     categories: viewModel.categories,
                                                                     intervals: selectedIntervals, delimiter: .pipe, recorders: viewModel.recorderNames)),
-            ("saku-dompet-\(stamp).csv", CsvExport.wallets(viewModel.accounts, delimiter: .pipe)),
-            ("saku-budget-\(stamp).csv", CsvExport.budgets(viewModel.budgets, categories: viewModel.categories, delimiter: .pipe))
+            ("sakuu-dompet-\(stamp).csv", CsvExport.wallets(viewModel.accounts, delimiter: .pipe)),
+            ("sakuu-budget-\(stamp).csv", CsvExport.budgets(viewModel.budgets, categories: viewModel.categories, delimiter: .pipe))
         ]
-        if let url = viewModel.zip(files, name: "saku-ekspor-\(stamp).zip") { sharing = ExportFile(urls: [url]) } else { showsFailure = true }
+        if let url = viewModel.zip(files, name: "sakuu-ekspor-\(stamp).zip") { sharing = ExportFile(urls: [url]) } else { showsFailure = true }
     }
 
     private func exportPdf() {

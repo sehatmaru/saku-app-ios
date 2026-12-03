@@ -110,7 +110,7 @@ final class WorkspaceStore: ObservableObject {
         }
         var message: String {
             switch kind {
-            case .accessLost: L("Kamu tidak lagi punya akses ke Workspace itu. Saku membuka Workspace utamamu.")
+            case .accessLost: L("Kamu tidak lagi punya akses ke Workspace itu. Sakuu membuka Workspace utamamu.")
             case .draftSaved: L("Workspace ini tidak bisa diisi lagi, jadi catatanmu disimpan sebagai draf. Cek di Konfirmasi transaksi.")
             case .readOnly: L("Kamu belum bisa menambah catatan di sini. Catatan yang sudah ada tetap bisa dilihat.")
             case .ownerOnly: L("Kategori dan budget Workspace ini hanya diatur oleh Pemilik. Kamu tetap bisa melihatnya.")

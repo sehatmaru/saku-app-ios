@@ -119,7 +119,7 @@ struct PocketLogo: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .accessibilityElement()
-        .accessibilityLabel("Saku")
+        .accessibilityLabel("Sakuu")
     }
 
     private func stitching(_ s: CGFloat) -> some View {

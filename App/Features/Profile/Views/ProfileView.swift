@@ -92,8 +92,8 @@ struct ProfileView: View {
                         appearanceSection.stEnter(5)
                         accountSection.stEnter(6)
                         Text(authViewModel.currentUser?.isGuest == true
-                             ? L("Saku versi %@", appVersion)
-                             : L("Bergabung sejak %@ · Saku versi %@", memberSinceDate, appVersion))
+                             ? L("Sakuu versi %@", appVersion)
+                             : L("Bergabung sejak %@ · Sakuu versi %@", memberSinceDate, appVersion))
                             .font(.app(13))
                             .foregroundStyle(Color.appTextTertiary)
                             .multilineTextAlignment(.center)
@@ -154,7 +154,7 @@ struct ProfileView: View {
             }
             // the same pop-up as "Matikan Smart Tracker?" (BUG-36)
             .confirmDialog(isPresented: $showLogoutAlert, icon: "rectangle.portrait.and.arrow.right", destructive: true,
-                           title: L("Keluar dari Saku?"),
+                           title: L("Keluar dari Sakuu?"),
                            message: authViewModel.currentUser?.isGuest == true
                                ? L("Kamu masuk sebagai tamu. Setelah keluar, data akun tamu ini tidak bisa dibuka lagi dan dihapus setelah 90 hari.")
                                : L("Kamu akan keluar. Datamu tetap tersimpan."),
@@ -248,7 +248,7 @@ struct ProfileView: View {
             HStack(spacing: 12) {
                 if let bars = plus.entitlement.bars() { planRing(bars, daysLeft: daysLeft) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(trial ? L("Sisa %lld hari", daysLeft) : L("Saku Plus aktif")).font(.app(16, weight: .semibold))
+                    Text(trial ? L("Sisa %lld hari", daysLeft) : L("Sakuu Plus aktif")).font(.app(16, weight: .semibold))
                     Text(trial ? L("Uji coba Plus s.d. %@", shortUntil) : L("s.d. %@", longUntil))
                         .font(.app(13)).foregroundStyle(Color(light: 0xE3F4EC, dark: 0xE3F4EC))
                         .minimumScaleFactor(0.8)
@@ -291,14 +291,14 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
                 Image(systemName: "crown.fill").font(.system(size: 18)).foregroundStyle(Color.appInvestment)
-                Text(L("Coba Saku Plus")).font(.app(18, weight: .semibold))
+                Text(L("Coba Sakuu Plus")).font(.app(18, weight: .semibold))
             }
             VStack(alignment: .leading, spacing: 8) {
                 benefit(L("Semua fitur terbuka"))
                 benefit(L("Bantuan AI tanpa batas"))
                 benefit(L("Ekspor dan laporan lengkap"))
             }
-            PrimaryButton(title: L("Coba Saku Plus")) { showsPlusPage = true }
+            PrimaryButton(title: L("Coba Sakuu Plus")) { showsPlusPage = true }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -321,11 +321,11 @@ struct ProfileView: View {
                 Image(systemName: "checkmark.shield").font(.system(size: 22)).foregroundStyle(Color.appPrimary)
                 Text(L("Amankan datamu")).font(.app(20, weight: .semibold))
             }
-            Text(L("Masuk supaya datamu tetap ada saat ganti iPhone atau menginstal ulang Saku."))
+            Text(L("Masuk supaya datamu tetap ada saat ganti iPhone atau menginstal ulang Sakuu."))
                 .font(.app(15)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)
-            Text(L("Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
+            Text(L("Data tamu dihapus bila Sakuu tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
                 .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 8)

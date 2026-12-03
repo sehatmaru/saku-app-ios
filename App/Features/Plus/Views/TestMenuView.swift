@@ -43,7 +43,7 @@ struct TestMenuView: View {
                         walletNames: ["BNC", "BCA Visa", "Tunai"], expenseCategories: 7, incomeCategories: 4)
                 }
 
-                header("Saku Plus")
+                header("Sakuu Plus")
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach([("free", "Gratis"), ("trial", "Trial"), ("active", "Aktif"), ("monthly", "Bulanan"), ("grace", "Tenggang"), ("ended", "Berakhir")], id: \.0) { key, title in

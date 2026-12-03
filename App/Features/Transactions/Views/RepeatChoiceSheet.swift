@@ -84,7 +84,7 @@ struct RepeatChoiceSheet: View {
                     .transition(.opacity)
                 }
 
-                Text("Dicatat otomatis sebagai pengeluaran saat kamu membuka Saku di tanggal itu. Tidak bisa digabung dengan Cicilan 0%.")
+                Text("Dicatat otomatis sebagai pengeluaran saat kamu membuka Sakuu di tanggal itu. Tidak bisa digabung dengan Cicilan 0%.")
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 12)

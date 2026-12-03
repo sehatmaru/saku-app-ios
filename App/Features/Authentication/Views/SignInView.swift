@@ -41,7 +41,7 @@ struct SignInView: View {
     private var login: some View {
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Saku")
+                Text("Sakuu")
                     .font(.wordmark(22))
                     .tracking(-0.5)
                     .foregroundStyle(.white)

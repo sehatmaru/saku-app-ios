@@ -1,12 +1,12 @@
 import StoreKit
 import StoreKitTest
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 @MainActor
 final class PlusProductsTests: XCTestCase {
     func testBothPlansLoadFromTheStoreWithTheTrial() async throws {
-        let session = try SKTestSession(configurationFileNamed: "Saku")
+        let session = try SKTestSession(configurationFileNamed: "Sakuu")
         session.disableDialogs = true
         session.clearTransactions()
         // the first request after the session starts can come back empty

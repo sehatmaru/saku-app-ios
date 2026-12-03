@@ -12,7 +12,7 @@ struct ReferralView: View {
 
     private var shareText: String {
         guard let summary else { return "" }
-        return L("Aku pakai Saku buat catat keuangan. Pakai kodeku %@ waktu daftar: %@", summary.code, summary.inviteLink)
+        return L("Aku pakai Sakuu buat catat keuangan. Pakai kodeku %@ waktu daftar: %@", summary.code, summary.inviteLink)
     }
 
     var body: some View {
@@ -188,7 +188,7 @@ struct ReferralHowView: View {
 
     private var steps: [(String, String)] { [
         (L("Bagikan kodemu"), L("Kirim kode atau tautan lewat WhatsApp, pesan, atau aplikasi apa saja.")),
-        (L("Temanmu mendaftar"), L("Ia memasukkan kodemu saat membuat akun Saku. Langkah ini opsional untuknya.")),
+        (L("Temanmu mendaftar"), L("Ia memasukkan kodemu saat membuat akun Sakuu. Langkah ini opsional untuknya.")),
         (L("Transaksi pertama tercatat"), L("Begitu temanmu mencatat transaksi pertamanya, +10 bantuan AI langsung masuk ke akunmu, dan temanmu juga dapat +10.")),
     ] }
 

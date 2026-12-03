@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Analisis Periode (Fitur 7) US2: the three findings.
 @MainActor

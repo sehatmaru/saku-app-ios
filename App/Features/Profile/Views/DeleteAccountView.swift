@@ -86,7 +86,7 @@ struct DeleteAccountView: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(18).background(Color.appFill, in: RoundedRectangle(cornerRadius: 16)).padding(.top, 18)
-            Text("Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Saku.")
+            Text("Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Sakuu.")
                 .font(.app(16)).lineSpacing(3).foregroundStyle(Color.appBody).padding(.top, 14)
             if plus.isPlus { subscriptionNotice }
             Text("Yang ikut terhapus").font(.app(20, weight: .semibold)).padding(.top, 28)
@@ -106,7 +106,7 @@ struct DeleteAccountView: View {
             Image(systemName: "creditcard").font(.system(size: 18)).foregroundStyle(Color.appTextSecondary).padding(.top, 1)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Langgananmu tidak ikut berhenti").font(.app(14, weight: .semibold))
-                Text("Langganan Saku Plus di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.")
+                Text("Langganan Sakuu Plus di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.")
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
                 Button {
                     if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }
@@ -136,7 +136,7 @@ struct DeleteAccountView: View {
     private var surveyStep: some View {
         VStack(alignment: .leading, spacing: 0) {
             Text("Kenapa kamu pergi?").font(.app(28, weight: .bold)).tracking(-0.4).padding(.top, 22)
-            Text("Boleh dilewati. Jawabanmu membantu kami memperbaiki Saku.")
+            Text("Boleh dilewati. Jawabanmu membantu kami memperbaiki Sakuu.")
                 .font(.app(15)).foregroundStyle(Color.appTextSecondary).padding(.top, 6)
             VStack(spacing: 0) {
                 ForEach(AccountDeletion.Reason.allCases) { item in

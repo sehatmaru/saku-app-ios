@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement "Gaji masuk lebih awal" (SAKU-869, US2): an early salary moves the period boundary for that month only.
 final class PeriodShiftTests: XCTestCase {

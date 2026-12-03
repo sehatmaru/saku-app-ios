@@ -56,7 +56,7 @@ final class NotificationManager: @unchecked Sendable {
         for (card, statement) in zip(cards, statements) where card.balance >= 1 {
             let day = TransactionDates.dayMonth.string(from: statement.nextDueDate)
             await add(id: "card-due-next-\(card.id)-3", title: L("Tagihan %@", card.name),
-                      body: L("Tagihan berikutnya jatuh tempo %@. Buka Saku untuk melihat jumlahnya.", day), daysBefore: 3, date: statement.nextDueDate, space: tag(card.id))
+                      body: L("Tagihan berikutnya jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.", day), daysBefore: 3, date: statement.nextDueDate, space: tag(card.id))
             await add(id: "card-due-next-\(card.id)-1", title: L("Tagihan %@", card.name),
                       body: L("Tagihan berikutnya jatuh tempo besok. Bayar penuh supaya tidak kena bunga."), daysBefore: 1, date: statement.nextDueDate, space: tag(card.id))
         }
@@ -176,7 +176,7 @@ final class NotificationManager: @unchecked Sendable {
         let per = entitlement.plan == .monthly ? L("bulan") : L("tahun")
         let body = price.map { L("Setelah itu ditagih %@ per %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.", $0, per) }
             ?? L("Setelah itu ditagih sesuai harga di App Store. Batalkan kapan saja di Pengaturan iPhone › Apple ID.")
-        await add(id: Self.plusTrialID, title: L("Trial Saku Plus berakhir 2 hari lagi"),
+        await add(id: Self.plusTrialID, title: L("Trial Sakuu Plus berakhir 2 hari lagi"),
                   body: body,
                   daysBefore: 2, date: until)
     }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement 5 - Revamp intro: the fixed sample behind the demo on slide 1.
 final class IntroSampleTests: XCTestCase {

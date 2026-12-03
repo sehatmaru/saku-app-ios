@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Backlog 20: a draft made in one workspace and opened in another loses the wallet and category picks that do not exist there.
 @MainActor

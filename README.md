@@ -93,7 +93,7 @@ Migrations are plain SQL files in `Supabase/migrations/` and are run by the owne
 ## Saku Plus and the test switch
 
 Purchases go through StoreKit 2 (`App/Services/PlusPurchases.swift`) with the temporary product ids
-`id.saku.plus.monthly` and `id.saku.plus.yearly`. Debug and TestFlight builds also show an internal switch under
+`id.sakuu.plus.monthly` and `id.sakuu.plus.yearly`. Debug and TestFlight builds also show an internal switch under
 Profil, Paket Saku that sets every Plus state without buying. It must be turned off before an App Store release
 (`app_flags.test_plus_switch`).
 

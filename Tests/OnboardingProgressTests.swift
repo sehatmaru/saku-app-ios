@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// BUG-43: a session restored after the app was closed mid-onboarding must show setup again.
 final class OnboardingProgressTests: XCTestCase {

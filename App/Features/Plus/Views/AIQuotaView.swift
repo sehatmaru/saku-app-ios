@@ -48,7 +48,7 @@ struct AIQuotaView: View {
                 Divider().overlay(Color.appDivider).padding(.top, 22).padding(.bottom, 14)
                 Text("Asal jatah").font(.app(15, weight: .semibold))
                 VStack(spacing: 0) {
-                    row(icon: plus.isPlus ? "crown" : "gift", title: plus.isPlus ? L("Saku Plus") : L("Gratis bulanan"),
+                    row(icon: plus.isPlus ? "crown" : "gift", title: plus.isPlus ? L("Sakuu Plus") : L("Gratis bulanan"),
                         sub: L("Setiap tanggal 1"), value: "+\(quota.base)")
                     row(icon: "person.2", title: L("Dari teman"), sub: L("1 teman bergabung · berlaku sampai 31 Okt"), value: "+\(quota.fromFriends)")
                 }

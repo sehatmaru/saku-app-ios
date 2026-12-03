@@ -106,7 +106,7 @@ enum ReportRenderer {
         let logoSize: CGFloat = 21
         if let logo = logoImage() { logo.draw(in: CGRect(x: marginX, y: y - 1, width: logoSize, height: logoSize)) }
         let wordmark = UIFont(name: "PlusJakartaSans-Regular_ExtraBold", size: 14.25) ?? .systemFont(ofSize: 14.25, weight: .heavy)
-        text("Saku", font: wordmark, color: ink, x: marginX + logoSize + 5.25, y: y + 1, width: 100, kern: -0.3)
+        text("Sakuu", font: wordmark, color: ink, x: marginX + logoSize + 5.25, y: y + 1, width: 100, kern: -0.3)
 
         let right = marginX + width
         let title = secondPage ? L("Lanjutan") : L("Laporan Keuangan")
@@ -279,7 +279,7 @@ enum ReportRenderer {
             cursor += 14
             fill(rowRule, CGRect(x: x, y: cursor - 2, width: w, height: 0.75))
         }
-        let invite = NSMutableAttributedString(string: L("Buat budget di Saku"),
+        let invite = NSMutableAttributedString(string: L("Buat budget di Sakuu"),
                                                attributes: [.font: UIFont.systemFont(ofSize: 7.9, weight: .semibold), .foregroundColor: green])
         invite.append(NSAttributedString(string: " " + L("agar laporan berikutnya menampilkan status Aman, Mendekati, atau Lewat per kategori."),
                                          attributes: [.font: font, .foregroundColor: body]))
@@ -555,7 +555,7 @@ enum ReportRenderer {
         let top = page.height - marginY - 11
         fill(rule, CGRect(x: marginX, y: top - 6.75, width: width, height: 0.75))
         let font = UIFont.systemFont(ofSize: 7.5)
-        text(L("Dibuat dengan Saku"), font: font, color: secondary, x: marginX, y: top, width: 200)
+        text(L("Dibuat dengan Sakuu"), font: font, color: secondary, x: marginX, y: top, width: 200)
         let label = L("Halaman %lld dari %lld", number, count)
         text(label, font: font, color: secondary, x: marginX + width - textWidth(label, font: font), y: top, width: 200)
     }

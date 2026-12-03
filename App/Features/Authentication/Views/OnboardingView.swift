@@ -166,7 +166,7 @@ private struct IntroSlide: View {
     private struct Copy { let title: String; let text: String }
     private var copy: Copy {
         switch kind {
-        case 0: Copy(title: L("Catat cukup satu kalimat."), text: L("Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Saku yang rapikan."))
+        case 0: Copy(title: L("Catat cukup satu kalimat."), text: L("Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Sakuu yang rapikan."))
         case 1: Copy(title: L("Semua dompet dan budgetmu, satu layar."), text: L("Bank, e-wallet, tunai, sampai kartu kredit. Sisa budget kelihatan jelas, dari hijau sampai merah."))
         case 2: Copy(title: L("Catat bersama, tetap rapi."), text: L("Buat Workspace untuk pasangan, keluarga, atau usaha. Setiap catatan menunjukkan siapa yang mencatat."))
         default: Copy(title: L("Kamu yang pegang kendali."), text: L("Tiap catatan kamu cek dulu sebelum tersimpan. Datamu bisa kamu hapus kapan saja."))

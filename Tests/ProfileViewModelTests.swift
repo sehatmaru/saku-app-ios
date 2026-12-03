@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 @MainActor
 final class ProfileViewModelTests: XCTestCase {

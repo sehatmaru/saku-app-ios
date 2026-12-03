@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// BUG-31: what was spent in a budget's current period is computed on the device from the
 /// transactions already fetched, instead of one HTTP call per budget that failed silently to 0.

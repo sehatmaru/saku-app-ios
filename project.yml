@@ -1,7 +1,7 @@
-name: Saku
+name: Sakuu
 options:
   developmentLanguage: id
-  bundleIdPrefix: id.saku
+  bundleIdPrefix: id.sakuu
   deploymentTarget:
     iOS: "18.0"
   xcodeVersion: "16.0"
@@ -25,17 +25,18 @@ settings:
     DEVELOPMENT_TEAM: ""
 
 targets:
-  Saku:
+  Sakuu:
     type: application
     platform: iOS
     sources:
       - App
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: id.saku.apps
+        PRODUCT_BUNDLE_IDENTIFIER: id.sakuu.app
         INFOPLIST_FILE: App/Resources/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Sakuu
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        CODE_SIGN_ENTITLEMENTS: App/Resources/Saku.entitlements
+        CODE_SIGN_ENTITLEMENTS: App/Resources/Sakuu.entitlements
     dependencies:
       - package: Supabase
         product: Supabase
@@ -43,8 +44,8 @@ targets:
         product: GoogleSignIn
       - package: GoogleSignIn
         product: GoogleSignInSwift
-      - target: SakuShare
-  SakuTests:
+      - target: SakuuShare
+  SakuuTests:
     type: bundle.unit-test
     platform: iOS
     sources:
@@ -52,22 +53,22 @@ targets:
         excludes:
           - "UI"
     dependencies:
-      - target: Saku
+      - target: Sakuu
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: id.saku.tests
-  SakuUITests:
+        PRODUCT_BUNDLE_IDENTIFIER: id.sakuu.tests
+  SakuuUITests:
     type: bundle.ui-testing
     platform: iOS
     sources:
       - Tests/UI
     dependencies:
-      - target: Saku
+      - target: Sakuu
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: id.saku.uitests
-        TEST_TARGET_NAME: Saku
-  SakuShare:
+        PRODUCT_BUNDLE_IDENTIFIER: id.sakuu.uitests
+        TEST_TARGET_NAME: Sakuu
+  SakuuShare:
     type: app-extension
     platform: iOS
     sources:
@@ -76,24 +77,24 @@ targets:
       - path: App/Shared/Utilities/ImageReader.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: id.saku.apps.share
+        PRODUCT_BUNDLE_IDENTIFIER: id.sakuu.app.share
         INFOPLIST_FILE: Extensions/Share/Info.plist
-        CODE_SIGN_ENTITLEMENTS: Extensions/Share/SakuShare.entitlements
+        CODE_SIGN_ENTITLEMENTS: Extensions/Share/SakuuShare.entitlements
         SKIP_INSTALL: YES
 
 schemes:
-  Saku:
+  Sakuu:
     build:
       targets:
-        Saku: all
+        Sakuu: all
     run:
       config: Debug
-      storeKitConfiguration: Tests/Saku.storekit
+      storeKitConfiguration: Tests/Sakuu.storekit
     test:
       config: Debug
       targets:
-        - SakuTests
-        - SakuUITests
+        - SakuuTests
+        - SakuuUITests
     profile:
       config: Release
     analyze:

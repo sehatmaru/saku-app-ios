@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Design "Sheet Pengaturan": "Buat laporan PDF" draws the summary on the device.
 final class PdfReportTests: XCTestCase {
@@ -15,7 +15,7 @@ final class PdfReportTests: XCTestCase {
 
     private let wallet = Account(id: "bca", name: "BCA", type: .bank, icon: nil, isArchived: false, isDefault: true,
                                  openingBalance: 0, currentBalance: 2_500_000, creditLimit: nil, dueDate: nil)
-    private let coffee = Saku.Category(id: "kopi", name: "Makan, Minum", icon: nil, color: nil, type: .expense, systemKey: nil)
+    private let coffee = Sakuu.Category(id: "kopi", name: "Makan, Minum", icon: nil, color: nil, type: .expense, systemKey: nil)
 
     private var transactions: [Transaction] {
         [Transaction(id: "t1", accountId: "bca", counterpartyAccountId: nil, categoryId: "kopi", amount: 25_000,
@@ -101,7 +101,7 @@ final class PdfReportTests: XCTestCase {
     }
 
     func testCategoriesKeepFourBiggestAndGroupTheRestAsLainnya() {
-        let cats = (1...6).map { Saku.Category(id: "c\($0)", name: "K\($0)", icon: nil, color: nil, type: .expense, systemKey: nil) }
+        let cats = (1...6).map { Sakuu.Category(id: "c\($0)", name: "K\($0)", icon: nil, color: nil, type: .expense, systemKey: nil) }
         let txns = (1...6).map { Transaction(id: "t\($0)", accountId: "bca", counterpartyAccountId: nil, categoryId: "c\($0)",
                                               amount: Double($0) * 100, type: .expense, description: nil, note: nil,
                                               date: interval.start.addingTimeInterval(86_400), delta: nil) }
@@ -114,7 +114,7 @@ final class PdfReportTests: XCTestCase {
     }
 
     func testFileNameCarriesThePeriod() {
-        XCTAssertTrue(model([]).fileName.hasPrefix("saku-laporan-20"))
+        XCTAssertTrue(model([]).fileName.hasPrefix("sakuu-laporan-20"))
         XCTAssertTrue(model([]).fileName.hasSuffix(".pdf"))
         XCTAssertTrue(model([]).fileName.contains("_"))
     }

@@ -325,9 +325,9 @@ struct WorkspaceSettingsView: View {
     private var defaultMessage: String {
         let name = workspace?.displayName ?? ""
         guard let old = store.spaces.first(where: { $0.isDefault && !$0.isReadOnly && $0.daysUntilDeletion == nil && $0.id != workspaceId }) else {
-            return L("%@ terbuka pertama saat Saku dijalankan.", name)
+            return L("%@ terbuka pertama saat Sakuu dijalankan.", name)
         }
-        return L("%@ terbuka pertama saat Saku dijalankan. Default sebelumnya: %@.", name, old.displayName)
+        return L("%@ terbuka pertama saat Sakuu dijalankan. Default sebelumnya: %@.", name, old.displayName)
     }
 
     private func defaultRow(_ workspace: Workspace) -> some View {

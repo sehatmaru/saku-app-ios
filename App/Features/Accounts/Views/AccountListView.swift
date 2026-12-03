@@ -1002,7 +1002,7 @@ struct AccountListView: View {
                 .frame(height: 24)
                 .background(Color(light: 0xFFE6D5, dark: 0x4A2A14), in: Capsule())
             }
-            Text(paid + L("Jatuh tempo %@. Kalau sudah kamu bayar di luar Saku, catat supaya terpakai dan status kartu tetap akurat.", Self.dayMonth.string(from: statement.dueDate)))
+            Text(paid + L("Jatuh tempo %@. Kalau sudah kamu bayar di luar Sakuu, catat supaya terpakai dan status kartu tetap akurat.", Self.dayMonth.string(from: statement.dueDate)))
                 .font(.app(14))
                 .foregroundStyle(Color.appBody)
                 .lineSpacing(2)

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Fitur 8, free part (US1 & US2): the CSV files (TC 46-50).
 final class CsvExportTests: XCTestCase {
@@ -17,7 +17,7 @@ final class CsvExportTests: XCTestCase {
                                  openingBalance: 1_000_000, currentBalance: 2_500_000, creditLimit: nil, dueDate: nil)
     private let card = Account(id: "card", name: "BCA Visa", type: .credit, icon: nil, isArchived: false, isDefault: false,
                                openingBalance: 0, currentBalance: 2_500_000, creditLimit: 10_000_000, dueDate: "5", statementDay: 20)
-    private let coffee = Saku.Category(id: "kopi", name: "Makan, Minum", icon: nil, color: nil, type: .expense, systemKey: nil)
+    private let coffee = Sakuu.Category(id: "kopi", name: "Makan, Minum", icon: nil, color: nil, type: .expense, systemKey: nil)
 
     private func txn(_ id: String, type: Transaction.TransactionType = .expense, amount: Double = 25_000, date: Date,
                      account: String = "bca", counterparty: String? = nil, categoryId: String? = "kopi",

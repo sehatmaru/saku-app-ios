@@ -41,7 +41,7 @@ struct DesignGalleryView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         ForEach(sizes, id: \.0) { size, weight, role in
                             HStack(alignment: .firstTextBaseline) {
-                                Text("Saku").font(.app(size, weight: weight)).foregroundStyle(Color.appText)
+                                Text("Sakuu").font(.app(size, weight: weight)).foregroundStyle(Color.appText)
                                 Spacer()
                                 Text(verbatim: "\(Int(size)) · \(role)").font(.app(12)).foregroundStyle(Color.appTextSecondary)
                             }

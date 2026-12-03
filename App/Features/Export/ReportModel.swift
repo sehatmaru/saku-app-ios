@@ -112,7 +112,7 @@ struct ReportModel {
         format.locale = Locale(identifier: "en_US_POSIX")
         format.dateFormat = "yyyy-MM-dd"
         let last = Calendar.current.date(byAdding: .day, value: -1, to: interval.end) ?? interval.end
-        return "saku-laporan-\(format.string(from: interval.start))_\(format.string(from: last)).pdf"
+        return "sakuu-laporan-\(format.string(from: interval.start))_\(format.string(from: last)).pdf"
     }
 
     // MARK: Format

@@ -22,7 +22,7 @@ struct InviteSheet: View {
     private var shareText: String {
         guard let invite else { return "" }
         let until = invite.expiryDate.map { expiryFormat.string(from: $0) } ?? ""
-        return L("Gabung ke Workspace %@ di Saku. Kode undangan: %@. Berlaku sampai %@.", workspace.displayName, InviteCode.grouped(invite.code), until)
+        return L("Gabung ke Workspace %@ di Sakuu. Kode undangan: %@. Berlaku sampai %@.", workspace.displayName, InviteCode.grouped(invite.code), until)
     }
 
     var body: some View {

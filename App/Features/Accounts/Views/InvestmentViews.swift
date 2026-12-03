@@ -432,7 +432,7 @@ struct InvestmentReminderSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             Image(systemName: "bell.slash").font(.system(size: 30)).foregroundStyle(Color.appTextSecondary)
             Text("Notifikasi belum diizinkan").font(.app(20, weight: .semibold)).padding(.top, 12)
-            Text(L("Pengingat %@ sudah kami simpan, tapi baru berjalan setelah kamu mengizinkan notifikasi Saku di Pengaturan iPhone.", chosen.title))
+            Text(L("Pengingat %@ sudah kami simpan, tapi baru berjalan setelah kamu mengizinkan notifikasi Sakuu di Pengaturan iPhone.", chosen.title))
                 .font(.app(15)).foregroundStyle(Color.appTextSecondary).lineSpacing(2).padding(.top, 6).fixedSize(horizontal: false, vertical: true)
             primary(L("Buka Pengaturan")) {
                 if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class NotificationParserTests: XCTestCase {
     private func account(_ id: String, _ name: String, _ type: Account.AccountType) -> Account {
@@ -9,7 +9,7 @@ final class NotificationParserTests: XCTestCase {
 
     private var context: SmartParser.Context {
         SmartParser.Context(accounts: [account("gopay", "GoPay", .ewallet), account("bca", "BCA", .bank)],
-                            categories: [Saku.Category(id: "kopi", name: "Jajan & Kopi", icon: nil, color: nil, type: .expense, systemKey: nil)])
+                            categories: [Sakuu.Category(id: "kopi", name: "Jajan & Kopi", icon: nil, color: nil, type: .expense, systemKey: nil)])
     }
 
     func testForeignCurrencyBecomesEstimatedRupiahWithOriginalInTitle() {

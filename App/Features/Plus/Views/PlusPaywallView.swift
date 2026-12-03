@@ -35,10 +35,10 @@ enum PlusReason: Identifiable, Equatable {
         case .budgets: L("Dengan Plus, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
         case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Plus untuk membuat lebih banyak.")
         case .notifications: L("Notifikasi BCA, GoPay, dan lainnya langsung jadi draf. Kamu tinggal periksa dan simpan.")
-        case .receiptPhoto: L("Ambil foto struk atau screenshot, Saku mengisi jumlah, toko, dan tanggalnya.")
+        case .receiptPhoto: L("Ambil foto struk atau screenshot, Sakuu mengisi jumlah, toko, dan tanggalnya.")
         case .pdfReport: L("Dengan Plus, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
-        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Plus, Saku terus membantu membaca kalimat dan gambar yang sulit.")
-        case .general: L("Saku Plus membuka semua batas dan mencatat otomatis dari bank, struk, dan email.")
+        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Plus, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
+        case .general: L("Sakuu Plus membuka semua batas dan mencatat otomatis dari bank dan struk.")
         }
     }
 
@@ -55,7 +55,7 @@ enum PlusReason: Identifiable, Equatable {
 
 /// The legal pages the App Store asks for, in the language of the app. One base address, so moving the site is one edit.
 enum LegalLinks {
-    static let base = "https://saku-web-two.vercel.app"
+    static let base = "https://sakuu.app"
     private static var english: Bool { AppLanguage.code == "en" }
     static var terms: URL { URL(string: base + (english ? "/en/terms" : "/syarat"))! }
     static var privacy: URL { URL(string: base + (english ? "/en/privacy" : "/privasi"))! }
@@ -126,7 +126,7 @@ struct PlusPaywallView: View {
     private var sheetBody: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Saku Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                Text("Sakuu Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
                 Text(reason.title).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(reason.message).font(.app(15)).foregroundStyle(Color.appTextSecondary)
@@ -207,8 +207,8 @@ struct PlusPaywallView: View {
     }
 
     private var pageTitle: AttributedString {
-        let name = "Saku Plus"
-        var text = AttributedString(L("Coba Saku Plus"))
+        let name = "Sakuu Plus"
+        var text = AttributedString(L("Coba Sakuu Plus"))
         if let range = text.range(of: name) { text[range].foregroundColor = Color.appPrimary }
         return text
     }
@@ -292,7 +292,7 @@ struct PlusPaywallView: View {
             case .cancelled: break
             case .pending: purchaseError = L("Pembelian menunggu persetujuan. Plus terbuka begitu disetujui.")
             case .failed: purchaseError = purchases.productsFailed
-                ? L("Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
             }
         }
@@ -303,7 +303,7 @@ struct PlusPaywallView: View {
         Task {
             defer { restoring = false }
             if await purchases.restore() { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
-            else { purchaseError = L("Tidak ada langganan Saku Plus di Apple ID ini.") }
+            else { purchaseError = L("Tidak ada langganan Sakuu Plus di Apple ID ini.") }
         }
     }
 
@@ -315,7 +315,7 @@ struct PlusPaywallView: View {
             withAnimation(.easeOut(duration: 0.3)) { purchased = true }
         } catch {
             purchaseError = "\(error)".contains("test_plus_off")
-                ? L("Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
         }
     }
@@ -488,10 +488,10 @@ private struct PlusSuccessView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     celebration(t).frame(width: 104, height: 104).padding(.top, 70)
-                    Text("Saku Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                    Text("Sakuu Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
                         .padding(.horizontal, 12).padding(.vertical, 4).background(Color.appPrimary.opacity(0.12), in: Capsule())
                         .fx(Mo.rise(t, 900, 480)).padding(.top, 22)
-                    Text("Selamat datang di Saku Plus").font(.app(30, weight: .bold)).tracking(-0.4).multilineTextAlignment(.center)
+                    Text("Selamat datang di Sakuu Plus").font(.app(30, weight: .bold)).tracking(-0.4).multilineTextAlignment(.center)
                         .foregroundStyle(Color.appText).fx(Mo.rise(t, 1000, 480)).padding(.top, 14)
                     Text("Pilihan yang cerdas untuk keuanganmu. Semua sudah terbuka di setiap perangkat akunmu.")
                         .font(.app(15)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
@@ -584,7 +584,7 @@ private struct PaywallHero: View {
     /// The page has room for a taller scene.
     var tall = false
 
-    private static let sceneCount = 8
+    private static let sceneCount = 7
     private static let duration = 4.8
 
     @State private var index = 0
@@ -596,7 +596,7 @@ private struct PaywallHero: View {
     private var scale: CGFloat { compact ? 0.62 : (tall ? 1.05 : 0.9) }
 
     private var captions: [String] { [
-        L("Notifikasi bank jadi draf, tinggal simpan"), L("Foto struk dibaca otomatis"), L("Teruskan email, draf siap disimpan"),
+        L("Notifikasi bank jadi draf, tinggal simpan"), L("Foto struk dibaca otomatis"),
         L("Dompet, kategori, budget tanpa batas"), L("Bantuan AI tanpa batas"), L("Laporan PDF bulanan"),
         L("Data tetap milikmu"), L("Batalkan kapan saja"),
     ] }
@@ -667,28 +667,19 @@ private struct PaywallHero: View {
         switch index {
         case 0: notificationToDraft(t, badge: AnyView(brandBadge("BCA", Color(light: 0x0060AF, dark: 0x0060AF))),
                                     title: "BCA mobile", body: "Debit Rp45.000 · KOPI KENANGAN", trailing: L("sekarang"),
-                                    pillIcon: "bolt.fill", pill: L("Saku membuat draf"),
+                                    pillIcon: "bolt.fill", pill: L("Sakuu membuat draf"),
                                     icon: "cup.and.saucer", name: "Kopi Kenangan", sub: L("Draf · Makan · dari notifikasi BCA"), amount: "−Rp45.000")
         case 1: receipt(t)
-        case 2: notificationToDraft(t, badge: AnyView(symbolBadge("envelope", Color(light: 0x6E6E73, dark: 0x636366))),
-                                    title: "Tokopedia", body: "Pesanan selesai · Rp249.000", trailing: "Email",
-                                    pillIcon: "arrowshape.turn.up.right.fill", pill: L("Diteruskan ke catat@saku.id"),
-                                    icon: "shippingbox", name: "Tokopedia", sub: L("Draf · Belanja · dari email"), amount: "−Rp249.000")
-        case 3: freeLimit(t)
-        case 4: aiChat(t)
-        case 5: pdfReport(t)
-        case 6: dataStays(t)
+        case 2: freeLimit(t)
+        case 3: aiChat(t)
+        case 4: pdfReport(t)
+        case 5: dataStays(t)
         default: cancelSwitch(t)
         }
     }
 
     private func brandBadge(_ text: String, _ color: Color) -> some View {
         Text(verbatim: text).font(.system(size: 9, weight: .bold)).foregroundStyle(.white)
-            .frame(width: 28, height: 28).background(color, in: RoundedRectangle(cornerRadius: 7))
-    }
-
-    private func symbolBadge(_ name: String, _ color: Color) -> some View {
-        Image(systemName: name).font(.system(size: 15)).foregroundStyle(.white)
             .frame(width: 28, height: 28).background(color, in: RoundedRectangle(cornerRadius: 7))
     }
 
@@ -910,9 +901,9 @@ private struct PaywallHero: View {
         return ZStack(alignment: .topLeading) {
             HStack {
                 ZStack(alignment: .leading) {
-                    Text("Saku Plus").font(.app(12, weight: .semibold)).foregroundStyle(.white)
+                    Text("Sakuu Plus").font(.app(12, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).frame(height: 24).background(Color.appPrimary, in: Capsule()).opacity(out)
-                    Text("Saku Gratis").font(.app(12, weight: .semibold)).foregroundStyle(Color.appText)
+                    Text("Sakuu Gratis").font(.app(12, weight: .semibold)).foregroundStyle(Color.appText)
                         .padding(.horizontal, 10).frame(height: 24).background(Color.paywallSurface, in: Capsule()).fx(inn)
                 }
                 Spacer()
@@ -948,7 +939,7 @@ private struct PaywallHero: View {
             card {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Saku Plus · Tahunan").font(.app(15)).foregroundStyle(Color.appText)
+                        Text("Sakuu Plus · Tahunan").font(.app(15)).foregroundStyle(Color.appText)
                         ZStack(alignment: .leading) {
                             Text("Diperpanjang 15 Okt").font(.app(12)).foregroundStyle(Color.appTextSecondary).opacity(out)
                             Text("Dibatalkan · tanpa biaya").font(.app(12)).foregroundStyle(Color.appText).fx(inn)

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Card: statement prints on the 20th, due on the 5th, Jakarta time.
 final class RunningInstallmentsTests: XCTestCase {

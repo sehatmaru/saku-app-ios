@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class NotificationFilterTests: XCTestCase {
     private func allows(_ title: String, _ sub: String = "", ignore: [String] = [], only: [String] = []) -> Bool {

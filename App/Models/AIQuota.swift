@@ -54,7 +54,7 @@ struct ReferralSummary: Equatable {
     static let bonusCap = 40
     static let perFriend = 10
     /// Where the invitation link points; one place to change once the App Store page exists.
-    static let inviteLinkBase = "https://saku.app/u/"
+    static let inviteLinkBase = "https://sakuu.app/u/"
 
     var code: String
     var friends: [Friend]

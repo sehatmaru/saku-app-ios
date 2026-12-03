@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class AIQuotaReadingTests: XCTestCase {
     private func decode(_ json: String) throws -> AIQuotaReading {

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class BudgetSummaryTests: XCTestCase {
     private func budget(_ amount: Double, spent: Double) -> Budget {

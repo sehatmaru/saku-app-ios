@@ -131,7 +131,7 @@ struct SmartTrackerHomeOverlay: View {
     private var tip: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(L("Catat pakai satu kalimat")).font(.app(15, weight: .semibold))
-            Text(L("Ketuk ✦ lalu tulis “kopi 25rb gopay”. Saku yang menyusun transaksinya."))
+            Text(L("Ketuk ✦ lalu tulis “kopi 25rb gopay”. Sakuu yang menyusun transaksinya."))
                 .font(.app(13)).lineSpacing(2).opacity(0.75)
         }
         .foregroundStyle(Color.stInkText)
@@ -492,7 +492,7 @@ enum ImageNotice: Equatable {
     var message: String {
         switch self {
         case .unreadable: "Gambarnya tidak terbaca. Coba foto ulang atau pilih gambar yang lebih jelas."
-        case .cameraOff: "Saku belum boleh memakai kamera. Kamu masih bisa pilih gambar dari Galeri atau ketik transaksinya."
+        case .cameraOff: "Sakuu belum boleh memakai kamera. Kamu masih bisa pilih gambar dari Galeri atau ketik transaksinya."
         case .tooLong(let shown, _): L("Hanya %lld transaksi pertama yang dibaca, bagi screenshot-nya.", shown)
         }
     }

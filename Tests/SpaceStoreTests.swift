@@ -1,6 +1,6 @@
 import XCTest
 import Supabase
-@testable import Saku
+@testable import Sakuu
 
 /// Answers every request with an empty list and remembers the last request, so a test can read the headers that were sent.
 final class StubProtocol: URLProtocol, @unchecked Sendable {

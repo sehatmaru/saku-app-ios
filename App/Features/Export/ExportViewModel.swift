@@ -99,7 +99,7 @@ final class ExportViewModel: ObservableObject {
     /// Packs the CSVs in one ZIP in the temporary folder. The system zips a folder read "for uploading"; nothing leaves the device.
     func zip(_ files: [(name: String, csv: String)], name: String) -> URL? {
         let fileManager = FileManager.default
-        let folder = fileManager.temporaryDirectory.appendingPathComponent("saku-ekspor-\(UUID().uuidString)", isDirectory: true)
+        let folder = fileManager.temporaryDirectory.appendingPathComponent("sakuu-ekspor-\(UUID().uuidString)", isDirectory: true)
         let output = fileManager.temporaryDirectory.appendingPathComponent(name)
         defer { try? fileManager.removeItem(at: folder) }
         do {

@@ -1,8 +1,8 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class FreeLimitsTests: XCTestCase {
-    private func category(_ id: String, _ type: CategoryType, key: String? = nil) -> Saku.Category {
+    private func category(_ id: String, _ type: CategoryType, key: String? = nil) -> Sakuu.Category {
         Category(id: id, name: id, icon: nil, color: nil, type: type, systemKey: key)
     }
 

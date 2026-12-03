@@ -553,7 +553,7 @@ struct QuickResultSheet: View {
 
     private var plusOfferLink: some View {
         Button { plusReason = .aiHelp } label: {
-            Text(L("Coba Saku Plus untuk AI tanpa batas")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
+            Text(L("Coba Sakuu Plus untuk AI tanpa batas")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
         }
     }

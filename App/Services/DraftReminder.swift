@@ -66,7 +66,7 @@ enum DraftReminder {
             status = await center.notificationSettings().authorizationStatus
         }
         guard status == .authorized || status == .provisional else {
-            return "Izin notifikasi Saku mati. Nyalakan di Pengaturan iOS > Notifikasi > Saku."
+            return "Izin notifikasi Sakuu mati. Nyalakan di Pengaturan iOS > Notifikasi > Sakuu."
         }
         let content = UNMutableNotificationContent()
         content.title = L("Ada %lld draf belum dicek", 1)

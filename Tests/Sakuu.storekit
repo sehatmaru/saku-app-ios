@@ -12,7 +12,7 @@
     {
       "id": "21400001",
       "localizations": [],
-      "name": "Saku Plus",
+      "name": "Sakuu Plus",
       "subscriptions": [
         {
           "adHocOffers": [],
@@ -28,14 +28,14 @@
           },
           "localizations": [
             {
-              "description": "Saku Plus",
-              "displayName": "Saku Plus 1 tahun",
+              "description": "Sakuu Plus",
+              "displayName": "Sakuu Plus 1 tahun",
               "locale": "en_US"
             }
           ],
-          "productID": "id.saku.plus.yearly",
+          "productID": "id.sakuu.plus.yearly",
           "recurringSubscriptionPeriod": "P1Y",
-          "referenceName": "Saku Plus yearly",
+          "referenceName": "Sakuu Plus yearly",
           "subscriptionGroupID": "21400001",
           "type": "RecurringSubscription"
         },
@@ -53,14 +53,14 @@
           },
           "localizations": [
             {
-              "description": "Saku Plus",
-              "displayName": "Saku Plus bulanan",
+              "description": "Sakuu Plus",
+              "displayName": "Sakuu Plus bulanan",
               "locale": "en_US"
             }
           ],
-          "productID": "id.saku.plus.monthly",
+          "productID": "id.sakuu.plus.monthly",
           "recurringSubscriptionPeriod": "P1M",
-          "referenceName": "Saku Plus monthly",
+          "referenceName": "Sakuu Plus monthly",
           "subscriptionGroupID": "21400001",
           "type": "RecurringSubscription"
         }

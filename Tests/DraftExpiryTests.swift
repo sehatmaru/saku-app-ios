@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// TC 45: drafts left for 30 days expire and are removed, and the queue warns beforehand
 /// ("N draf akan dihapus dalam 3 hari ...").

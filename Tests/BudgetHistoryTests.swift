@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class BudgetHistoryTests: XCTestCase {
     private var calendar: Calendar = {

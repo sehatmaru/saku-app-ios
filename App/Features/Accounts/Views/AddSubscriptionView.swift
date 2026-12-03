@@ -90,7 +90,7 @@ struct AddSubscriptionView: View {
                     .padding(.horizontal, 24)
                     .padding(.top, 10)
             } else {
-                Label("Dicatat otomatis saat kamu buka Saku di tanggal ini.", systemImage: "info.circle")
+                Label("Dicatat otomatis saat kamu buka Sakuu di tanggal ini.", systemImage: "info.circle")
                     .font(.app(13))
                     .foregroundStyle(Color.appTextSecondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -504,7 +504,7 @@ struct AddSubscriptionView: View {
     private var daySheet: some View {
         VStack(alignment: .leading, spacing: 0) {
             sheetHeader(L("Tanggal tagih")) { showDaySheet = false }
-            Text("Ditagih tiap bulan di tanggal yang sama, dan dicatat otomatis saat kamu buka Saku di tanggal itu. Titik = sudah ada tagihan.")
+            Text("Ditagih tiap bulan di tanggal yang sama, dan dicatat otomatis saat kamu buka Sakuu di tanggal itu. Titik = sudah ada tagihan.")
                 .font(.app(13))
                 .foregroundStyle(Color.appTextSecondary)
                 .padding(.horizontal, 24)

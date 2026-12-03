@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// SAKU-770: the transaction lists show the hour a transaction was recorded,
 /// and keep the "no time recorded" convention for midnight.

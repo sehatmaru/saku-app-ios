@@ -220,8 +220,8 @@ extension Entitlement {
 /// What an App Store subscription means for Saku Plus (US3, US4). The server maps the same fields the same way
 /// (`entitlementFrom` in the `apple-iap` Edge Function), so a device offline reads what the server would.
 extension Entitlement {
-    static let monthlyProductID = "id.saku.plus.monthly"
-    static let yearlyProductID = "id.saku.plus.yearly"
+    static let monthlyProductID = "id.sakuu.plus.monthly"
+    static let yearlyProductID = "id.sakuu.plus.yearly"
 
     static func plan(forProduct id: String) -> PlusPlan? {
         switch id {

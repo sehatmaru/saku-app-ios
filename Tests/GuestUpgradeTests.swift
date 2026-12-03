@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement 3 - Upgrade akun tamu: when Beranda asks a guest to save their account (TC 305).
 final class GuestUpgradeTests: XCTestCase {

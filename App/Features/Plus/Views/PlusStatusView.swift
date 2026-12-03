@@ -52,7 +52,7 @@ struct PlusStatusView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
-        .navigationTitle(L("Paket Saku"))
+        .navigationTitle(L("Paket Sakuu"))
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .plusOffer($paywall)
@@ -67,9 +67,9 @@ struct PlusStatusView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 0) {
                 Text("Kamu sedang memakai").font(.app(14)).foregroundStyle(.white.opacity(0.7))
-                Text("Saku Gratis").font(.app(30, weight: .semibold)).tracking(-0.3).foregroundStyle(.white)
+                Text("Sakuu Gratis").font(.app(30, weight: .semibold)).tracking(-0.3).foregroundStyle(.white)
             }
-            PrimaryButton(title: L("Join Saku Plus")) { paywall = .general }
+            PrimaryButton(title: L("Join Sakuu Plus")) { paywall = .general }
         }
         .padding(24).frame(maxWidth: .infinity, alignment: .leading)
         .background(Self.ink, in: RoundedRectangle(cornerRadius: 28))
@@ -143,10 +143,10 @@ struct PlusStatusView: View {
             caption = L("Berakhir %@. Datamu tetap aman.", until)
         }
         let (bars, filled) = plus.entitlement.bars() ?? (14, 0)
-        let button = phase == .grace ? L("Perbarui pembayaran") : (phase == .ended ? L("Perpanjang Saku Plus") : nil)
+        let button = phase == .grace ? L("Perbarui pembayaran") : (phase == .ended ? L("Perpanjang Sakuu Plus") : nil)
         return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Label { Text("Saku Plus").font(.app(15, weight: .semibold)) } icon: { Image(systemName: "sparkles").font(.system(size: 15)) }
+                Label { Text("Sakuu Plus").font(.app(15, weight: .semibold)) } icon: { Image(systemName: "sparkles").font(.system(size: 15)) }
                 Spacer()
                 if let tag {
                     Text(tag).font(.app(12, weight: .semibold)).lineLimit(1).fixedSize()
@@ -228,7 +228,7 @@ struct PlusStatusView: View {
         if onPlus, let subscriptionsURL { openURL(subscriptionsURL); return }
         Task {
             if await PlusPurchases.shared.restore() { return }
-            failure = L("Tidak ada langganan Saku Plus di Apple ID ini.")
+            failure = L("Tidak ada langganan Sakuu Plus di Apple ID ini.")
         }
     }
 }

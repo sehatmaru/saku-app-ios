@@ -13,7 +13,7 @@ struct RecordTransactionIntent: AppIntent {
         let added = await MainActor.run { DraftStore.shared.add(text: text, source: .siri) }
         let count = added.count
         await DraftNotifier.announce(added)
-        return .result(dialog: "\(count) draf masuk ke Konfirmasi transaksi di Saku.")
+        return .result(dialog: "\(count) draf masuk ke Konfirmasi transaksi di Sakuu.")
     }
 }
 
@@ -37,10 +37,10 @@ struct ReadImageIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         SakuShortcut.screenshot.noteRun()
         guard PlusStore.cachedIsPlus else {
-            return .result(dialog: await stop("Baca gambar butuh Saku Plus", "Draf yang sudah ada tetap bisa diperiksa dan disimpan."))
+            return .result(dialog: await stop("Baca gambar butuh Sakuu Plus", "Draf yang sudah ada tetap bisa diperiksa dan disimpan."))
         }
         guard SmartTrackerConsent.isGranted else {
-            return .result(dialog: await stop("Smart Tracker belum disetujui", "Buka Saku dan setujui Smart Tracker supaya gambar bisa dibaca."))
+            return .result(dialog: await stop("Smart Tracker belum disetujui", "Buka Sakuu dan setujui Smart Tracker supaya gambar bisa dibaca."))
         }
         guard let cg = ImageReader.downscaled(image.data) else { return .result(dialog: "Gambar tidak bisa dibuka.") }
         let lines = await ImageReader.lines(in: cg)
@@ -54,14 +54,14 @@ struct ReadImageIntent: AppIntent {
             return .result(dialog: "Tidak ada nominal di gambar ini, jadi tidak dibuat draf.")
         }
         await DraftNotifier.announce(read.drafts)
-        return .result(dialog: "\(read.drafts.count) draf masuk ke Konfirmasi transaksi di Saku.")
+        return .result(dialog: "\(read.drafts.count) draf masuk ke Konfirmasi transaksi di Sakuu.")
     }
 }
 
 /// Opens Konfirmasi transaksi.
 struct ReviewDraftsIntent: AppIntent {
     static let title: LocalizedStringResource = "Lihat draf"
-    static let description = IntentDescription("Membuka Konfirmasi transaksi di Saku.")
+    static let description = IntentDescription("Membuka Konfirmasi transaksi di Sakuu.")
     static let openAppWhenRun = true
 
     @MainActor func perform() async throws -> some IntentResult {
@@ -83,7 +83,7 @@ struct RecordFromNotificationIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         SakuShortcut.notification.noteRun()
         // Recording from notifications is a Saku Plus feature; drafts already queued stay (US6, TC 17).
-        guard PlusStore.cachedIsPlus else { return .result(dialog: "Fitur ini butuh Saku Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.") }
+        guard PlusStore.cachedIsPlus else { return .result(dialog: "Fitur ini butuh Sakuu Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.") }
         NotificationFilter.remember(title: notificationTitle)
         guard NotificationFilter.allows(title: notificationTitle, subtitle: subtitle) else {
             return .result(dialog: "Notifikasi diabaikan sesuai pengaturan Notifikasi aplikasi.")
@@ -106,7 +106,7 @@ struct RecordFromNotificationIntent: AppIntent {
         let dialog: IntentDialog = if result.added > 0 {
             "Draf dari notifikasi masuk ke Konfirmasi transaksi."
         } else if result.skipped > 0 {
-            "Notifikasi sudah tercatat di Saku, jadi tidak dibuat draf baru. Bisa dibatalkan di Konfirmasi transaksi."
+            "Notifikasi sudah tercatat di Sakuu, jadi tidak dibuat draf baru. Bisa dibatalkan di Konfirmasi transaksi."
         } else {
             IntentDialog(stringLiteral: nothing)
         }

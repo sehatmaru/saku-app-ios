@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class SmartTextScrubberTests: XCTestCase {
     func testAccountNumberIsRemoved() {

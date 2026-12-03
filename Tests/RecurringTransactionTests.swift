@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class RecurringTransactionTests: XCTestCase {
     private func txn(ref: String?, note: String?) -> Transaction {

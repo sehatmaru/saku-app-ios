@@ -731,22 +731,22 @@
         }
       }
     },
-    "%@ terbuka pertama saat Saku dijalankan.": {
+    "%@ terbuka pertama saat Sakuu dijalankan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ opens first when Saku starts."
+            "value": "%@ opens first when Sakuu starts."
           }
         }
       }
     },
-    "%@ terbuka pertama saat Saku dijalankan. Default sebelumnya: %@.": {
+    "%@ terbuka pertama saat Sakuu dijalankan. Default sebelumnya: %@.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ opens first when Saku starts. Previous default: %@."
+            "value": "%@ opens first when Sakuu starts. Previous default: %@."
           }
         }
       }
@@ -1373,12 +1373,12 @@
         }
       }
     },
-    "%lld draf transaksi menunggu dicek di Saku.": {
+    "%lld draf transaksi menunggu dicek di Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld draft transactions are waiting in Saku."
+            "value": "%lld draft transactions are waiting in Sakuu."
           }
         }
       }
@@ -2683,22 +2683,22 @@
         }
       }
     },
-    "Aku pakai Saku buat catat keuangan. Pakai kodeku %@ waktu daftar: %@": {
+    "Aku pakai Sakuu buat catat keuangan. Pakai kodeku %@ waktu daftar: %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I use Saku to track my money. Use my code %@ when you sign up: %@"
+            "value": "I use Sakuu to track my money. Use my code %@ when you sign up: %@"
           }
         }
       }
     },
-    "Aku pakai Saku buat catat keuangan. Pakai kodeku %@ waktu daftar: saku.app/u/%@": {
+    "Aku pakai Sakuu buat catat keuangan. Pakai kodeku %@ waktu daftar: saku.app/u/%@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I use Saku to track my money. Use my code %@ when you sign up: saku.app/u/%@"
+            "value": "I use Sakuu to track my money. Use my code %@ when you sign up: saku.app/u/%@"
           }
         }
       }
@@ -2843,12 +2843,12 @@
         }
       }
     },
-    "Akunmu dijadwalkan dihapus permanen pada %@. Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Saku.": {
+    "Akunmu dijadwalkan dihapus permanen pada %@. Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your account is scheduled to be deleted permanently on %@. Until then you can cancel it by signing in to Saku again."
+            "value": "Your account is scheduled to be deleted permanently on %@. Until then you can cancel it by signing in to Sakuu again."
           }
         }
       }
@@ -2923,12 +2923,12 @@
         }
       }
     },
-    "Ambil foto struk atau screenshot, Saku mengisi jumlah, toko, dan tanggalnya.": {
+    "Ambil foto struk atau screenshot, Sakuu mengisi jumlah, toko, dan tanggalnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take a receipt photo or screenshot and Saku fills in the amount, store and date."
+            "value": "Take a receipt photo or screenshot and Sakuu fills in the amount, store and date."
           }
         }
       }
@@ -2963,12 +2963,12 @@
         }
       }
     },
-    "Analisis dan saran ada di Saku Plus": {
+    "Analisis dan saran ada di Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Analysis and advice are in Saku Plus"
+            "value": "Analysis and advice are in Sakuu Plus"
           }
         }
       }
@@ -3533,12 +3533,12 @@
         }
       }
     },
-    "Baca gambar butuh Saku Plus": {
+    "Baca gambar butuh Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Read image needs Saku Plus"
+            "value": "Read image needs Sakuu Plus"
           }
         }
       }
@@ -4913,12 +4913,12 @@
         }
       }
     },
-    "Belum ada. Setelah kamu menyimpan draf, Saku mengingat kategori dan dompet pilihanmu untuk kata yang sama.": {
+    "Belum ada. Setelah kamu menyimpan draf, Sakuu mengingat kategori dan dompet pilihanmu untuk kata yang sama.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nothing yet. After you save a draft, Saku remembers your category and wallet for the same word."
+            "value": "Nothing yet. After you save a draft, Sakuu remembers your category and wallet for the same word."
           }
         }
       }
@@ -5403,12 +5403,12 @@
         }
       }
     },
-    "Bergabung sejak %@ · Saku versi %@": {
+    "Bergabung sejak %@ · Sakuu versi %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Joined %@ · Saku version %@"
+            "value": "Joined %@ · Sakuu version %@"
           }
         }
       }
@@ -5573,22 +5573,22 @@
         }
       }
     },
-    "Besok, %@, %@ ditagih untuk 1 tahun Saku Plus.": {
+    "Besok, %@, %@ ditagih untuk 1 tahun Sakuu Plus.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tomorrow, %@, %@ is charged for 1 year of Saku Plus."
+            "value": "Tomorrow, %@, %@ is charged for 1 year of Sakuu Plus."
           }
         }
       }
     },
-    "Besok, %@, Saku Plus ditagih lewat App Store.": {
+    "Besok, %@, Sakuu Plus ditagih lewat App Store.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tomorrow, %@, Saku Plus is billed through the App Store."
+            "value": "Tomorrow, %@, Sakuu Plus is billed through the App Store."
           }
         }
       }
@@ -5733,12 +5733,12 @@
         }
       }
     },
-    "Boleh dilewati. Jawabanmu membantu kami memperbaiki Saku.": {
+    "Boleh dilewati. Jawabanmu membantu kami memperbaiki Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Optional. Your answer helps us improve Saku."
+            "value": "Optional. Your answer helps us improve Sakuu."
           }
         }
       }
@@ -5853,12 +5853,12 @@
         }
       }
     },
-    "Buat budget di Saku": {
+    "Buat budget di Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Make a budget in Saku"
+            "value": "Make a budget in Sakuu"
           }
         }
       }
@@ -6363,32 +6363,32 @@
         }
       }
     },
-    "Buka Saku dan setujui Catat cepat dulu, lalu coba lagi.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Saku and agree to Quick add first, then try again."
-          }
-        }
-      }
-    },
-    "Buka Saku dan setujui Smart Tracker supaya gambar bisa dibaca.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Saku and agree to Smart Tracker so images can be read."
-          }
-        }
-      }
-    },
     "Buka Sakumu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open your Saku"
+            "value": "Open your Sakuu"
+          }
+        }
+      }
+    },
+    "Buka Sakuu dan setujui Catat cepat dulu, lalu coba lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Sakuu and agree to Quick add first, then try again."
+          }
+        }
+      }
+    },
+    "Buka Sakuu dan setujui Smart Tracker supaya gambar bisa dibaca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Sakuu and agree to Smart Tracker so images can be read."
           }
         }
       }
@@ -6483,12 +6483,12 @@
         }
       }
     },
-    "Buka dengan Saku Plus": {
+    "Buka dengan Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Unlock with Saku Plus"
+            "value": "Unlock with Sakuu Plus"
           }
         }
       }
@@ -6933,12 +6933,12 @@
         }
       }
     },
-    "Catat cepat, Siri/Shortcuts, notifikasi, dan Bagikan berhenti membuat draf. Draf yang belum disimpan dan semua yang diingat Saku dihapus dari perangkat ini. Transaksi yang sudah tersimpan tidak berubah. Kamu bisa menyetujui lagi kapan saja.": {
+    "Catat cepat, Siri/Shortcuts, notifikasi, dan Bagikan berhenti membuat draf. Draf yang belum disimpan dan semua yang diingat Sakuu dihapus dari perangkat ini. Transaksi yang sudah tersimpan tidak berubah. Kamu bisa menyetujui lagi kapan saja.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Quick add, Siri/Shortcuts, notifications and Share stop making drafts. Unsaved drafts and everything Saku remembered are deleted from this device. Transactions already saved don't change. You can agree again any time."
+            "value": "Quick add, Siri/Shortcuts, notifications and Share stop making drafts. Unsaved drafts and everything Sakuu remembered are deleted from this device. Transactions already saved don't change. You can agree again any time."
           }
         }
       }
@@ -7073,12 +7073,12 @@
         }
       }
     },
-    "Catat otomatis butuh Saku Plus": {
+    "Catat otomatis butuh Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recording automatically needs Saku Plus"
+            "value": "Recording automatically needs Sakuu Plus"
           }
         }
       }
@@ -7493,22 +7493,22 @@
         }
       }
     },
-    "Coba Saku Plus": {
+    "Coba Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try Saku Plus"
+            "value": "Try Sakuu Plus"
           }
         }
       }
     },
-    "Coba Saku Plus untuk AI tanpa batas": {
+    "Coba Sakuu Plus untuk AI tanpa batas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try Saku Plus for unlimited AI"
+            "value": "Try Sakuu Plus for unlimited AI"
           }
         }
       }
@@ -7663,12 +7663,12 @@
         }
       }
     },
-    "Cukup satu kalimat, Saku yang menyusun transaksinya. Kamu tinggal cek, lalu simpan.": {
+    "Cukup satu kalimat, Sakuu yang menyusun transaksinya. Kamu tinggal cek, lalu simpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Just one sentence, Saku puts the transaction together. You only check it, then save."
+            "value": "Just one sentence, Sakuu puts the transaction together. You only check it, then save."
           }
         }
       }
@@ -7893,12 +7893,12 @@
         }
       }
     },
-    "Dari ingatan Saku": {
+    "Dari ingatan Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "From Saku's memory"
+            "value": "From Sakuu's memory"
           }
         }
       }
@@ -8043,12 +8043,12 @@
         }
       }
     },
-    "Data tamu dihapus bila Saku tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman.": {
+    "Data tamu dihapus bila Sakuu tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guest data is deleted if Saku is not opened for 90 days. Link your account to keep your data safe."
+            "value": "Guest data is deleted if Sakuu is not opened for 90 days. Link your account to keep your data safe."
           }
         }
       }
@@ -8153,12 +8153,12 @@
         }
       }
     },
-    "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Saku, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": {
+    "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your data here will be saved to this account. If this Google/Apple account already has a Saku account, you'll be asked whether to switch to it (this guest data won't come along)."
+            "value": "Your data here will be saved to this account. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along)."
           }
         }
       }
@@ -8523,12 +8523,12 @@
         }
       }
     },
-    "Dibayar dari luar Saku": {
+    "Dibayar dari luar Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paid from outside Saku"
+            "value": "Paid from outside Sakuu"
           }
         }
       }
@@ -8583,12 +8583,12 @@
         }
       }
     },
-    "Dibuat dengan Saku": {
+    "Dibuat dengan Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Made with Saku"
+            "value": "Made with Sakuu"
           }
         }
       }
@@ -8653,22 +8653,22 @@
         }
       }
     },
-    "Dicatat otomatis saat kamu buka Saku di tanggal ini.": {
+    "Dicatat otomatis saat kamu buka Sakuu di tanggal ini.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recorded automatically when you open Saku on this date."
+            "value": "Recorded automatically when you open Sakuu on this date."
           }
         }
       }
     },
-    "Dicatat otomatis sebagai pengeluaran saat kamu membuka Saku di tanggal itu. Tidak bisa digabung dengan Cicilan 0%.": {
+    "Dicatat otomatis sebagai pengeluaran saat kamu membuka Sakuu di tanggal itu. Tidak bisa digabung dengan Cicilan 0%.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recorded automatically as an expense when you open Saku on that date. Can't be combined with 0% Installments."
+            "value": "Recorded automatically as an expense when you open Sakuu on that date. Can't be combined with 0% Installments."
           }
         }
       }
@@ -8853,12 +8853,12 @@
         }
       }
     },
-    "Dikenali oleh pengenalan suara Apple. Saku hanya mengirim teksnya.": {
+    "Dikenali oleh pengenalan suara Apple. Sakuu hanya mengirim teksnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recognised by Apple's speech recognition. Saku only sends the text."
+            "value": "Recognised by Apple's speech recognition. Sakuu only sends the text."
           }
         }
       }
@@ -9063,22 +9063,22 @@
         }
       }
     },
-    "Ditagih tiap bulan di tanggal yang sama, dan dicatat otomatis saat kamu buka Saku di tanggal itu. Titik = sudah ada tagihan.": {
+    "Ditagih tiap bulan di tanggal yang sama, dan dicatat otomatis saat kamu buka Sakuu di tanggal itu. Titik = sudah ada tagihan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Billed every month on the same date, and recorded automatically when you open Saku on that date. A dot = already billed."
+            "value": "Billed every month on the same date, and recorded automatically when you open Sakuu on that date. A dot = already billed."
           }
         }
       }
     },
-    "Diteruskan ke Saku": {
+    "Diteruskan ke Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Forwarded to Saku"
+            "value": "Forwarded to Sakuu"
           }
         }
       }
@@ -9913,12 +9913,12 @@
         }
       }
     },
-    "Fitur ini butuh Saku Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.": {
+    "Fitur ini butuh Sakuu Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This feature needs Saku Plus. Drafts you already have can still be reviewed and saved."
+            "value": "This feature needs Sakuu Plus. Drafts you already have can still be reviewed and saved."
           }
         }
       }
@@ -9963,12 +9963,12 @@
         }
       }
     },
-    "Foto bukti bayar, struk, atau screenshot mutasi. Saku mengubahnya jadi draf transaksi.": {
+    "Foto bukti bayar, struk, atau screenshot mutasi. Sakuu mengubahnya jadi draf transaksi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Photos of payment proofs, receipts or bank history screenshots. Saku turns them into draft transactions."
+            "value": "Photos of payment proofs, receipts or bank history screenshots. Sakuu turns them into draft transactions."
           }
         }
       }
@@ -10083,12 +10083,12 @@
         }
       }
     },
-    "Gabung ke Workspace %@ di Saku. Kode undangan: %@. Berlaku sampai %@.": {
+    "Gabung ke Workspace %@ di Sakuu. Kode undangan: %@. Berlaku sampai %@.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Join the Workspace %@ on Saku. Invite code: %@. Valid until %@."
+            "value": "Join the Workspace %@ on Sakuu. Invite code: %@. Valid until %@."
           }
         }
       }
@@ -11143,22 +11143,22 @@
         }
       }
     },
-    "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat untuk dibaca AI. Anthropic menyimpannya paling lama 30 hari untuk keamanan, tidak dipakai melatih model. Suara dikenali oleh Apple di iPhone-mu; Saku hanya mengirim teksnya.": {
+    "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat untuk dibaca AI. Anthropic menyimpannya paling lama 30 hari untuk keamanan, tidak dipakai melatih model. Suara dikenali oleh Apple di iPhone-mu; Sakuu hanya mengirim teksnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only while AI is on: the text you type, share, or read from an image, the result of voice recognition, and the names of your wallets and categories, without balances. The text is sent to Anthropic (the provider of the Claude AI) in the United States for the AI to read. Anthropic keeps it for up to 30 days for safety and does not use it to train models. Apple recognizes your voice on your iPhone; Saku only sends the text."
+            "value": "Only while AI is on: the text you type, share, or read from an image, the result of voice recognition, and the names of your wallets and categories, without balances. The text is sent to Anthropic (the provider of the Claude AI) in the United States for the AI to read. Anthropic keeps it for up to 30 days for safety and does not use it to train models. Apple recognizes your voice on your iPhone; Sakuu only sends the text."
           }
         }
       }
     },
-    "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke penyedia model bahasa untuk dibaca AI. Tidak dipakai melatih AI. Suara dikenali oleh Apple di iPhone-mu; Saku hanya mengirim teksnya.": {
+    "Hanya saat AI menyala: teks yang kamu ketik, bagikan, atau baca dari gambar, hasil pengenalan suara, serta nama dompet dan kategorimu, tanpa saldo. Teks dikirim ke penyedia model bahasa untuk dibaca AI. Tidak dipakai melatih AI. Suara dikenali oleh Apple di iPhone-mu; Sakuu hanya mengirim teksnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Only while AI is on: text you type, share, or read from an image, speech recognition results, and your wallet and category names, with no balances. The text goes to a language model provider so AI can read it. It is not used to train AI. Apple recognises your voice on your iPhone; Saku only sends the text."
+            "value": "Only while AI is on: text you type, share, or read from an image, speech recognition results, and your wallet and category names, with no balances. The text goes to a language model provider so AI can read it. It is not used to train AI. Apple recognises your voice on your iPhone; Sakuu only sends the text."
           }
         }
       }
@@ -11743,12 +11743,12 @@
         }
       }
     },
-    "Ia memasukkan kodemu saat membuat akun Saku. Langkah ini opsional untuknya.": {
+    "Ia memasukkan kodemu saat membuat akun Sakuu. Langkah ini opsional untuknya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They enter your code when creating a Saku account. This step is optional for them."
+            "value": "They enter your code when creating a Sakuu account. This step is optional for them."
           }
         }
       }
@@ -11853,12 +11853,12 @@
         }
       }
     },
-    "Ingatan Saku": {
+    "Ingatan Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku's memory"
+            "value": "Sakuu's memory"
           }
         }
       }
@@ -12233,12 +12233,12 @@
         }
       }
     },
-    "Jatah bantuan AI gratis bulan ini habis. Dengan Plus, Saku terus membantu membaca kalimat dan gambar yang sulit.": {
+    "Jatah bantuan AI gratis bulan ini habis. Dengan Plus, Sakuu terus membantu membaca kalimat dan gambar yang sulit.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This month's free AI help is used up. With Plus, Saku keeps helping you read hard sentences and pictures."
+            "value": "This month's free AI help is used up. With Plus, Sakuu keeps helping you read hard sentences and pictures."
           }
         }
       }
@@ -12283,12 +12283,12 @@
         }
       }
     },
-    "Jatuh tempo %@. Kalau sudah kamu bayar di luar Saku, catat supaya terpakai dan status kartu tetap akurat.": {
+    "Jatuh tempo %@. Kalau sudah kamu bayar di luar Sakuu, catat supaya terpakai dan status kartu tetap akurat.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Due %@. If you already paid it outside Saku, record it so usage and card status stay accurate."
+            "value": "Due %@. If you already paid it outside Sakuu, record it so usage and card status stay accurate."
           }
         }
       }
@@ -12373,12 +12373,12 @@
         }
       }
     },
-    "Join Saku Plus": {
+    "Join Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Join Saku Plus"
+            "value": "Join Sakuu Plus"
           }
         }
       }
@@ -12503,22 +12503,22 @@
         }
       }
     },
-    "Kalau akun Google/Apple ini sudah punya akun Saku, kamu bisa beralih ke akun itu.": {
+    "Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu bisa beralih ke akun itu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If this Google/Apple account already has a Saku account, you can switch to it."
+            "value": "If this Google/Apple account already has a Sakuu account, you can switch to it."
           }
         }
       }
     },
-    "Kalau kalimatnya sulit dipahami, Saku mengirim teksnya saja, tanpa saldo atau nomor rekening. Teks itu tidak disimpan dan tidak dipakai melatih AI.": {
+    "Kalau kalimatnya sulit dipahami, Sakuu mengirim teksnya saja, tanpa saldo atau nomor rekening. Teks itu tidak disimpan dan tidak dipakai melatih AI.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "If a sentence is hard to understand, Saku sends only its text, with no balances or account numbers. That text isn't stored or used to train AI."
+            "value": "If a sentence is hard to understand, Sakuu sends only its text, with no balances or account numbers. That text isn't stored or used to train AI."
           }
         }
       }
@@ -12573,12 +12573,12 @@
         }
       }
     },
-    "Kalimatnya diproses di perangkatmu. Hanya jika kalimat sulit dipahami, teksnya (tanpa saldo atau nomor rekening) dikirim ke server Saku untuk dibantu model bahasa. Penyedia model tidak menyimpan dan tidak melatih model dari teks itu.": {
+    "Kalimatnya diproses di perangkatmu. Hanya jika kalimat sulit dipahami, teksnya (tanpa saldo atau nomor rekening) dikirim ke server Sakuu untuk dibantu model bahasa. Penyedia model tidak menyimpan dan tidak melatih model dari teks itu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sentences are processed on your device. Only if one is hard to understand, its text (without balances or account numbers) is sent to Saku's server for a language model to help. The model provider does not store it or train on it."
+            "value": "Sentences are processed on your device. Only if one is hard to understand, its text (without balances or account numbers) is sent to Sakuu's server for a language model to help. The model provider does not store it or train on it."
           }
         }
       }
@@ -12963,12 +12963,12 @@
         }
       }
     },
-    "Kamu tidak lagi punya akses ke Workspace itu. Saku membuka Workspace utamamu.": {
+    "Kamu tidak lagi punya akses ke Workspace itu. Sakuu membuka Workspace utamamu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You no longer have access to that Workspace. Saku opened your main Workspace."
+            "value": "You no longer have access to that Workspace. Sakuu opened your main Workspace."
           }
         }
       }
@@ -13243,12 +13243,12 @@
         }
       }
     },
-    "Kategori bawaan Saku": {
+    "Kategori bawaan Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku's default categories"
+            "value": "Sakuu's default categories"
           }
         }
       }
@@ -13643,12 +13643,12 @@
         }
       }
     },
-    "Keluar dari Saku?": {
+    "Keluar dari Sakuu?": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign out of Saku?"
+            "value": "Sign out of Sakuu?"
           }
         }
       }
@@ -13903,12 +13903,12 @@
         }
       }
     },
-    "Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Saku yang rapikan.": {
+    "Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Sakuu yang rapikan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type or say it, for example “kopi 25rb gopay”. Saku tidies up the rest."
+            "value": "Type or say it, for example “kopi 25rb gopay”. Sakuu tidies up the rest."
           }
         }
       }
@@ -14053,22 +14053,22 @@
         }
       }
     },
-    "Ketuk Berikutnya, cari Saku, lalu pilih aksi ": {
+    "Ketuk Berikutnya, cari Sakuu, lalu pilih aksi ": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap Next, find Saku, then choose the action "
+            "value": "Tap Next, find Sakuu, then choose the action "
           }
         }
       }
     },
-    "Ketuk Berikutnya, tambahkan aksi \"Catat dari notifikasi\" dari Saku.": {
+    "Ketuk Berikutnya, tambahkan aksi \"Catat dari notifikasi\" dari Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap Next and add the \"Record from notification\" action from Saku."
+            "value": "Tap Next and add the \"Record from notification\" action from Sakuu."
           }
         }
       }
@@ -14263,12 +14263,12 @@
         }
       }
     },
-    "Ketuk ✦ lalu tulis “kopi 25rb gopay”. Saku yang menyusun transaksinya.": {
+    "Ketuk ✦ lalu tulis “kopi 25rb gopay”. Sakuu yang menyusun transaksinya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap ✦ and write “coffee 25k gopay”. Saku builds the transaction."
+            "value": "Tap ✦ and write “coffee 25k gopay”. Sakuu builds the transaction."
           }
         }
       }
@@ -14653,12 +14653,12 @@
         }
       }
     },
-    "Koreksi kategori atau dompet di draf, dan Saku akan mengingatnya untuk lain kali.": {
+    "Koreksi kategori atau dompet di draf, dan Sakuu akan mengingatnya untuk lain kali.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Correct the category or wallet on a draft and Saku will remember it for next time."
+            "value": "Correct the category or wallet on a draft and Sakuu will remember it for next time."
           }
         }
       }
@@ -14803,12 +14803,12 @@
         }
       }
     },
-    "Langganan Saku Plus di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.": {
+    "Langganan Sakuu Plus di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Saku Plus subscription on the App Store keeps running and is billed until you cancel it."
+            "value": "Your Sakuu Plus subscription on the App Store keeps running and is billed until you cancel it."
           }
         }
       }
@@ -14843,12 +14843,12 @@
         }
       }
     },
-    "Langganan · Saku Plus": {
+    "Langganan · Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Subscription · Saku Plus"
+            "value": "Subscription · Sakuu Plus"
           }
         }
       }
@@ -15113,12 +15113,12 @@
         }
       }
     },
-    "Laporan PDF khusus Saku Plus": {
+    "Laporan PDF khusus Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "PDF reports are a Saku Plus feature"
+            "value": "PDF reports are a Sakuu Plus feature"
           }
         }
       }
@@ -15393,12 +15393,12 @@
         }
       }
     },
-    "Lihat Saku Plus": {
+    "Lihat Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "See Saku Plus"
+            "value": "See Sakuu Plus"
           }
         }
       }
@@ -15583,12 +15583,12 @@
         }
       }
     },
-    "Luar Saku": {
+    "Luar Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Outside Saku"
+            "value": "Outside Sakuu"
           }
         }
       }
@@ -15883,12 +15883,12 @@
         }
       }
     },
-    "Masuk agar datamu tersimpan di semua perangkat. Saku Plus tersedia setelah masuk.": {
+    "Masuk agar datamu tersimpan di semua perangkat. Sakuu Plus tersedia setelah masuk.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in so your data is saved on every device. Saku Plus is available after signing in."
+            "value": "Sign in so your data is saved on every device. Sakuu Plus is available after signing in."
           }
         }
       }
@@ -16013,12 +16013,12 @@
         }
       }
     },
-    "Masuk supaya datamu tetap ada saat ganti iPhone atau menginstal ulang Saku.": {
+    "Masuk supaya datamu tetap ada saat ganti iPhone atau menginstal ulang Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in so your data stays when you change iPhone or reinstall Saku."
+            "value": "Sign in so your data stays when you change iPhone or reinstall Sakuu."
           }
         }
       }
@@ -16323,12 +16323,12 @@
         }
       }
     },
-    "Membaca gambar butuh Saku Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.": {
+    "Membaca gambar butuh Sakuu Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reading images needs Saku Plus. Drafts you already have can still be checked and saved."
+            "value": "Reading images needs Sakuu Plus. Drafts you already have can still be checked and saved."
           }
         }
       }
@@ -16413,12 +16413,12 @@
         }
       }
     },
-    "Membuka Konfirmasi transaksi di Saku.": {
+    "Membuka Konfirmasi transaksi di Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens Confirm transactions in Saku."
+            "value": "Opens Confirm transactions in Sakuu."
           }
         }
       }
@@ -16963,12 +16963,12 @@
         }
       }
     },
-    "Mulai pakai Saku": {
+    "Mulai pakai Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start using Saku"
+            "value": "Start using Sakuu"
           }
         }
       }
@@ -17233,12 +17233,12 @@
         }
       }
     },
-    "Net dan budget tidak berubah. Tenor dan pelunasan hanya mengatur cara Saku menagih.": {
+    "Net dan budget tidak berubah. Tenor dan pelunasan hanya mengatur cara Sakuu menagih.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Net and budget don't change. Tenor and settling only change how Saku bills."
+            "value": "Net and budget don't change. Tenor and settling only change how Sakuu bills."
           }
         }
       }
@@ -17953,12 +17953,12 @@
         }
       }
     },
-    "Paket Saku": {
+    "Paket Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku plan"
+            "value": "Sakuu plan"
           }
         }
       }
@@ -17973,12 +17973,12 @@
         }
       }
     },
-    "Paket gratis maksimal %lld budget. Budget yang sudah ada tetap aman. Saku Plus menghapus batas ini.": {
+    "Paket gratis maksimal %lld budget. Budget yang sudah ada tetap aman. Sakuu Plus menghapus batas ini.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The free plan allows up to %lld budgets. Your existing budgets are safe. Saku Plus removes this limit."
+            "value": "The free plan allows up to %lld budgets. Your existing budgets are safe. Sakuu Plus removes this limit."
           }
         }
       }
@@ -17993,12 +17993,12 @@
         }
       }
     },
-    "Paket gratis maksimal %lld kategori %@ aktif. Sembunyikan kategori yang tidak kamu pakai untuk memberi ruang. Saku Plus menghapus batas ini.": {
+    "Paket gratis maksimal %lld kategori %@ aktif. Sembunyikan kategori yang tidak kamu pakai untuk memberi ruang. Sakuu Plus menghapus batas ini.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The free plan allows up to %lld active %@ categories. Hide categories you don't use to make room. Saku Plus removes this limit."
+            "value": "The free plan allows up to %lld active %@ categories. Hide categories you don't use to make room. Sakuu Plus removes this limit."
           }
         }
       }
@@ -18313,12 +18313,12 @@
         }
       }
     },
-    "Pembelian Saku Plus segera hadir.": {
+    "Pembelian Sakuu Plus segera hadir.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Buying Saku Plus is coming soon."
+            "value": "Buying Sakuu Plus is coming soon."
           }
         }
       }
@@ -18683,12 +18683,12 @@
         }
       }
     },
-    "Pengingat %@ sudah kami simpan, tapi baru berjalan setelah kamu mengizinkan notifikasi Saku di Pengaturan iPhone.": {
+    "Pengingat %@ sudah kami simpan, tapi baru berjalan setelah kamu mengizinkan notifikasi Sakuu di Pengaturan iPhone.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your %@ reminder is saved, but it only starts once you allow Saku notifications in iPhone Settings."
+            "value": "Your %@ reminder is saved, but it only starts once you allow Sakuu notifications in iPhone Settings."
           }
         }
       }
@@ -19393,12 +19393,12 @@
         }
       }
     },
-    "Perpanjang Saku Plus": {
+    "Perpanjang Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Renew Saku Plus"
+            "value": "Renew Sakuu Plus"
           }
         }
       }
@@ -19963,12 +19963,12 @@
         }
       }
     },
-    "Pilihan yang diingat Saku (kata kunci, kategori, dompet, dan berapa kali dipakai) disimpan di server supaya ikut ke perangkat lain. Bukan kalimat aslinya, bukan nominalnya. Mode tamu hanya di perangkat ini.": {
+    "Pilihan yang diingat Sakuu (kata kunci, kategori, dompet, dan berapa kali dipakai) disimpan di server supaya ikut ke perangkat lain. Bukan kalimat aslinya, bukan nominalnya. Mode tamu hanya di perangkat ini.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What Saku remembers (keywords, categories, wallets and how often they were used) is kept on the server so it follows you to other devices. Not your original sentence, not the amount. Guest mode stays on this device only."
+            "value": "What Sakuu remembers (keywords, categories, wallets and how often they were used) is kept on the server so it follows you to other devices. Not your original sentence, not the amount. Guest mode stays on this device only."
           }
         }
       }
@@ -20213,12 +20213,12 @@
         }
       }
     },
-    "Pratinjau %@. Analisis dan saran terbuka dengan Saku Plus.": {
+    "Pratinjau %@. Analisis dan saran terbuka dengan Sakuu Plus.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preview for %@. Analysis and advice open with Saku Plus."
+            "value": "Preview for %@. Analysis and advice open with Sakuu Plus."
           }
         }
       }
@@ -20233,12 +20233,12 @@
         }
       }
     },
-    "Pratinjau. Begini Saku-mu setelah mencoba Plus.": {
+    "Pratinjau. Begini Sakuu-mu setelah mencoba Plus.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preview. This is Saku after you try Plus."
+            "value": "Preview. This is Sakuu after you try Plus."
           }
         }
       }
@@ -20943,192 +20943,192 @@
         }
       }
     },
-    "Saku Gratis": {
+    "Sakuu Gratis": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Free"
+            "value": "Sakuu Free"
           }
         }
       }
     },
-    "Saku Plus": {
+    "Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus"
+            "value": "Sakuu Plus"
           }
         }
       }
     },
-    "Saku Plus aktif": {
+    "Sakuu Plus aktif": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus is active"
+            "value": "Sakuu Plus is active"
           }
         }
       }
     },
-    "Saku Plus aktif. AI tanpa batas.": {
+    "Sakuu Plus aktif. AI tanpa batas.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus is active. Unlimited AI."
+            "value": "Sakuu Plus is active. Unlimited AI."
           }
         }
       }
     },
-    "Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka.": {
+    "Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus can't be bought yet. We'll let you know when it opens."
+            "value": "Sakuu Plus can't be bought yet. We'll let you know when it opens."
           }
         }
       }
     },
-    "Saku Plus membuka semua batas dan mencatat otomatis dari bank, struk, dan email.": {
+    "Sakuu Plus membuka semua batas dan mencatat otomatis dari bank, struk, dan email.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus lifts every limit and records automatically from your bank, receipts and email."
+            "value": "Sakuu Plus lifts every limit and records automatically from your bank, receipts and email."
           }
         }
       }
     },
-    "Saku Plus untuk uji": {
+    "Sakuu Plus untuk uji": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku Plus for testing"
+            "value": "Sakuu Plus for testing"
           }
         }
       }
     },
-    "Saku akan menyimpan pilihan yang diingatnya di server, supaya kategori dan dompet favoritmu tetap terisi saat ganti HP atau memakai Saku di perangkat lain.": {
+    "Sakuu akan menyimpan pilihan yang diingatnya di server, supaya kategori dan dompet favoritmu tetap terisi saat ganti HP atau memakai Sakuu di perangkat lain.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku will keep what it remembers on the server, so your favourite categories and wallets stay filled in when you switch phones or use Saku on another device."
+            "value": "Sakuu will keep what it remembers on the server, so your favourite categories and wallets stay filled in when you switch phones or use Sakuu on another device."
           }
         }
       }
     },
-    "Saku belum boleh memakai kamera. Kamu masih bisa memilih gambar dari Galeri atau mengetik nilainya.": {
+    "Sakuu belum boleh memakai kamera. Kamu masih bisa memilih gambar dari Galeri atau mengetik nilainya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku isn't allowed to use the camera. You can still pick an image from the Gallery or type the value."
+            "value": "Sakuu isn't allowed to use the camera. You can still pick an image from the Gallery or type the value."
           }
         }
       }
     },
-    "Saku belum boleh memakai kamera. Kamu masih bisa pilih gambar dari Galeri atau ketik transaksinya.": {
+    "Sakuu belum boleh memakai kamera. Kamu masih bisa pilih gambar dari Galeri atau ketik transaksinya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku isn't allowed to use the camera. You can still pick a picture from the Gallery or type the transaction."
+            "value": "Sakuu isn't allowed to use the camera. You can still pick a picture from the Gallery or type the transaction."
           }
         }
       }
     },
-    "Saku hanya membaca notifikasi untuk membuat draf, lalu langsung menghapusnya. Tidak ada yang tercatat sebelum kamu cek.": {
+    "Sakuu hanya membaca notifikasi untuk membuat draf, lalu langsung menghapusnya. Tidak ada yang tercatat sebelum kamu cek.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku only reads notifications to make drafts, then deletes them right away. Nothing is recorded until you check it."
+            "value": "Sakuu only reads notifications to make drafts, then deletes them right away. Nothing is recorded until you check it."
           }
         }
       }
     },
-    "Saku hanya membaca notifikasi untuk membuat draf, lalu langsung menghapusnya. Tidak ada yang tercatat sebelum kamu cek. Yang diingat hanya 10 judul terakhir, di HP ini, supaya bisa kamu pilih.": {
+    "Sakuu hanya membaca notifikasi untuk membuat draf, lalu langsung menghapusnya. Tidak ada yang tercatat sebelum kamu cek. Yang diingat hanya 10 judul terakhir, di HP ini, supaya bisa kamu pilih.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku only reads notifications to make drafts, then deletes them right away. Nothing is recorded until you check it. Only the last 10 titles are remembered, on this phone, so you can pick them."
+            "value": "Sakuu only reads notifications to make drafts, then deletes them right away. Nothing is recorded until you check it. Only the last 10 titles are remembered, on this phone, so you can pick them."
           }
         }
       }
     },
-    "Saku membaca kalimat yang kamu ketik atau ucapkan, lalu membuat draf transaksi. Draf disimpan di perangkat ini dan baru jadi transaksi setelah kamu menyetujuinya.": {
+    "Sakuu membaca kalimat yang kamu ketik atau ucapkan, lalu membuat draf transaksi. Draf disimpan di perangkat ini dan baru jadi transaksi setelah kamu menyetujuinya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku reads the sentence you type or say and makes a draft transaction. Drafts stay on this device and only become transactions once you approve them."
+            "value": "Sakuu reads the sentence you type or say and makes a draft transaction. Drafts stay on this device and only become transactions once you approve them."
           }
         }
       }
     },
-    "Saku membaca tulisan di gambar langsung di HP-mu. Gambarnya tidak disimpan dan tidak dikirim ke mana pun; hanya teks hasil bacaan yang diproses, lalu dihapus setelah drafnya disimpan atau dibuang (paling lama 30 hari). Saldo dan nomor rekening diabaikan.": {
+    "Sakuu membaca tulisan di gambar langsung di HP-mu. Gambarnya tidak disimpan dan tidak dikirim ke mana pun; hanya teks hasil bacaan yang diproses, lalu dihapus setelah drafnya disimpan atau dibuang (paling lama 30 hari). Saldo dan nomor rekening diabaikan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku reads the text in the picture right on your phone. The picture is not saved or sent anywhere; only the text it reads is processed, then deleted once the draft is saved or discarded (30 days at most). Balances and account numbers are ignored."
+            "value": "Sakuu reads the text in the picture right on your phone. The picture is not saved or sent anywhere; only the text it reads is processed, then deleted once the draft is saved or discarded (30 days at most). Balances and account numbers are ignored."
           }
         }
       }
     },
-    "Saku membuat draf": {
+    "Sakuu membuat draf": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku makes a draft"
+            "value": "Sakuu makes a draft"
           }
         }
       }
     },
-    "Saku menyimpan pasangan seperti di atas, bukan kalimat atau nominalnya. Bisa dimatikan di Profil › Smart Tracker.": {
+    "Sakuu menyimpan pasangan seperti di atas, bukan kalimat atau nominalnya. Bisa dimatikan di Profil › Smart Tracker.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku saves pairs like the one above, not the sentence or the amount. You can turn it off in Profil › Smart Tracker."
+            "value": "Sakuu saves pairs like the one above, not the sentence or the amount. You can turn it off in Profil › Smart Tracker."
           }
         }
       }
     },
-    "Saku tidak bisa membaca notifikasi aplikasi lain. Tapi iOS punya otomatisasi di Shortcuts yang bisa meneruskan notifikasi ke Saku. Pasang satu kali untuk tiap aplikasi.": {
+    "Sakuu siap kamu pakai.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku can't read other apps' notifications. But iOS has an automation in Shortcuts that can forward a notification to Saku. Set it up once per app."
+            "value": "Your Sakuu is ready to use."
           }
         }
       }
     },
-    "Saku versi %@": {
+    "Sakuu tidak bisa membaca notifikasi aplikasi lain. Tapi iOS punya otomatisasi di Shortcuts yang bisa meneruskan notifikasi ke Sakuu. Pasang satu kali untuk tiap aplikasi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saku version %@"
+            "value": "Sakuu can't read other apps' notifications. But iOS has an automation in Shortcuts that can forward a notification to Sakuu. Set it up once per app."
           }
         }
       }
     },
-    "Sakumu sudah siap dipakai.": {
+    "Sakuu versi %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Saku is ready to use."
+            "value": "Sakuu version %@"
           }
         }
       }
@@ -21503,12 +21503,12 @@
         }
       }
     },
-    "Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Saku.": {
+    "Sampai tanggal itu kamu bisa membatalkannya dengan masuk lagi ke Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Until then you can cancel it by signing in to Saku again."
+            "value": "Until then you can cancel it by signing in to Sakuu again."
           }
         }
       }
@@ -21653,12 +21653,12 @@
         }
       }
     },
-    "Sebentar ya, jangan tutup Saku.": {
+    "Sebentar ya, jangan tutup Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "One moment, please keep Saku open."
+            "value": "One moment, please keep Sakuu open."
           }
         }
       }
@@ -21763,22 +21763,22 @@
         }
       }
     },
-    "Selamat datang di Saku Plus": {
+    "Selamat datang di Sakuu Plus": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to Saku Plus"
+            "value": "Welcome to Sakuu Plus"
           }
         }
       }
     },
-    "Selamat datang di Saku Plus, %@": {
+    "Selamat datang di Sakuu Plus, %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to Saku Plus, %@"
+            "value": "Welcome to Sakuu Plus, %@"
           }
         }
       }
@@ -21913,12 +21913,12 @@
         }
       }
     },
-    "Seluruh teks di Saku memakai bahasa yang dipilih.": {
+    "Seluruh teks di Sakuu memakai bahasa yang dipilih.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All text in Saku uses the language you pick."
+            "value": "All text in Sakuu uses the language you pick."
           }
         }
       }
@@ -22263,12 +22263,12 @@
         }
       }
     },
-    "Semua fitur Saku Plus terbuka.": {
+    "Semua fitur Sakuu Plus terbuka.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every Saku Plus feature is unlocked."
+            "value": "Every Sakuu Plus feature is unlocked."
           }
         }
       }
@@ -22523,12 +22523,12 @@
         }
       }
     },
-    "Setelah %@, Saku Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
+    "Setelah %@, Sakuu Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After %@, Saku Plus is billed through the App Store. Cancel anytime before."
+            "value": "After %@, Sakuu Plus is billed through the App Store. Cancel anytime before."
           }
         }
       }
@@ -22573,12 +22573,12 @@
         }
       }
     },
-    "Setelah kamu menyimpan draf, Saku mengingat kategori dan dompet pilihanmu untuk kata yang sama.": {
+    "Setelah kamu menyimpan draf, Sakuu mengingat kategori dan dompet pilihanmu untuk kata yang sama.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "After you save a draft, Saku remembers your category and wallet for the same word."
+            "value": "After you save a draft, Sakuu remembers your category and wallet for the same word."
           }
         }
       }
@@ -22603,12 +22603,12 @@
         }
       }
     },
-    "Setiap ada notifikasi transaksi, Shortcuts di iPhone meneruskannya ke Saku. Atur sekali saja untuk tiap aplikasi.": {
+    "Setiap ada notifikasi transaksi, Shortcuts di iPhone meneruskannya ke Sakuu. Atur sekali saja untuk tiap aplikasi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every time a transaction notification arrives, Shortcuts on your iPhone forwards it to Saku. Set it up once per app."
+            "value": "Every time a transaction notification arrives, Shortcuts on your iPhone forwards it to Sakuu. Set it up once per app."
           }
         }
       }
@@ -23203,12 +23203,12 @@
         }
       }
     },
-    "Sisa cicilan masuk sekaligus ke tagihan berikutnya. Ini hanya mengubah cara Saku menagih, bukan pembayaran ke bank.": {
+    "Sisa cicilan masuk sekaligus ke tagihan berikutnya. Ini hanya mengubah cara Sakuu menagih, bukan pembayaran ke bank.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The rest lands on the next statement at once. This only changes how Saku bills it; it is not a payment to the bank."
+            "value": "The rest lands on the next statement at once. This only changes how Sakuu bills it; it is not a payment to the bank."
           }
         }
       }
@@ -24013,12 +24013,12 @@
         }
       }
     },
-    "Tagihan berikutnya jatuh tempo %@. Buka Saku untuk melihat jumlahnya.": {
+    "Tagihan berikutnya jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your next bill is due %@. Open Saku to see the amount."
+            "value": "Your next bill is due %@. Open Sakuu to see the amount."
           }
         }
       }
@@ -24123,12 +24123,12 @@
         }
       }
     },
-    "Tagihan dicatat otomatis sebagai pengeluaran saat kamu membuka Saku di tanggal tagih. Kalau baru dibuka setelahnya, tetap dicatat dengan tanggal tagihnya.": {
+    "Tagihan dicatat otomatis sebagai pengeluaran saat kamu membuka Sakuu di tanggal tagih. Kalau baru dibuka setelahnya, tetap dicatat dengan tanggal tagihnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bills are recorded automatically as an expense when you open Saku on the billing date. If you open it later, they're still recorded with the billing date."
+            "value": "Bills are recorded automatically as an expense when you open Sakuu on the billing date. If you open it later, they're still recorded with the billing date."
           }
         }
       }
@@ -24853,12 +24853,12 @@
         }
       }
     },
-    "Tanpa dompet sumber, ini dicatat sebagai tagihan kartu yang dibayar dari luar Saku.": {
+    "Tanpa dompet sumber, ini dicatat sebagai tagihan kartu yang dibayar dari luar Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With no source wallet, this is recorded as a card bill paid from outside Saku."
+            "value": "With no source wallet, this is recorded as a card bill paid from outside Sakuu."
           }
         }
       }
@@ -25393,12 +25393,12 @@
         }
       }
     },
-    "Terlalu mahal (Saku Plus)": {
+    "Terlalu mahal (Sakuu Plus)": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Too expensive (Saku Plus)"
+            "value": "Too expensive (Sakuu Plus)"
           }
         }
       }
@@ -25613,22 +25613,22 @@
         }
       }
     },
-    "Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Saku tidak menyimpan kalimatnya.": {
+    "Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Sakuu tidak menyimpan kalimatnya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stays on your phone until you save or drop the draft, or disappears after 30 days. Saku's server does not store the sentence."
+            "value": "Stays on your phone until you save or drop the draft, or disappears after 30 days. Sakuu's server does not store the sentence."
           }
         }
       }
     },
-    "Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Saku tidak menyimpan kalimatnya; Anthropic menyimpannya paling lama 30 hari untuk keamanan.": {
+    "Tetap di HP sampai kamu simpan atau buang draf, atau hilang sendiri setelah 30 hari. Server Sakuu tidak menyimpan kalimatnya; Anthropic menyimpannya paling lama 30 hari untuk keamanan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stays on your phone until you save or discard the draft, or goes away on its own after 30 days. Saku's server does not keep the sentence; Anthropic keeps it for up to 30 days for safety."
+            "value": "Stays on your phone until you save or discard the draft, or goes away on its own after 30 days. Sakuu's server does not keep the sentence; Anthropic keeps it for up to 30 days for safety."
           }
         }
       }
@@ -25723,12 +25723,12 @@
         }
       }
     },
-    "Tiap kali kamu mengoreksi draf, Saku ingat pilihanmu. Jadi lain kali kamu tulis “kopi”, kategorinya langsung Jajan & Kopi.": {
+    "Tiap kali kamu mengoreksi draf, Sakuu ingat pilihanmu. Jadi lain kali kamu tulis “kopi”, kategorinya langsung Jajan & Kopi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every time you correct a draft, Saku remembers your choice. So next time you write “coffee”, the category is filled in right away."
+            "value": "Every time you correct a draft, Sakuu remembers your choice. So next time you write “coffee”, the category is filled in right away."
           }
         }
       }
@@ -25863,12 +25863,12 @@
         }
       }
     },
-    "Tidak ada langganan Saku Plus di Apple ID ini.": {
+    "Tidak ada langganan Sakuu Plus di Apple ID ini.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "There is no Saku Plus subscription on this Apple ID."
+            "value": "There is no Sakuu Plus subscription on this Apple ID."
           }
         }
       }
@@ -26153,12 +26153,12 @@
         }
       }
     },
-    "Tidak lagi menggunakan Saku": {
+    "Tidak lagi menggunakan Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "I no longer use Saku"
+            "value": "I no longer use Sakuu"
           }
         }
       }
@@ -26173,12 +26173,12 @@
         }
       }
     },
-    "Tidak mengurangi saldo. Pilih ini kalau tagihan dibayar dari rekening di luar Saku atau sebelum mulai pakai Saku.": {
+    "Tidak mengurangi saldo. Pilih ini kalau tagihan dibayar dari rekening di luar Sakuu atau sebelum mulai pakai Sakuu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Doesn't reduce your balance. Pick this if the bill was paid from an account outside Saku or before you started using Saku."
+            "value": "Doesn't reduce your balance. Pick this if the bill was paid from an account outside Sakuu or before you started using Sakuu."
           }
         }
       }
@@ -26875,22 +26875,22 @@
         }
       }
     },
-    "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Saku tidak menyimpan kalimat yang dikirim ke AI. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
+    "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Sakuu tidak menyimpan kalimat yang dikirim ke AI. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transactions you save, your AI quota count while AI is on. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save. Saku's server does not store the sentence sent to AI."
+            "value": "Transactions you save, your AI quota count while AI is on. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save. Sakuu's server does not store the sentence sent to AI."
           }
         }
       }
     },
-    "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Saku tidak menyimpan kalimat yang dikirim ke AI; Anthropic menyimpannya paling lama 30 hari untuk keamanan. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
+    "Transaksi yang kamu simpan, dan hitungan jatah AI selama AI menyala. Server Sakuu tidak menyimpan kalimat yang dikirim ke AI; Anthropic menyimpannya paling lama 30 hari untuk keamanan. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transactions you save, and your AI quota count while AI is on. Saku's server does not keep the sentences sent to the AI; Anthropic keeps them for up to 30 days for safety. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save."
+            "value": "Transactions you save, and your AI quota count while AI is on. Sakuu's server does not keep the sentences sent to the AI; Anthropic keeps them for up to 30 days for safety. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save."
           }
         }
       }
@@ -26905,12 +26905,12 @@
         }
       }
     },
-    "Transaksi yang kamu simpan, hitungan jatah AI, dan Ingatan (kata kunci, kategori, dompet) selama AI menyala. Server Saku tidak menyimpan kalimat yang dikirim ke AI. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
+    "Transaksi yang kamu simpan, hitungan jatah AI, dan Ingatan (kata kunci, kategori, dompet) selama AI menyala. Server Sakuu tidak menyimpan kalimat yang dikirim ke AI. Kalimat asli yang kamu ketik, ucapkan, atau bagikan, gambar yang kamu pilih beserta teks yang terbaca darinya, serta teks notifikasi dan Siri, tetap di HP sampai drafnya kamu simpan atau buang. Draf yang tidak kamu proses hilang sendiri setelah 30 hari. Tidak ada yang tercatat sebelum kamu ketuk Simpan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Transactions you save, your AI quota count, and Memory (keywords, categories, wallets) while AI is on. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save. Saku's server does not store the sentence sent to AI."
+            "value": "Transactions you save, your AI quota count, and Memory (keywords, categories, wallets) while AI is on. The original sentence you type, say or share, the picture you choose and the text read from it, and the notification and Siri text, stay on the phone until you save or drop the draft. Drafts you do not process disappear after 30 days. Nothing is recorded until you tap Save. Sakuu's server does not store the sentence sent to AI."
           }
         }
       }
@@ -27085,22 +27085,22 @@
         }
       }
     },
-    "Trial Saku Plus berakhir 2 hari lagi": {
+    "Trial Sakuu Plus berakhir 2 hari lagi": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Saku Plus trial ends in 2 days"
+            "value": "Your Sakuu Plus trial ends in 2 days"
           }
         }
       }
     },
-    "Trial Saku Plus sudah berakhir": {
+    "Trial Sakuu Plus sudah berakhir": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Saku Plus trial has ended"
+            "value": "Your Sakuu Plus trial has ended"
           }
         }
       }
@@ -28005,12 +28005,12 @@
         }
       }
     },
-    "Workspace default-mu sudah tidak tersedia. Saku membuka Workspace Pribadi.": {
+    "Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your default Workspace is no longer available. Saku opened your Personal Workspace."
+            "value": "Your default Workspace is no longer available. Sakuu opened your Personal Workspace."
           }
         }
       }
@@ -28155,12 +28155,12 @@
         }
       }
     },
-    "Yang diingat Saku": {
+    "Yang diingat Sakuu": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What Saku remembers"
+            "value": "What Sakuu remembers"
           }
         }
       }
@@ -29165,12 +29165,12 @@
         }
       }
     },
-    "“Hai Siri, catat di Saku”": {
+    "“Hai Siri, catat di Sakuu”": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "“Hey Siri, record in Saku”"
+            "value": "“Hey Siri, record in Sakuu”"
           }
         }
       }

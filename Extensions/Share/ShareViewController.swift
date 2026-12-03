@@ -9,7 +9,7 @@ final class ShareViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .systemBackground
-        label.text = "Mengirim ke Saku…"
+        label.text = "Mengirim ke Sakuu…"
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .preferredFont(forTextStyle: .headline)
@@ -65,16 +65,16 @@ final class ShareViewController: UIViewController {
         }
         // say what happened on screen too: the notification only shows when the app has permission
         let message: String
-        if needsPlus && added == 0 { message = "Membaca gambar butuh Saku Plus. Teks tetap bisa dibagikan ke Saku." }
+        if needsPlus && added == 0 { message = "Membaca gambar butuh Sakuu Plus. Teks tetap bisa dibagikan ke Sakuu." }
         else if imagesSeen > 0 && added == 0 { message = "Tidak ada tulisan yang terbaca di gambarnya, jadi belum ada yang masuk ke Konfirmasi transaksi." }
-        else if added == 0 { message = "Tidak ada yang bisa dikirim ke Saku." }
+        else if added == 0 { message = "Tidak ada yang bisa dikirim ke Sakuu." }
         else { message = "Masuk ke Konfirmasi transaksi. Ketuk untuk memeriksa drafnya." }
         label.text = message
         // only what the owner can act on gets a notification; an empty picture or nothing to send stays on the sheet
         if added > 0 {
-            await announce(title: "Terkirim ke Saku, cek sekarang!", body: "Ketuk untuk membaca dan memeriksa drafnya.", route: "drafts")
+            await announce(title: "Terkirim ke Sakuu, cek sekarang!", body: "Ketuk untuk membaca dan memeriksa drafnya.", route: "drafts")
         } else if needsPlus {
-            await announce(title: "Baca gambar butuh Saku Plus", body: "Teks tetap bisa dibagikan ke Saku.", route: nil)
+            await announce(title: "Baca gambar butuh Sakuu Plus", body: "Teks tetap bisa dibagikan ke Sakuu.", route: nil)
         }
         if added == 0 { try? await Task.sleep(for: .seconds(3)) }
         extensionContext?.completeRequest(returningItems: nil)

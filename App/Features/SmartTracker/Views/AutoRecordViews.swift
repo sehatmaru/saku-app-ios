@@ -8,27 +8,27 @@ enum SakuShortcut: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 
     /// The name on the card, as the owner shares it.
-    var title: String { self == .screenshot ? "Record Screenshot To Saku" : "Record Notification To Saku" }
+    var title: String { self == .screenshot ? "Record Screenshot To Sakuu" : "Record Notification To Sakuu" }
 
     /// The Shortcut's own name, as it appears in Shortcuts and in Settings. Not translated.
     var name: String {
         switch self {
-        case .screenshot: "Record Screenshot To Saku"
-        case .notification: "Record Notification To Saku"
+        case .screenshot: "Record Screenshot To Sakuu"
+        case .notification: "Record Notification To Sakuu"
         }
     }
 
     var url: URL {
         switch self {
-        case .screenshot: URL(string: "https://www.icloud.com/shortcuts/ab6c7e1da8dc4a458670e00abaac3645")!
-        case .notification: URL(string: "https://www.icloud.com/shortcuts/d3a93d7813ca477694caea93c960a360")!
+        case .screenshot: URL(string: "https://www.icloud.com/shortcuts/546231fa23224f1887478a123dd4216a")!
+        case .notification: URL(string: "https://www.icloud.com/shortcuts/10648779342843459f8d47a4bded6efd")!
         }
     }
 
     var icon: String { self == .screenshot ? "camera.viewfinder" : "bell" }
 
     /// The name shown on the button and the sheet.
-    var label: String { self == .screenshot ? "Record Screenshot To Saku" : "Record Notification To Saku" }
+    var label: String { self == .screenshot ? "Record Screenshot To Sakuu" : "Record Notification To Sakuu" }
 
     var blurb: String {
         self == .screenshot ? L("Membaca screenshot struk atau bukti transfer, lalu menyimpannya sebagai draf.")
@@ -428,7 +428,7 @@ struct AutoRecordView: View {
 
     /// Reading pictures and notifications is Saku Plus; saying so here saves a failed first try.
     private var plusNote: some View {
-        ListLine(icon: "info.circle", title: L("Catat otomatis butuh Saku Plus"), divider: false) {
+        ListLine(icon: "info.circle", title: L("Catat otomatis butuh Sakuu Plus"), divider: false) {
             Button { plusReason = .aiHelp } label: {
                 Text(L("Lihat")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText).frame(minWidth: 44, minHeight: 44)
             }

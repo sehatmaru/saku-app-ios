@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Enhancement 2 - Setup awal pendaftaran: the numbers and texts behind the new steps and the welcome screen.
 @MainActor

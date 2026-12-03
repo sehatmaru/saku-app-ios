@@ -94,7 +94,7 @@ struct RunningInstallmentsSheet: View {
                         .font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
                         .frame(maxWidth: .infinity).frame(height: 44).padding(.top, 8)
                 }
-                Text(L("Net dan budget tidak berubah. Tenor dan pelunasan hanya mengatur cara Saku menagih."))
+                Text(L("Net dan budget tidak berubah. Tenor dan pelunasan hanya mengatur cara Sakuu menagih."))
                     .font(.app(12)).lineSpacing(2).foregroundStyle(Color.appTextTertiary).padding(.top, 14)
             }
             .padding(.horizontal, 24).padding(.bottom, 24)

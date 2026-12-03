@@ -19,7 +19,7 @@ struct SetupWelcomeView: View {
     @State private var showButton = false
 
     private var isPlus: Bool { welcome.joinedPlus }
-    private var shownName: String { welcome.name.isEmpty ? "Saku" : welcome.name }
+    private var shownName: String { welcome.name.isEmpty ? "Sakuu" : welcome.name }
     private var brand: Color { isPlus ? Color(hex: "0B0B0C") : Color.appBrand }
 
     var rows: [SetupSummaryRow] {
@@ -105,10 +105,10 @@ struct SetupWelcomeView: View {
     private var greeting: some View {
         VStack(alignment: .leading, spacing: 0) {
             if isPlus {
-                Words(text: L("Selamat datang di Saku Plus, %@", shownName), size: 34, tracking: -0.5, spacing: 9, start: 0.1, step: 0.1)
+                Words(text: L("Selamat datang di Sakuu Plus, %@", shownName), size: 34, tracking: -0.5, spacing: 9, start: 0.1, step: 0.1)
             } else {
                 Words(text: L("Selamat datang, %@", shownName), size: 38, tracking: -0.6, spacing: 10, start: 0.1, step: 0.11)
-                Text("Sakumu sudah siap dipakai.")
+                Text("Sakuu siap kamu pakai.")
                     .font(.app(17)).foregroundStyle(.white)
                     .padding(.top, 8)
                     .rise(showSuccess, y: 16, delay: 0.5, fade: 0.6, move: 0.6)

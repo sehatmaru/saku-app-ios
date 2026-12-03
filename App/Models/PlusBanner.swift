@@ -40,12 +40,12 @@ struct PlusBanner: Equatable {
         case .trialEnding(days: 2):
             PlusBanner(kind: kind, key: "trial-2-\(until)", title: L("Trial berakhir 2 hari lagi"),
                        body: yearly.map { L("Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, $0) }
-                           ?? L("Setelah %@, Saku Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until),
+                           ?? L("Setelah %@, Sakuu Plus ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until),
                        action: L("Lihat detail"))
         case .trialEnding(days: 1):
             PlusBanner(kind: kind, key: "trial-1-\(until)", title: L("Trial berakhir besok"),
-                       body: yearly.map { L("Besok, %@, %@ ditagih untuk 1 tahun Saku Plus.", until, $0) }
-                           ?? L("Besok, %@, Saku Plus ditagih lewat App Store.", until),
+                       body: yearly.map { L("Besok, %@, %@ ditagih untuk 1 tahun Sakuu Plus.", until, $0) }
+                           ?? L("Besok, %@, Sakuu Plus ditagih lewat App Store.", until),
                        action: L("Kelola di App Store"))
         case .trialEnding: nil
         }

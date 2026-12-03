@@ -201,7 +201,7 @@ struct SetupOnboardingView: View {
                                  onPrimary: { move(to: 7) }, onSecondary: { finish() })
             case 7:
                 if isGuest {
-                    SmartSheetFooter(primary: L("Mulai pakai Saku"), onPrimary: { finish() })
+                    SmartSheetFooter(primary: L("Mulai pakai Sakuu"), onPrimary: { finish() })
                 } else {
                     SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati semua"),
                                      onPrimary: { move(to: 8) }, onSecondary: { finish() })
@@ -239,7 +239,7 @@ struct SetupOnboardingView: View {
             case .pending: plusError = L("Pembelian menunggu persetujuan. Plus terbuka begitu disetujui.")
             case .failed:
                 plusError = purchases.productsFailed
-                    ? L("Saku Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                    ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
                     : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
             }
         }

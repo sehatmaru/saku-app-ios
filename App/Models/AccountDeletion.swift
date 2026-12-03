@@ -20,11 +20,11 @@ enum AccountDeletion {
 
         var title: String {
             switch self {
-            case .notUsing: return L("Tidak lagi menggunakan Saku")
+            case .notUsing: return L("Tidak lagi menggunakan Sakuu")
             case .otherApp: return L("Pindah ke aplikasi lain")
             case .features: return L("Fiturnya kurang sesuai")
             case .privacy: return L("Khawatir privasi data")
-            case .price: return L("Terlalu mahal (Saku Plus)")
+            case .price: return L("Terlalu mahal (Sakuu Plus)")
             case .other: return L("Lainnya")
             }
         }

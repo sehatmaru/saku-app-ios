@@ -1,6 +1,6 @@
 import PDFKit
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// Analisis Periode (Fitur 7) US3-US6: suggestions, edge cases, free preview and privacy, short texts.
 @MainActor
@@ -155,7 +155,7 @@ final class PeriodAdviceTests: XCTestCase {
     private func report(isPreview: Bool, isPrivate: Bool = false) -> ReportModel {
         var cal = Calendar(identifier: .gregorian); cal.timeZone = TimeZone.current
         func d(_ m: Int, _ day: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: m, day: day, hour: 12))! }
-        let cats = [Saku.Category(id: "makan", name: "Makan Harian", icon: nil, color: nil, type: .expense, systemKey: "expense_daily_meals")]
+        let cats = [Sakuu.Category(id: "makan", name: "Makan Harian", icon: nil, color: nil, type: .expense, systemKey: "expense_daily_meals")]
         var txns: [Transaction] = []
         for (n, m) in [6, 7, 8, 9].enumerated() {
             txns.append(Transaction(id: "i\(n)", accountId: "bca", counterpartyAccountId: nil, categoryId: nil, amount: 15_000_000, type: .income,

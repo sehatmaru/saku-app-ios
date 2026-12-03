@@ -685,7 +685,7 @@ struct PayCardBillSheet: View {
                     Text("Sumber lain")
                         .font(.app(16, weight: .semibold))
                         .foregroundStyle(Color.appText)
-                    Text("Tidak mengurangi saldo. Pilih ini kalau tagihan dibayar dari rekening di luar Saku atau sebelum mulai pakai Saku.")
+                    Text("Tidak mengurangi saldo. Pilih ini kalau tagihan dibayar dari rekening di luar Sakuu atau sebelum mulai pakai Sakuu.")
                         .font(.app(13))
                         .foregroundStyle(Color.appTextSecondary)
                         .multilineTextAlignment(.leading)

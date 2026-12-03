@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class SmartParserTests: XCTestCase {
     private var calendar: Calendar = {
@@ -16,7 +16,7 @@ final class SmartParserTests: XCTestCase {
                 creditLimit: nil, dueDate: nil)
     }
 
-    private func category(_ id: String, _ name: String, _ type: CategoryType = .expense) -> Saku.Category {
+    private func category(_ id: String, _ name: String, _ type: CategoryType = .expense) -> Sakuu.Category {
         Category(id: id, name: name, icon: nil, color: nil, type: type, systemKey: nil)
     }
 

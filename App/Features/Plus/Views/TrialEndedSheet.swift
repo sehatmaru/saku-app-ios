@@ -49,7 +49,7 @@ struct TrialEndedSheet: View {
         .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            SmartSheetFooter(primary: L("Lihat Saku Plus"), secondary: L("Nanti saja"), onPrimary: { dismiss(); onOffer() }) { dismiss() }
+            SmartSheetFooter(primary: L("Lihat Sakuu Plus"), secondary: L("Nanti saja"), onPrimary: { dismiss(); onOffer() }) { dismiss() }
         }
         .presentationDetents([.medium, .large])
         .onDisappear { PlusStore.shared.markTrialEndedSeen() }
@@ -58,7 +58,7 @@ struct TrialEndedSheet: View {
 
     /// "Trial Saku Plus sudah berakhir" with the product name in green.
     private var title: AttributedString {
-        let name = "Saku Plus"
+        let name = "Sakuu Plus"
         var text = AttributedString(L("Trial %@ sudah berakhir", name))
         if let range = text.range(of: name) { text[range].foregroundColor = Color.appPrimary }
         return text

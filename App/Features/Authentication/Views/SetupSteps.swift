@@ -771,7 +771,7 @@ struct SetupPlusStep: View {
             VStack(alignment: .leading, spacing: 0) {
                 HStack(spacing: 6) {
                     Image(systemName: "sparkles").font(.system(size: 13, weight: .semibold))
-                    Text("Saku Plus").font(.app(13, weight: .semibold))
+                    Text("Sakuu Plus").font(.app(13, weight: .semibold))
                 }
                 .foregroundStyle(Color.appPrimary)
                 .padding(.horizontal, 12).padding(.vertical, 5)

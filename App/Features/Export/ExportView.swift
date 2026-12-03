@@ -154,11 +154,11 @@ struct ExportView: View {
     }
 
     private func shareWallets() {
-        share(viewModel.walletsCsv(delimiter: delimiter), name: "saku-dompet-\(CsvExport.date(Date())).csv")
+        share(viewModel.walletsCsv(delimiter: delimiter), name: "sakuu-dompet-\(CsvExport.date(Date())).csv")
     }
 
     private func shareBudgets() {
-        share(viewModel.budgetsCsv(delimiter: delimiter), name: "saku-budget-\(CsvExport.date(Date())).csv")
+        share(viewModel.budgetsCsv(delimiter: delimiter), name: "sakuu-budget-\(CsvExport.date(Date())).csv")
     }
 
     private func share(_ csv: String, name: String) {
@@ -175,10 +175,10 @@ struct ExportView: View {
     }
 
     private func fileName(_ kind: String, interval: DateInterval?) -> String {
-        guard let interval else { return "saku-\(kind)-semua-\(CsvExport.date(Date())).csv" }
+        guard let interval else { return "sakuu-\(kind)-semua-\(CsvExport.date(Date())).csv" }
         let calendar = Calendar.current
         let end = calendar.date(byAdding: .day, value: -1, to: interval.end) ?? interval.end
-        return "saku-\(kind)-\(CsvExport.date(interval.start))_\(CsvExport.date(end)).csv"
+        return "sakuu-\(kind)-\(CsvExport.date(interval.start))_\(CsvExport.date(end)).csv"
     }
 }
 

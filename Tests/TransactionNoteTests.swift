@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class TransactionNoteTests: XCTestCase {
     private func tx(description: String?, note: String?) -> Transaction {

@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class InvestmentTests: XCTestCase {
     private func wallet(_ id: String, _ type: Account.AccountType, balance: Double, opening: Double? = nil, archived: Bool = false) -> Account {

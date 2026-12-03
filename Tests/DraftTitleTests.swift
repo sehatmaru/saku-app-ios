@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 /// BUG-38: a name cleared in Konfirmasi transaksi stays empty when the draft is saved;
 /// the transaction-kind default must never be filled back in.

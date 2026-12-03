@@ -1,5 +1,5 @@
 import XCTest
-@testable import Saku
+@testable import Sakuu
 
 final class EntitlementStoreTests: XCTestCase {
     private let now = Date(timeIntervalSince1970: 1_800_000_000)
