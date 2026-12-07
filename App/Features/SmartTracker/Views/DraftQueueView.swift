@@ -326,7 +326,7 @@ struct DraftQueueView: View {
     private static let heroHeight: CGFloat = 176
     /// With the keyboard up the coloured head shrinks to kind, time and amount, so the rows keep their room.
     private var compact: Bool { focusedId != nil }
-    private var heroH: CGFloat { compact ? 112 : Self.heroHeight }
+    private var heroH: CGFloat { compact ? 112 : tight ? 124 : Self.heroHeight }
     /// The source text opens inside the head and pushes the rows down; the card keeps its height.
     private func heroTotal(_ d: Draft) -> CGFloat {
         heroH + (!compact && expandedWords.contains(d.id) ? max(0, (wordsHeights[d.id] ?? 17) - 17) + 8 : 0)
@@ -351,7 +351,19 @@ struct DraftQueueView: View {
         }
     }
 
-    private var cardHeight: CGFloat { Self.baseCardHeight }
+    /// Room measured for the list (below the title bar); 0 until the first layout.
+    @State private var listHeight: CGFloat = 0
+    /// The card shrinks to what is left under the notes and above the page marks, so Simpan stays on a small screen
+    /// (the rows inside still scroll). Big phones keep the full height.
+    private var cardHeight: CGFloat {
+        // phones with room (about 700 pt below the title bar or more) keep the designed height untouched
+        guard listHeight > 0, listHeight < 700 else { return Self.baseCardHeight }
+        let notes: CGFloat = (store.expiringSoon > 0 ? 36 : 0) + (quotaNote != nil ? 66 : 0)
+        let stackTop: CGFloat = items.count > 2 ? 46 : items.count > 1 ? 28 : 12
+        let footer: CGFloat = store.drafts.count > 1 && focusedId == nil ? 80 : 0
+        return min(Self.baseCardHeight, max(320, listHeight - notes - stackTop - footer - 44 - 12))
+    }
+    private var tight: Bool { cardHeight < 480 }
 
     // MARK: Body
 
@@ -365,6 +377,8 @@ struct DraftQueueView: View {
                     // downward, instead of the whole page being centred and pushed up under the navigation bar.
                     GeometryReader { geo in
                         list.frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                            .onAppear { listHeight = geo.size.height }
+                            .onChange(of: geo.size.height) { _, h in if focusedId == nil { listHeight = h } }
                             .animation(.easeInOut(duration: 0.25), value: focusedId)
                     }
                 } else if saved + ignored == 0 {
