@@ -45,6 +45,33 @@ struct SetupOnboardingView: View {
     @State private var phase: Phase = .steps
     @State private var buyingPlus = false
     @State private var plusError: String?
+    @State private var didRestore = false
+
+    /// Whose answers are kept on this phone: the signed-in account, or the guest-to-be.
+    private var draftOwner: String { isGuest ? "guest" : (authViewModel.currentUser?.id ?? "account") }
+    private var draft: SetupDraft {
+        SetupDraft(step: step, name: name, selectedCategories: selectedCategories.sorted(), payday: payday, picked: picked,
+                   amounts: amounts, referralCode: referralCode, referralAccepted: referralAccepted,
+                   referralChecked: referralChecked, budgets: budgets, trackerOn: trackerOn)
+    }
+
+    /// Brings back the answers of a setup that was interrupted (app killed), once.
+    private func restoreDraft() {
+        guard !didRestore else { return }
+        didRestore = true
+        guard let saved = SetupDraftStore.load(owner: draftOwner) else { return }
+        step = min(max(saved.step, 1), stepCount)
+        name = saved.name
+        if !saved.selectedCategories.isEmpty { selectedCategories = Set(saved.selectedCategories) }
+        payday = saved.payday
+        picked = saved.picked
+        amounts = saved.amounts
+        referralCode = saved.referralCode
+        referralAccepted = saved.referralAccepted
+        referralChecked = saved.referralChecked
+        budgets = saved.budgets
+        trackerOn = saved.trackerOn
+    }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var pickedWallets: [GuestWallet] { picked.compactMap { id in GuestWallet.all.first { $0.id == id } } }
@@ -123,7 +150,11 @@ struct SetupOnboardingView: View {
         .animation(.easeOut(duration: 0.2), value: phase)
         .onAppear {
             authViewModel.errorMessage = nil
+            restoreDraft()
             if name.isEmpty { name = initialName }
+        }
+        .onChange(of: draft) { _, value in
+            if didRestore, phase == .steps { SetupDraftStore.save(value, owner: draftOwner) }
         }
         .alert(plusError ?? "", isPresented: Binding(get: { plusError != nil }, set: { if !$0 { plusError = nil } })) {
             Button("OK", role: .cancel) {}
@@ -252,7 +283,7 @@ struct SetupOnboardingView: View {
         phase = .saving
         Task {
             await onFinish(setup)
-            if authViewModel.errorMessage != nil { phase = .failed }
+            if authViewModel.errorMessage != nil { phase = .failed } else { SetupDraftStore.clear(owner: draftOwner) }
         }
     }
 
@@ -369,7 +400,13 @@ struct SetupOnboardingView: View {
                 referralAccepted = true
                 move(to: 2)
             } catch {
-                referralMessage = ReferralFailure.message(for: error)
+                // The account already holds a code (used before the app was killed): nothing left to enter, carry on.
+                if "\(error)".contains("referral_already_used") {
+                    referralAccepted = true
+                    move(to: 2)
+                } else {
+                    referralMessage = ReferralFailure.message(for: error)
+                }
             }
         }
     }
