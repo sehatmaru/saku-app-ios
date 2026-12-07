@@ -117,10 +117,24 @@ final class AuthViewModel: ObservableObject {
         } catch is CancellationError {
             isAuthenticated = false
         } catch {
-            isAuthenticated = false
+            // TC-11-009: no internet at launch is not a sign-out. The stored session and the last known user open the app;
+            // a refresh token that is really refused still ends in `.signedOut` from the auth listener.
+            if let session = SupabaseSDK.client.auth.currentSession, let cached = Self.cachedUser(),
+               cached.authUserId == session.user.id.uuidString {
+                currentUser = cached
+                needsSetup = false
+                withAnimation(.easeInOut(duration: 0.4)) { isAuthenticated = true }
+            } else {
+                isAuthenticated = false
+            }
         }
         sessionChecked = true
         dismissSplashIfReady()
+    }
+
+    private static let cachedUserKey = "cachedUser"
+    private static func cachedUser() -> User? {
+        UserDefaults.standard.data(forKey: cachedUserKey).flatMap { try? JSONDecoder().decode(User.self, from: $0) }
     }
 
     /// Turns an auth user into the app's user: profile, avatar, deletion state, and whether setup is needed.
@@ -142,6 +156,7 @@ final class AuthViewModel: ObservableObject {
             defaultCurrencyCode: profile.defaultCurrencyCode,
             avatarURL: profile.avatarUrl
         )
+        if let user = currentUser, let data = try? JSONEncoder().encode(user) { UserDefaults.standard.set(data, forKey: Self.cachedUserKey) }
         await loadAvatar()
         await clearAbandonedMarkIfGuest()
         if let raw = profile.deletionScheduledFor, let date = AccountDeletion.parse(raw) {
@@ -389,7 +404,7 @@ final class AuthViewModel: ObservableObject {
         HomeBalanceSetting.mode = nil
         SmartTrackerConsent.isGranted = false
         DraftStore.shared.reset()
-        for key in ["paydayCardDismissed", "hasSeenOnboarding", "memberSince", "billReminderSnoozedUntil"] {
+        for key in ["paydayCardDismissed", "hasSeenOnboarding", "memberSince", "billReminderSnoozedUntil", "cachedUser"] {
             UserDefaults.standard.removeObject(forKey: key)
         }
         needsSetup = false
