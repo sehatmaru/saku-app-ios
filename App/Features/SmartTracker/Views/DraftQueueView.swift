@@ -141,14 +141,6 @@ struct DraftQueueView: View {
     @ObservedObject private var quotaStore = AIQuotaStore.shared
     @AppStorage(SmartTrackerConsent.key) private var aiOn = false
 
-    /// A short head-up in the draft list when the allowance runs low (10 left, 3 left) or is used up.
-    private var quotaNote: String? {
-        guard aiOn, let quota = quotaStore.quota, !quota.isPlus, let left = quota.left else { return nil }
-        if left == 0 { return L("Jatah AI habis, dibaca di perangkat") }
-        if left <= 10 { return L("Sisa %lld jatah AI bulan ini", left) }
-        return nil
-    }
-
     /// A draft the rules read can be read again by AI on request, as long as its original text is still here (only while AI is on).
     private func canRescan(_ d: Draft) -> Bool {
         d.rawText != nil && d.reader != .ai && aiOn && RemoteSmartParser.isAvailable
@@ -158,7 +150,7 @@ struct DraftQueueView: View {
 
     private func rescanButton(_ d: Draft) -> some View {
         let busy = rescanning.contains(d.id), failed = rescanFailed.contains(d.id), out = aiOut
-        return Button { if !swiping { rescan(d) } } label: {
+        return Button { if !swiping { if out { plusReason = .aiHelp } else { rescan(d) } } } label: {
             HStack(spacing: 8) {
                 if busy { ProgressView().controlSize(.small) } else { Image(systemName: "sparkles").font(.system(size: 16)) }
                 Text(busy ? L("Memindai ulang…") : failed ? L("Gagal. Ketuk untuk coba lagi") : out ? L("Jatah habis") : L("Baca dengan AI"))
@@ -170,7 +162,7 @@ struct DraftQueueView: View {
             .overlay(Capsule().strokeBorder(failed ? Color.appError : out ? Color.appDivider : Color.clear, lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .disabled(busy || out)
+        .disabled(busy)
     }
 
     private func rescan(_ d: Draft) {
@@ -357,7 +349,7 @@ struct DraftQueueView: View {
     private var cardHeight: CGFloat {
         // phones with room (about 700 pt below the title bar or more) keep the designed height untouched
         guard listHeight > 0, listHeight < 700 else { return Self.baseCardHeight }
-        let notes: CGFloat = (store.expiringSoon > 0 ? 36 : 0) + (quotaNote != nil ? 44 : 0)
+        let notes: CGFloat = (store.expiringSoon > 0 ? 36 : 0)
         let stackTop: CGFloat = items.count > 2 ? 46 : items.count > 1 ? 28 : 12
         let footer: CGFloat = store.drafts.count > 1 && focusedId == nil ? 80 : 0
         return min(Self.baseCardHeight, max(320, listHeight - notes - stackTop - footer - 44 - 12))
@@ -444,18 +436,6 @@ struct DraftQueueView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 24)
                     .padding(.top, 10)
-            }
-
-            if let note = quotaNote {
-                let low = quotaStore.quota?.isOut == true || (quotaStore.quota?.left ?? 99) <= 3
-                HStack(spacing: 10) {
-                    Image(systemName: "sparkles").font(.system(size: 15)).foregroundStyle(low ? Color.appWarning : Color.appPrimary)
-                    Text(note).font(.app(13)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Color.appText)
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 32)
-                .background(low ? Color.appFill : Color.appPrimary.opacity(0.12), in: RoundedRectangle(cornerRadius: 16))
-                .padding(.horizontal, 24).padding(.top, 12)
             }
 
             if !queue.isEmpty {
