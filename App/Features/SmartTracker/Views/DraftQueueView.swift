@@ -450,7 +450,7 @@ struct DraftQueueView: View {
                 let low = quotaStore.quota?.isOut == true || (quotaStore.quota?.left ?? 99) <= 3
                 HStack(spacing: 10) {
                     Image(systemName: "sparkles").font(.system(size: 15)).foregroundStyle(low ? Color.appWarning : Color.appPrimary)
-                    Text(note).font(.app(13)).lineLimit(1).minimumScaleFactor(0.85).foregroundStyle(Color.appText)
+                    Text(note).font(.app(13)).lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Color.appText)
                     Spacer(minLength: 0)
                 }
                 .padding(.horizontal, 14).padding(.vertical, 6).frame(minHeight: 32)
