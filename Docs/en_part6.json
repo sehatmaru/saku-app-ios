@@ -2252,5 +2252,6 @@
   "Workspace default berubah": "Default Workspace changed",
   "Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi. Catatanmu di Workspace itu tetap ada di sana.": "Your default Workspace is no longer available. Sakuu opened your Personal Workspace. Your records stay in that Workspace.",
   "Kamu sekarang Pemilik": "You are now the Owner",
-  "Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.": "The previous Owner handed %@ over to you. You can now invite people, remove members, and change the Workspace."
+  "Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.": "The previous Owner handed %@ over to you. You can now invite people, remove members, and change the Workspace.",
+  "Jatah AI habis, dibaca di perangkat": "AI quota used up, read on this device"
 }

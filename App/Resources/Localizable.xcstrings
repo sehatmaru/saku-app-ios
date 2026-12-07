@@ -12163,6 +12163,16 @@
         }
       }
     },
+    "Jatah AI habis, dibaca di perangkat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI quota used up, read on this device"
+          }
+        }
+      }
+    },
     "Jatah bantuan AI bulan ini habis. Isi manual.": {
       "localizations": {
         "en": {
