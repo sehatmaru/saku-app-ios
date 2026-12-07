@@ -67,8 +67,13 @@ final class AccountListViewModel: ObservableObject {
         }
     }
 
+    /// Another active wallet of the same type already has this name (`id` is the wallet being edited, left out).
+    func isNameTaken(_ name: String, type: Account.AccountType, excluding id: String? = nil) -> Bool {
+        accounts.contains { $0.id != id && $0.type == type && $0.isActive && $0.name.isSameWalletName(as: name) }
+    }
+
     func addAccount(name: String, type: Account.AccountType, openingBalance: Double, icon: String?, userId: String, creditLimit: Double? = nil, dueDate: String? = nil, statementDay: Int? = nil, color: String? = nil, cardNetwork: String? = nil, openingUnbilledUntil: String? = nil, makeDefault: Bool = false) async -> Bool {
-        if accounts.contains(where: { $0.name == name && $0.type == type && $0.isActive }) {
+        if isNameTaken(name, type: type) {
             print("⚠️ Nama '\(name)' sudah digunakan untuk kategori \(type.rawValue)")
             return false
         }

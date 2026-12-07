@@ -299,7 +299,7 @@ struct AccountListView: View {
             .fullScreenCover(isPresented: $showAddWallet) {
                 if let userId = authViewModel.currentUser?.id {
                     AddWalletView(isLimited: { FreeLimits.isWalletLimited($0, in: viewModel.accounts, isPlus: plus.isPlus) },
-                                  nameTaken: { name, type in viewModel.accounts.contains { $0.name == name && $0.type == type && $0.isActive } }) { wallet in
+                                  nameTaken: { name, type in viewModel.isNameTaken(name, type: type) }) { wallet in
                         let firstInvestment = wallet.type == .investment && !viewModel.accounts.contains(where: \.isInvestment)
                         let success = await viewModel.addAccount(
                             name: wallet.name, type: wallet.type, openingBalance: wallet.balance, icon: wallet.icon,
@@ -1193,6 +1193,7 @@ struct AccountListView: View {
             capital: InvestmentSummary(account: fresh, transactions: accountTransactions[account.id] ?? []).capital,
             wealth: WealthSummary(accounts: viewModel.accounts),
             onUpdateValue: { updatingValue = fresh },
+            nameTaken: { viewModel.isNameTaken($0, type: fresh.type, excluding: fresh.id) },
             onSave: { edit in await save(edit, on: fresh) },
             onArchive: { await viewModel.toggleAccountArchive(id: account.id) },
             onUnarchive: { await viewModel.toggleAccountArchive(id: account.id) },

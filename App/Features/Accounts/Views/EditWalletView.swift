@@ -27,6 +27,7 @@ struct EditWalletView: View {
     /// Credit cards: the printed bill still owed, and the running bill after it.
     private let statementBilled: Int
     private let statementRunning: Int
+    private let nameTaken: (String) -> Bool
     private let onSave: (WalletEdit) async -> Bool
     private let onArchive: () async -> Bool
     private let onUnarchive: () async -> Bool
@@ -38,6 +39,7 @@ struct EditWalletView: View {
 
     init(account: Account, transactionCount: Int, billed: Double? = nil, running: Double? = nil,
          capital: Double = 0, wealth: WealthSummary? = nil, onUpdateValue: (() -> Void)? = nil,
+         nameTaken: @escaping (String) -> Bool = { _ in false },
          onSave: @escaping (WalletEdit) async -> Bool,
          onArchive: @escaping () async -> Bool,
          onUnarchive: @escaping () async -> Bool,
@@ -47,6 +49,7 @@ struct EditWalletView: View {
         self.capital = capital
         self.wealth = wealth
         self.onUpdateValue = onUpdateValue
+        self.nameTaken = nameTaken
         self.onSave = onSave
         self.onArchive = onArchive
         self.onUnarchive = onUnarchive
@@ -213,7 +216,10 @@ struct EditWalletView: View {
         .alert(failMessage ?? "", isPresented: Binding(get: { failMessage != nil }, set: { if !$0 { failMessage = nil } })) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Periksa koneksi lalu coba lagi.")
+            // a taken name is not a connection problem
+            if failMessage != L("Nama dompet ini sudah dipakai. Pakai nama lain.") {
+                Text("Periksa koneksi lalu coba lagi.")
+            }
         }
     }
 
@@ -882,6 +888,10 @@ struct EditWalletView: View {
     private func save() {
         guard canSave else { return }
         nameFocused = false
+        if nameTaken(trimmedName) {
+            failMessage = L("Nama dompet ini sudah dipakai. Pakai nama lain.")
+            return
+        }
         isSaving = true
         let edit = WalletEdit(
             name: trimmedName,

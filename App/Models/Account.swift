@@ -74,3 +74,11 @@ struct Account: Identifiable, Codable, Hashable {
         case openedAt = "opening_balance_at"
     }
 }
+
+extension String {
+    /// Wallet names clash when they differ only in case, accents or edge spaces ("BCA" and "bca " are the same wallet).
+    func isSameWalletName(as other: String) -> Bool {
+        trimmingCharacters(in: .whitespacesAndNewlines)
+            .compare(other.trimmingCharacters(in: .whitespacesAndNewlines), options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
+    }
+}
