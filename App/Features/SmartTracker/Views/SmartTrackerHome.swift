@@ -90,6 +90,14 @@ struct SmartTrackerHomeOverlay: View {
         ToastCenter.shared.show(L("%lld draf masuk ke Draf", input.drafts.count))
     }
 
+    /// Distance from the screen bottom to the buttons. The tab bar floats higher on phones with a home indicator; with
+    /// none (iPhone SE) it sits lower, so the buttons stay clear of it with the same gap.
+    private static var floorGap: CGFloat {
+        let safe = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first?.keyWindow?.safeAreaInsets.bottom ?? 0
+        return safe > 0 ? 62 : 94
+    }
+
     // MARK: Button and bar
 
     private var fab: some View {
@@ -107,7 +115,7 @@ struct SmartTrackerHomeOverlay: View {
         .accessibilityIdentifier("smartTrackerFab")
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.trailing, 20)
-        .padding(.bottom, 62)
+        .padding(.bottom, Self.floorGap)
         .opacity(isOpen ? 0 : 1)
         .scaleEffect(isOpen ? 0.6 : 1)
         .allowsHitTesting(!isOpen)
@@ -124,7 +132,7 @@ struct SmartTrackerHomeOverlay: View {
         .animation(.spring(duration: 0.9, bounce: 0.25), value: store.drafts.isEmpty)
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.trailing, 20)
-        .padding(.bottom, 62 + 56 + 12)
+        .padding(.bottom, Self.floorGap + 56 + 12)
     }
 
     /// The speech bubble over the button in the empty Beranda (design 3a).
@@ -143,7 +151,7 @@ struct SmartTrackerHomeOverlay: View {
         }
         .stFloat()
         .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.trailing, 20).padding(.bottom, 62 + 56 + 14)
+        .padding(.trailing, 20).padding(.bottom, Self.floorGap + 56 + 14)
         .opacity(isOpen ? 0 : 1)
         .scaleEffect(isOpen ? 0.94 : 1, anchor: .bottomTrailing)
         .allowsHitTesting(false)
