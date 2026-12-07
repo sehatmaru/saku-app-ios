@@ -227,7 +227,7 @@ struct DeleteAccountView: View {
             if step == 3, failed {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "info.circle").font(.system(size: 17)).foregroundStyle(Color.appError)
-                    Text("Permintaan belum terkirim dan akunmu belum berubah. Coba lagi sebentar lagi.")
+                    Text(authViewModel.errorMessage ?? L("Permintaan belum terkirim dan akunmu belum berubah. Coba lagi sebentar lagi."))
                         .font(.app(14)).lineSpacing(2).foregroundStyle(Color.appText)
                     Spacer(minLength: 0)
                 }
@@ -269,6 +269,7 @@ struct DeleteAccountView: View {
         guard ready, !isWorking else { return }
         isWorking = true
         failed = false
+        authViewModel.errorMessage = nil
         confirmFocused = false
         Task {
             let ok = await authViewModel.requestDeletion(reason: reason, note: note.trimmingCharacters(in: .whitespacesAndNewlines))

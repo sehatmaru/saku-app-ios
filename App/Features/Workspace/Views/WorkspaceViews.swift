@@ -261,7 +261,7 @@ struct WorkspaceHost: ViewModifier {
             }
             .onChange(of: store.createRequests) { _, _ in start() }
             .onChange(of: store.joinRequests) { _, _ in
-                if authViewModel.currentUser?.isGuest == true { authViewModel.startGuestLink() } else { showsJoin = true }
+                if authViewModel.currentUser?.isGuest == true { authViewModel.startGuestLink(reason: .joinWorkspace) } else { showsJoin = true }
             }
             .sheet(isPresented: $showsJoin) { JoinWorkspaceSheet() }
             .sheet(item: $store.notice) { notice in
@@ -280,7 +280,7 @@ struct WorkspaceHost: ViewModifier {
     }
 
     private func start() {
-        if authViewModel.currentUser?.isGuest == true { authViewModel.startGuestLink(); return }
+        if authViewModel.currentUser?.isGuest == true { authViewModel.startGuestLink(reason: .createWorkspace); return }
         if !PlusStore.shared.isPlus, !store.owned.isEmpty { plusReason = .workspaces; return }
         showsWizard = true
     }

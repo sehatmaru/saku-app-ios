@@ -201,7 +201,7 @@ struct SmartTrackerSettingsView: View {
         VStack(alignment: .leading, spacing: 14) {
             Text(L("Masuk ke akun untuk memakai AI. Persetujuan dan jatah disimpan di akun.")).font(.app(15)).lineSpacing(4)
                 .fixedSize(horizontal: false, vertical: true)
-            PrimaryButton(title: L("Masuk ke akun")) { authViewModel.startGuestLink() }
+            PrimaryButton(title: L("Masuk ke akun")) { authViewModel.startGuestLink(reason: .ai) }
         }
         .padding(20)
         .frame(maxWidth: .infinity, alignment: .leading)

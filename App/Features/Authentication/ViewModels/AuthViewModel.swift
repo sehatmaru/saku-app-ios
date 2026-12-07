@@ -14,6 +14,11 @@ enum AuthPresentationError: LocalizedError {
     }
 }
 
+/// What the guest tapped that needs an account; the sheet opens with that reason instead of the generic question (TC-01-024).
+enum GuestLinkReason: Equatable {
+    case general, joinWorkspace, createWorkspace, ai
+}
+
 /// What the guest-upgrade sheet shows (Enhancement 3): the question about an account that already exists, the
 /// second warning, the wait, or a failure that leaves the guest account as it was.
 enum GuestLinkStep: Equatable {
@@ -50,6 +55,7 @@ final class AuthViewModel: ObservableObject {
     @Published var pendingDeletion: Date?
     /// Guest upgrade (Enhancement 3): where the "this Google account already exists" question stands.
     @Published var guestLinkStep: GuestLinkStep = .none
+    @Published var guestLinkReason: GuestLinkReason = .general
     @Published var isLinking = false
     /// "Akun tertaut": the toast after a guest saved their account.
     @Published var linkSucceeded = false
@@ -361,7 +367,7 @@ final class AuthViewModel: ObservableObject {
         } catch {
             // the server's own message is technical and in English; nothing was changed, so just say so
             errorMessage = WorkspaceError(error) == .ownerMustTransfer
-                ? L("Kamu masih Pemilik Workspace yang punya anggota lain. Serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.")
+                ? L("Kamu masih Pemilik Workspace yang punya anggota lain. Hapus Workspace itu, atau serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.")
                 : L("Permintaan belum terkirim dan akunmu belum berubah. Coba lagi sebentar lagi.")
             return false
         }
@@ -413,8 +419,9 @@ final class AuthViewModel: ObservableObject {
 
     /// Links the Google account to the guest account that is signed in: same account id, so every wallet,
     /// transaction and budget stays. If that Google account already has a Saku account, asks what to do.
-    func startGuestLink() {
+    func startGuestLink(reason: GuestLinkReason = .general) {
         guard currentUser?.isGuest == true, !isLinking else { return }
+        guestLinkReason = reason
         guestLinkStep = .beforeLogin
     }
 

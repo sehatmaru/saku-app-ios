@@ -1995,7 +1995,7 @@
   "%@ langsung tersembunyi dari semua anggota dan dihapus permanen setelah 7 hari, dengan semua datanya. Selama itu kamu bisa membatalkannya.": "%@ is hidden from every member right away and deleted for good after 7 days, with all its data. You can cancel until then.",
   "Hapus Workspace": "Delete Workspace",
   "Belum berhasil. Periksa koneksi lalu coba lagi.": "Didn't work. Check your connection and try again.",
-  "Kamu masih Pemilik Workspace yang punya anggota lain. Serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.": "You still own a Workspace with other members. Hand over ownership first in Profile, Workspace, then Members.",
+  "Kamu masih Pemilik Workspace yang punya anggota lain. Hapus Workspace itu, atau serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.": "You still own a Workspace with other members. Delete that Workspace, or hand over ownership first in Profile, Workspace, then Members.",
   "Punya kode?": "Have a code?",
   "Punya kode undangan?": "Have an invite code?",
   "Gabung ke Workspace orang lain": "Join someone else's Workspace",
@@ -2245,5 +2245,8 @@
   "Data tamu ini tidak ikut pindah dan dihapus setelah 30 hari. Tidak bisa dipulihkan.": "This guest data does not move with you and is deleted after 30 days. It cannot be recovered.",
   "Akun tamu tidak punya email atau kata sandi. Jika keluar atau app dihapus, datanya tidak bisa dibuka lagi dan dihapus setelah 90 hari tidak dibuka.": "A guest account has no email or password. If you sign out or delete the app, the data cannot be opened again and is deleted after 90 days without opening.",
   "Kamu masuk sebagai tamu. Setelah keluar, data akun tamu ini tidak bisa dibuka lagi dan dihapus setelah 90 hari.": "You are signed in as a guest. After signing out, this guest account's data cannot be opened again and is deleted after 90 days.",
-  "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Your data here will be saved to this account. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along)."
+  "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Your data here will be saved to this account. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along).",
+  "Gabung ke Workspace perlu akun": "Joining a Workspace needs an account",
+  "Membuat Workspace perlu akun": "Creating a Workspace needs an account",
+  "Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Link your account first so your data here is saved with it. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along)."
 }

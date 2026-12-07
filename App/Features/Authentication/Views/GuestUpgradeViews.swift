@@ -263,11 +263,25 @@ struct GuestLinkSheet: View {
         .background(Color.appSheetField, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
+    /// Why the guest is here when they tapped something that needs an account; nil for the plain "save your data" entry.
+    private var reasonTitle: String? {
+        switch authViewModel.guestLinkReason {
+        case .general: return nil
+        case .joinWorkspace: return L("Gabung ke Workspace perlu akun")
+        case .createWorkspace: return L("Membuat Workspace perlu akun")
+        case .ai: return L("Daftar untuk memakai AI")
+        }
+    }
+
     /// Before the Google screen opens. The text is the same for every account, so it never says whether one exists.
     private var beforeLogin: some View {
         VStack(alignment: .leading, spacing: 12) {
-            heading(L("Simpan datamu ke akun ini?"),
-                    L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
+            if let title = reasonTitle {
+                heading(title, L("Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
+            } else {
+                heading(L("Simpan datamu ke akun ini?"),
+                        L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
+            }
             Text(L("Data tamu dihapus bila Sakuu tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
                 .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)

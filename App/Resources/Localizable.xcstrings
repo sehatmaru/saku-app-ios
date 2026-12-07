@@ -10033,6 +10033,16 @@
         }
       }
     },
+    "Gabung ke Workspace perlu akun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joining a Workspace needs an account"
+          }
+        }
+      }
+    },
     "Gabung ke Workspace perlu akun.": {
       "localizations": {
         "en": {
@@ -12733,12 +12743,12 @@
         }
       }
     },
-    "Kamu masih Pemilik Workspace yang punya anggota lain. Serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.": {
+    "Kamu masih Pemilik Workspace yang punya anggota lain. Hapus Workspace itu, atau serahkan kepemilikannya dulu di Profil, Workspace, lalu Anggota.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You still own a Workspace with other members. Hand over ownership first in Profile, Workspace, then Members."
+            "value": "You still own a Workspace with other members. Delete that Workspace, or hand over ownership first in Profile, Workspace, then Members."
           }
         }
       }
@@ -16339,6 +16349,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelling…"
+          }
+        }
+      }
+    },
+    "Membuat Workspace perlu akun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Creating a Workspace needs an account"
           }
         }
       }
@@ -24909,6 +24929,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cash advance: fee and interest apply"
+          }
+        }
+      }
+    },
+    "Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link your account first so your data here is saved with it. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along)."
           }
         }
       }
