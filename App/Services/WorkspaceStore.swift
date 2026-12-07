@@ -87,12 +87,15 @@ final class WorkspaceStore: ObservableObject {
 
     /// What a person is told in a sheet (not a toast): short hints would be cut to one line and missed.
     struct Notice: Identifiable, Equatable {
-        enum Kind { case accessLost, draftSaved, readOnly, ownerOnly, sharedChange }
+        enum Kind { case accessLost, defaultReset, becameOwner, draftSaved, readOnly, ownerOnly, sharedChange }
         let kind: Kind
+        var detail: String?
         var id: Int { kind.hashValue }
         var icon: String {
             switch kind {
             case .accessLost: "person.crop.circle.badge.xmark"
+            case .defaultReset: "house.fill"
+            case .becameOwner: "key.fill"
             case .draftSaved: "tray.and.arrow.down.fill"
             case .readOnly: "lock.fill"
             case .ownerOnly: "person.badge.key.fill"
@@ -102,6 +105,8 @@ final class WorkspaceStore: ObservableObject {
         var title: String {
             switch kind {
             case .accessLost: L("Akses Workspace hilang")
+            case .defaultReset: L("Workspace default berubah")
+            case .becameOwner: L("Kamu sekarang Pemilik")
             case .draftSaved: L("Disimpan sebagai draf")
             case .readOnly: L("Workspace ini baca saja")
             case .ownerOnly: L("Hanya Pemilik yang bisa mengubah")
@@ -111,6 +116,8 @@ final class WorkspaceStore: ObservableObject {
         var message: String {
             switch kind {
             case .accessLost: L("Kamu tidak lagi punya akses ke Workspace itu. Sakuu membuka Workspace utamamu.")
+            case .defaultReset: L("Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi. Catatanmu di Workspace itu tetap ada di sana.")
+            case .becameOwner: L("Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.", detail ?? "")
             case .draftSaved: L("Workspace ini tidak bisa diisi lagi, jadi catatanmu disimpan sebagai draf. Cek di Konfirmasi transaksi.")
             case .readOnly: L("Kamu belum bisa menambah catatan di sini. Catatan yang sudah ada tetap bisa dilihat.")
             case .ownerOnly: L("Kategori dan budget Workspace ini hanya diatur oleh Pemilik. Kamu tetap bisa melihatnya.")
@@ -120,10 +127,10 @@ final class WorkspaceStore: ObservableObject {
     }
     @Published var notice: Notice?
     /// Shown a moment later, so a screen that is closing (or a reload) does not swallow the sheet.
-    func tell(_ kind: Notice.Kind) {
+    func tell(_ kind: Notice.Kind, detail: String? = nil) {
         Task {
             try? await Task.sleep(for: .milliseconds(500))
-            notice = Notice(kind: kind)
+            notice = Notice(kind: kind, detail: detail)
         }
     }
 
@@ -165,9 +172,21 @@ final class WorkspaceStore: ObservableObject {
             if let active, !active.isPersonal, let day = active.paydayDay { PaydaySetting.day = day }
             if SpaceStore.activeSpaceId != before { reloadApp() }
             if rows.contains(where: { $0.defaultReset }) { resetNotice = true }
+            announceNewOwnership(rows)
             await loadMembers()
         } catch {
             loadFailed = true
+        }
+    }
+
+    /// TC-07-018: the previous owner handed a Workspace over while this person was away. Compared with the roles last
+    /// seen on this device, so a Workspace this person made or joined as owner stays quiet.
+    private func announceNewOwnership(_ rows: [Workspace]) {
+        let key = "knownSpaceRoles"
+        let known = UserDefaults.standard.dictionary(forKey: key) as? [String: String] ?? [:]
+        UserDefaults.standard.set(Dictionary(rows.map { ($0.id.uuidString, $0.role) }, uniquingKeysWith: { $1 }), forKey: key)
+        if let gained = rows.first(where: { $0.isOwner && !$0.isPersonal && known[$0.id.uuidString] == "member" }) {
+            tell(.becameOwner, detail: gained.displayName)
         }
     }
 

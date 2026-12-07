@@ -12843,6 +12843,16 @@
         }
       }
     },
+    "Kamu sekarang Pemilik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are now the Owner"
+          }
+        }
+      }
+    },
     "Kamu sudah bergabung": {
       "localizations": {
         "en": {
@@ -18369,6 +18379,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Owner"
+          }
+        }
+      }
+    },
+    "Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The previous Owner handed %@ over to you. You can now invite people, remove members, and change the Workspace."
           }
         }
       }
@@ -27945,12 +27965,32 @@
         }
       }
     },
+    "Workspace default berubah": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Workspace changed"
+          }
+        }
+      }
+    },
     "Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Your default Workspace is no longer available. Sakuu opened your Personal Workspace."
+          }
+        }
+      }
+    },
+    "Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi. Catatanmu di Workspace itu tetap ada di sana.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your default Workspace is no longer available. Sakuu opened your Personal Workspace. Your records stay in that Workspace."
           }
         }
       }

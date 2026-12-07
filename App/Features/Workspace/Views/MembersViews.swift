@@ -83,7 +83,7 @@ struct WorkspaceMembersSection: View {
         .confirmDialog(isPresented: Binding(get: { if case .transfer = asking { true } else { false } }, set: { if !$0 { asking = nil } }),
                        icon: "key.fill", title: L("Jadikan %@ Pemilik?", askedMember?.name ?? ""),
                        message: L("Kamu menjadi anggota biasa. %@ yang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.", askedMember?.name ?? ""),
-                       confirmTitle: L("Jadikan Pemilik")) {
+                       confirmTitle: L("Tahan untuk konfirmasi"), holds: true) {
             guard let member = askedMember else { return }
             asking = nil
             Task { await transfer(member) }

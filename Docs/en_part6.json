@@ -2248,5 +2248,9 @@
   "Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Your data here will be saved to this account. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along).",
   "Gabung ke Workspace perlu akun": "Joining a Workspace needs an account",
   "Membuat Workspace perlu akun": "Creating a Workspace needs an account",
-  "Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Link your account first so your data here is saved with it. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along)."
+  "Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah).": "Link your account first so your data here is saved with it. If this Google/Apple account already has a Sakuu account, you'll be asked whether to switch to it (this guest data won't come along).",
+  "Workspace default berubah": "Default Workspace changed",
+  "Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi. Catatanmu di Workspace itu tetap ada di sana.": "Your default Workspace is no longer available. Sakuu opened your Personal Workspace. Your records stay in that Workspace.",
+  "Kamu sekarang Pemilik": "You are now the Owner",
+  "Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.": "The previous Owner handed %@ over to you. You can now invite people, remove members, and change the Workspace."
 }
