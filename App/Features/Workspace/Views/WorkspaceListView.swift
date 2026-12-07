@@ -3,7 +3,7 @@ import SwiftUI
 /// Profil → Workspace: the list of the person's Workspaces (the default one carries a tag) and the way to make or join one (K33).
 struct WorkspaceListView: View {
     @ObservedObject private var store = WorkspaceStore.shared
-    @State private var showsDeleting = false
+    @State private var showsDeleting = true
 
     private var active: [Workspace] { store.spaces.filter { $0.daysUntilDeletion == nil } }
     private var defaultSpace: Workspace? { active.first { $0.isDefault && !$0.isReadOnly } }
