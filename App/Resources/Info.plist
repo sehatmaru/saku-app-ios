@@ -33,6 +33,8 @@
 	<string>1</string>
 	<key>GIDClientID</key>
 	<string>799706557725-d72g6flgkfb11o7oe6t54e775gua0dsd.apps.googleusercontent.com</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.finance</string>
 	<key>LSRequiresIPhoneOS</key>

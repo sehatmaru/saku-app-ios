@@ -22,7 +22,7 @@ settings:
     STRING_CATALOG_GENERATE_SYMBOLS: NO
     TARGETED_DEVICE_FAMILY: "1"
     INFOPLIST_FILE: App/Resources/Info.plist
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: 6474C8P8BL
 
 targets:
   Sakuu:
