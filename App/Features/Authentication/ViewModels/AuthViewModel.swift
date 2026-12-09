@@ -224,27 +224,30 @@ final class AuthViewModel: ObservableObject {
         }
     }
 
-    // MARK: - Apple Sign-In (OAuth)
+    // MARK: - Apple Sign-In (native sheet, token checked by Supabase)
+
+    private let appleSignIn = AppleSignIn()
 
     func signInWithApple() {
+        guard !isAppleLoading else { return }
         isAppleLoading = true
         errorMessage = nil
         Task {
+            defer { isAppleLoading = false }
             do {
-                let authResponse = try await SupabaseSDK.client.auth.signInWithOAuth(
-                    provider: .apple
-                ) { session in
-                    session.prefersEphemeralWebBrowserSession = true
-                }
-
-                let name = authResponse.user.userMetadata["full_name"]?.stringValue ?? authResponse.user.userMetadata["name"]?.stringValue
+                let apple = try await appleSignIn.request()
+                let credentials = OpenIDConnectCredentials(provider: .apple, idToken: apple.idToken, nonce: apple.nonce)
+                let authResponse = try await SupabaseSDK.client.auth.signInWithIdToken(credentials: credentials)
+                // Apple sends the name on the first sign-in only; later ones fall back to what the account already holds.
+                let name = apple.fullName
+                    ?? authResponse.user.userMetadata["full_name"]?.stringValue
+                    ?? authResponse.user.userMetadata["name"]?.stringValue
                 try await fetchProfileAndSetUser(authUserId: authResponse.user.id, email: authResponse.user.email ?? "", displayName: name)
             } catch is CancellationError {
                 return
             } catch {
                 errorMessage = error.localizedDescription
             }
-            isAppleLoading = false
         }
     }
 

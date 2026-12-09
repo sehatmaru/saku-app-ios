@@ -85,13 +85,11 @@ struct SignInView: View {
             }
 
             VStack(spacing: 10) {
-                // Apple sign-in stays off until the Apple provider is configured.
                 socialButton(L("Lanjutkan dengan Apple"), isLoading: authViewModel.isAppleLoading,
-                             foreground: Color.appBackground, background: Color.appText, bordered: false) {} icon: {
+                             foreground: Color.appBackground, background: Color.appText, bordered: false,
+                             action: authViewModel.signInWithApple) {
                     Image(systemName: "apple.logo").font(.system(size: 20))
                 }
-                .disabled(true)
-                .opacity(0.5)
 
                 socialButton(L("Lanjutkan dengan Google"), isLoading: authViewModel.isGoogleLoading,
                              foreground: .appText, background: .clear, bordered: true,
