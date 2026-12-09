@@ -26,7 +26,7 @@ enum GuestCardPolicy {
     }
 }
 
-/// The sign-in screen's two buttons: Apple (dark; off until the Apple provider is configured) and Google (outlined).
+/// The sign-in screen's two buttons: Apple (dark) and Google (outlined).
 struct GuestUpgradeButtons: View {
     @EnvironmentObject private var authViewModel: AuthViewModel
     /// Two small pills side by side, for the card on Beranda.
@@ -38,10 +38,8 @@ struct GuestUpgradeButtons: View {
 
     private var compact: some View {
         HStack(spacing: 8) {
-            NoticeButton(title: "Apple", icon: "apple.logo", style: .ink) {}
-                .opacity(0.5)
-                .disabled(true)
-                .accessibilityHint(L("Belum tersedia"))
+            NoticeButton(title: "Apple", icon: "apple.logo", style: .ink) { authViewModel.startGuestLink(provider: .apple) }
+                .disabled(authViewModel.isLinking)
             Button { authViewModel.startGuestLink() } label: {
                 HStack(spacing: 6) {
                     if authViewModel.isLinking {
@@ -65,18 +63,18 @@ struct GuestUpgradeButtons: View {
 
     private var full: some View {
         VStack(spacing: 10) {
-            HStack(spacing: 10) {
-                Image(systemName: "apple.logo").font(.system(size: 20))
-                Text("Masuk dengan Apple")
+            Button { authViewModel.startGuestLink(provider: .apple) } label: {
+                HStack(spacing: 10) {
+                    Image(systemName: "apple.logo").font(.system(size: 20))
+                    Text("Masuk dengan Apple")
+                }
+                .font(.app(17, weight: .semibold))
+                .foregroundStyle(Color.appBackground)
+                .frame(maxWidth: .infinity).frame(height: 52)
+                .background(Color.appText, in: Capsule())
             }
-            .font(.app(17, weight: .semibold))
-            .foregroundStyle(Color.appBackground)
-            .frame(maxWidth: .infinity).frame(height: 52)
-            .background(Color.appText, in: Capsule())
-            .opacity(0.5)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityHint(L("Belum tersedia"))
+            .buttonStyle(.plain)
+            .disabled(authViewModel.isLinking)
 
             Button { authViewModel.startGuestLink() } label: {
                 HStack(spacing: 10) {
@@ -289,19 +287,28 @@ struct GuestLinkSheet: View {
     }
 
     private var emailUnverified: some View {
-        heading(L("Email belum terverifikasi"), L("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman."))
+        heading(L("Email belum terverifikasi"),
+                authViewModel.linkProvider == .apple
+                    ? L("Verifikasi email akun Apple ini dulu, lalu coba lagi. Datamu masih aman.")
+                    : L("Verifikasi email akun Google ini dulu, lalu coba lagi. Datamu masih aman."))
     }
 
     private var ask: some View {
         VStack(alignment: .leading, spacing: 18) {
-            heading(L("Akun Google ini sudah terdaftar. Mau beralih ke akun itu?"))
+            heading(authViewModel.linkProvider == .apple
+                    ? L("Akun Apple ini sudah terdaftar. Mau beralih ke akun itu?")
+                    : L("Akun Google ini sudah terdaftar. Mau beralih ke akun itu?"))
             VStack(spacing: 0) {
                 leaving
                 Image(systemName: "arrow.down").font(.system(size: 16, weight: .medium))
                     .foregroundStyle(Color.appTextSecondary).padding(.vertical, 4)
                 if let email = authViewModel.switchTargetEmail {
                     HStack(spacing: 12) {
-                        Image("GoogleLogo").resizable().scaledToFit().frame(width: 20, height: 20)
+                        if authViewModel.linkProvider == .apple {
+                            Image(systemName: "apple.logo").font(.system(size: 20)).frame(width: 20, height: 20)
+                        } else {
+                            Image("GoogleLogo").resizable().scaledToFit().frame(width: 20, height: 20)
+                        }
                         VStack(alignment: .leading, spacing: 1) {
                             Text("Akun tujuan · kamu akan masuk ke").font(.app(13)).foregroundStyle(Color.appTextSecondary)
                             Text(email).font(.app(16, weight: .semibold))

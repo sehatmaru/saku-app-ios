@@ -19,6 +19,11 @@ enum GuestLinkReason: Equatable {
     case general, joinWorkspace, createWorkspace, ai
 }
 
+/// The account a guest links to.
+enum GuestLinkProvider: Equatable {
+    case google, apple
+}
+
 /// What the guest-upgrade sheet shows (Enhancement 3): the question about an account that already exists, the
 /// second warning, the wait, or a failure that leaves the guest account as it was.
 enum GuestLinkStep: Equatable {
@@ -56,6 +61,8 @@ final class AuthViewModel: ObservableObject {
     /// Guest upgrade (Enhancement 3): where the "this Google account already exists" question stands.
     @Published var guestLinkStep: GuestLinkStep = .none
     @Published var guestLinkReason: GuestLinkReason = .general
+    /// Which account the open guest-upgrade sheet links to; the sheet's wording follows it.
+    @Published private(set) var linkProvider: GuestLinkProvider = .google
     @Published var isLinking = false
     /// "Akun tertaut": the toast after a guest saved their account.
     @Published var linkSucceeded = false
@@ -437,29 +444,44 @@ final class AuthViewModel: ObservableObject {
 
     /// Links the Google account to the guest account that is signed in: same account id, so every wallet,
     /// transaction and budget stays. If that Google account already has a Saku account, asks what to do.
-    func startGuestLink(reason: GuestLinkReason = .general) {
+    func startGuestLink(reason: GuestLinkReason = .general, provider: GuestLinkProvider = .google) {
         guard currentUser?.isGuest == true, !isLinking else { return }
         guestLinkReason = reason
+        linkProvider = provider
         guestLinkStep = .beforeLogin
     }
 
-    /// "Lanjut" on the notice: the sheet closes first so the Google screen has a free window to open over.
+    /// "Lanjut" on the notice: the sheet closes first so the Google or Apple screen has a free window to open over.
     func continueGuestLink() {
         guestLinkStep = .none
         Task {
             try? await Task.sleep(for: .milliseconds(450))
-            linkGoogleToGuest()
+            linkToGuest()
         }
     }
 
-    func linkGoogleToGuest() {
+    /// The Apple sheet, as the same shape `googleLogin` returns. Apple sends the name on the first sign-in only.
+    private func appleLogin() async throws -> (credentials: OpenIDConnectCredentials, email: String?, name: String?) {
+        let apple = try await appleSignIn.request()
+        let email = IdentityToken.claims(apple.idToken)?["email"] as? String
+        return (OpenIDConnectCredentials(provider: .apple, idToken: apple.idToken, nonce: apple.nonce), email, apple.fullName)
+    }
+
+    func linkToGuest() {
         guard currentUser?.isGuest == true, !isLinking else { return }
         isLinking = true
         lastLinkAction = .link
         Task {
             defer { isLinking = false }
             do {
-                let login = try await googleLogin()
+                let login: (credentials: OpenIDConnectCredentials, email: String?, name: String?)
+                switch linkProvider {
+                case .google:
+                    let google = try await googleLogin()
+                    login = (google.credentials, google.email, nil)
+                case .apple:
+                    login = try await appleLogin()
+                }
                 let credentials = login.credentials
                 // only an address the provider has verified is accepted; nothing is linked or switched otherwise
                 guard IdentityToken.emailIsVerified(credentials.idToken) else {
@@ -469,7 +491,7 @@ final class AuthViewModel: ObservableObject {
                 guestLinkStep = .working(L("Menautkan akun…"))
                 do {
                     let session = try await SupabaseSDK.client.auth.linkIdentityWithIdToken(credentials: credentials)
-                    try await finishLinking(session.user)
+                    try await finishLinking(session.user, fallbackName: login.name)
                 } catch let error as AuthError where error.errorCode == .identityAlreadyExists {
                     pendingGoogleCredentials = credentials
                     switchTargetEmail = login.email.map(EmailMask.masked)
@@ -491,8 +513,8 @@ final class AuthViewModel: ObservableObject {
     }
 
     /// The account is the same one, now with an email: refresh what the app shows, no sign-out needed.
-    private func finishLinking(_ user: Supabase.User) async throws {
-        let providerName = user.userMetadata["full_name"]?.stringValue ?? user.userMetadata["name"]?.stringValue
+    private func finishLinking(_ user: Supabase.User, fallbackName: String? = nil) async throws {
+        let providerName = user.userMetadata["full_name"]?.stringValue ?? user.userMetadata["name"]?.stringValue ?? fallbackName
         if let providerName, let profileId = currentUser.flatMap({ UUID(uuidString: $0.id) }) {
             try? await SupabaseSDK.updateProfile(id: profileId, displayName: providerName)
         }
@@ -520,7 +542,7 @@ final class AuthViewModel: ObservableObject {
     func retryLink() {
         guestLinkStep = .none
         switch lastLinkAction {
-        case .link: linkGoogleToGuest()
+        case .link: linkToGuest()
         case .switchAccount: switchToExistingAccount()
         }
     }

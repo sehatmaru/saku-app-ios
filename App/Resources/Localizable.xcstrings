@@ -2693,6 +2693,16 @@
         }
       }
     },
+    "Akun Apple ini sudah terdaftar. Mau beralih ke akun itu?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Apple account is already registered. Switch to that account?"
+          }
+        }
+      }
+    },
     "Akun Google ini sudah terdaftar": {
       "localizations": {
         "en": {
@@ -27761,6 +27771,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Card debt equals %lld%% of monthly income, %@."
+          }
+        }
+      }
+    },
+    "Verifikasi email akun Apple ini dulu, lalu coba lagi. Datamu masih aman.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verify this Apple account's email first, then try again. Your data is still safe."
           }
         }
       }
