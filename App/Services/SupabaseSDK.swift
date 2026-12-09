@@ -2,10 +2,17 @@ import Foundation
 import Supabase
 
 enum SupabaseSDK {
-    static let client = SupabaseClient(
-        supabaseURL: URL(string: "https://tenopunaydfhtkpywldr.supabase.co")!,
-        supabaseKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlbm9wdW5heWRmaHRrcHl3bGRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5NTMzMjcsImV4cCI6MjA5NjUyOTMyN30.UtViSySycifdW09nTht1mt-8Oxkt30qattOa7SBO_gg"
-    )
+    #if DEBUG
+    // Debug builds stay on the old project (Mumbai) while the Singapore project is set up for release.
+    private static let projectURL = "https://tenopunaydfhtkpywldr.supabase.co"
+    private static let anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRlbm9wdW5heWRmaHRrcHl3bGRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA5NTMzMjcsImV4cCI6MjA5NjUyOTMyN30.UtViSySycifdW09nTht1mt-8Oxkt30qattOa7SBO_gg"
+    #else
+    // Release builds (TestFlight, App Store) use the Singapore project.
+    private static let projectURL = "https://osafrqathjokmmojhuoc.supabase.co"
+    private static let anonKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9zYWZycWF0aGpva21tb2podW9jIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3NzIzNTEsImV4cCI6MjExMjM0ODM1MX0.lorbcEcReh6S--rMUJSAKHl-2CmIAba3w9YkILV9JGs"
+    #endif
+
+    static let client = SupabaseClient(supabaseURL: URL(string: projectURL)!, supabaseKey: anonKey)
 
     /// Workspace data (wallets, transactions, budgets, categories, payday): the same client, with the workspace header.
     static let space = SpaceClient(base: client)
