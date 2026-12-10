@@ -9993,6 +9993,16 @@
         }
       }
     },
+    "Foto struk atau screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Receipt photo or screenshot"
+          }
+        }
+      }
+    },
     "Foto struk dan screenshot": {
       "localizations": {
         "en": {
@@ -15133,6 +15143,16 @@
         }
       }
     },
+    "Laporan PDF lengkap dengan analisis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full PDF report with analysis"
+          }
+        }
+      }
+    },
     "Laporan PDF periode %@": {
       "localizations": {
         "en": {
@@ -17669,6 +17689,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bank notifications become drafts, just save"
+          }
+        }
+      }
+    },
+    "Notifikasi bank lewat Pintasan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank notifications via Shortcuts"
           }
         }
       }
@@ -28031,6 +28061,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shared Workspace"
+          }
+        }
+      }
+    },
+    "Workspace bersama milikmu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared Workspace you own"
           }
         }
       }
