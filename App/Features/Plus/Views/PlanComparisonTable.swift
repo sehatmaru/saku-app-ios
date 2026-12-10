@@ -18,18 +18,21 @@ struct PlanComparisonTable: View {
     }
 
     private var rows: [Row] {
+        // Same order as the landing page. The AI row waits until the free quota is a real number.
         var list = [
-            Row(id: "receipt", title: L("Foto struk dan screenshot"), free: nil),
-            Row(id: "notifications", title: L("Catat dari notifikasi"), free: nil),
             Row(id: "wallets", title: L("Dompet uang aktif"), free: FreeLimits.moneyWallets),
+            Row(id: "investment", title: L("Dompet investasi"), free: FreeLimits.investmentWallets),
             Row(id: "budgets", title: L("Budget"), free: FreeLimits.budgets),
             Row(id: "expense", title: L("Kategori pengeluaran"), free: FreeLimits.expenseCategories),
-            Row(id: "pdf", title: L("Laporan PDF"), free: nil),
-            Row(id: "investment", title: L("Dompet investasi"), free: FreeLimits.investmentWallets),
             Row(id: "income", title: L("Kategori pemasukan"), free: FreeLimits.incomeCategories),
         ]
         // K37: the free plan owns one shared Workspace, once Workspace is open to the person
         if workspaces.showsSwitcher { list.append(Row(id: "workspace", title: L("Workspace bersama"), free: 1)) }
+        list += [
+            Row(id: "receipt", title: L("Foto struk dan screenshot"), free: nil),
+            Row(id: "notifications", title: L("Catat dari notifikasi"), free: nil),
+            Row(id: "pdf", title: L("Laporan PDF"), free: nil),
+        ]
         if let first = focusedID, let index = list.firstIndex(where: { $0.id == first }) {
             list.insert(list.remove(at: index), at: 0)
         }
