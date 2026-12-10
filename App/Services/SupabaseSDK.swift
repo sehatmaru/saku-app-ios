@@ -78,6 +78,17 @@ enum SupabaseSDK {
         try await client.rpc("redeem_referral_code", params: ["p_code": AnyJSON.string(code)]).execute()
     }
 
+    /// P7: this account lost Pro because its subscription moved to another account, and has not been told yet.
+    static func hasUnseenPlusTransfer() async -> Bool {
+        struct Row: Decodable { let moved_at: String }
+        let rows: [Row]? = try? await client.rpc("plus_transfer_notice").execute().value
+        return !(rows ?? []).isEmpty
+    }
+
+    static func markPlusTransferSeen() async {
+        _ = try? await client.rpc("plus_transfer_notice_seen").execute()
+    }
+
     /// Device mirror of `user_profiles.workspace_news_seen_at`: the server value switches it on, it never switches it off.
     static let workspaceNewsKey = "workspaceNewsSeen"
 
@@ -309,6 +320,8 @@ struct UserProfile: Codable, Identifiable {
     var plusStatus: String? = nil
     var plusUntil: String? = nil
     var plusPlan: String? = nil
+    /// The App Store subscription this account holds, per the server; nil when it holds none. Decides who owns Pro on a device.
+    var appleOriginalTransactionId: String? = nil
     /// Tester accounts may use the internal Plus switch.
     var isTester: Bool? = nil
     /// The workspace opened at launch: the person's Workspace Pribadi until shared workspaces exist.
@@ -331,6 +344,7 @@ struct UserProfile: Codable, Identifiable {
         case plusStatus = "plus_status"
         case plusUntil = "plus_until"
         case plusPlan = "plus_plan"
+        case appleOriginalTransactionId = "apple_original_transaction_id"
         case isTester = "is_tester"
         case defaultSpaceId = "default_space_id"
         case workspaceNewsSeenAt = "workspace_news_seen_at"

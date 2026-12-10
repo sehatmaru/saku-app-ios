@@ -50,7 +50,7 @@ struct PlusPaywallView: View {
     /// Counts plan changes: the chosen price pulses once on each.
     @State private var pulse = 0
     @ObservedObject private var purchases = PlusPurchases.shared
-    @State private var restoring = false
+    @StateObject private var restoreFlow = PlusRestoreFlow()
 
     /// The App Store's prices, written the same way in both languages: Rp179,000 in English, Rp179.000 in Indonesian.
     private func money(_ price: Decimal, _ product: Product) -> String {
@@ -93,6 +93,7 @@ struct PlusPaywallView: View {
                 }
             }
             .interactiveDismissDisabled(purchased || isBuying)
+            .plusRestoreDialog(restoreFlow, done: restored, say: { purchaseError = $0 })
             .alert(purchaseError ?? "", isPresented: Binding(get: { purchaseError != nil }, set: { if !$0 { purchaseError = nil } })) {
                 Button("OK", role: .cancel) {}
             }
@@ -170,7 +171,7 @@ struct PlusPaywallView: View {
             HStack(spacing: 16) {
                 Link("Syarat", destination: LegalLinks.terms)
                 Link("Kebijakan Privasi", destination: LegalLinks.privacy)
-                Button { restore() } label: { Text(restoring ? L("Memeriksa...") : L("Pulihkan pembelian")) }.disabled(restoring || isBuying)
+                Button { restore() } label: { Text(restoreFlow.isRestoring ? L("Memeriksa...") : L("Pulihkan pembelian")) }.disabled(restoreFlow.isRestoring || isBuying)
             }
             .font(.app(12, weight: .medium)).foregroundStyle(Color.appTextSecondary).frame(maxWidth: .infinity).padding(.top, 8)
         }
@@ -241,6 +242,7 @@ struct PlusPaywallView: View {
             case .success: if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
             case .cancelled: break
             case .pending: purchaseError = L("Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.")
+            case .heldByOtherAccount: purchaseError = L("Apple ID ini sudah berlangganan Sakuu Pro lewat akun lain. Pakai Pulihkan pembelian untuk memindahkannya ke akun ini.")
             case .failed: purchaseError = purchases.productsFailed
                 ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.") + " (\(purchases.failureCode))"
@@ -248,13 +250,10 @@ struct PlusPaywallView: View {
         }
     }
 
-    private func restore() {
-        restoring = true
-        Task {
-            defer { restoring = false }
-            if await purchases.restore() { if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } } }
-            else { purchaseError = L("Tidak ada langganan Sakuu Pro di Apple ID ini.") }
-        }
+    private func restore() { restoreFlow.start(done: restored, say: { purchaseError = $0 }) }
+
+    private func restored() {
+        if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
     }
 
     private func startTestTrial() async {

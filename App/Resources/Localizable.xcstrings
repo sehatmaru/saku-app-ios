@@ -3183,6 +3183,16 @@
         }
       }
     },
+    "Apple ID ini sudah berlangganan Sakuu Pro lewat akun lain. Pakai Pulihkan pembelian untuk memindahkannya ke akun ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Apple ID already subscribes to Sakuu Pro through another account. Use Restore Purchases to move it to this account."
+          }
+        }
+      }
+    },
     "Arsipkan": {
       "localizations": {
         "en": {
@@ -14583,6 +14593,26 @@
         }
       }
     },
+    "Langganan di Apple ID ini sedang dipakai akun Sakuu lain. Akun itu kembali ke paket Gratis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription on this Apple ID is in use by another Sakuu account. That account goes back to Free."
+          }
+        }
+      }
+    },
+    "Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke paket Gratis. Semua datamu tetap ada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The subscription on this Apple ID is now used by another Sakuu account. This account goes back to Free. All your data is still here."
+          }
+        }
+      }
+    },
     "Langganan diperpanjang otomatis %@ kecuali dimatikan minimal 24 jam sebelum periode berakhir. Pembayaran ditagih ke Apple ID. Kelola atau batalkan di Pengaturan App Store.": {
       "localizations": {
         "en": {
@@ -18103,6 +18133,16 @@
         }
       }
     },
+    "Pemulihan belum berhasil. Coba lagi sebentar lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore didn't go through. Try again in a moment."
+          }
+        }
+      }
+    },
     "Pencatat": {
       "localizations": {
         "en": {
@@ -19643,6 +19683,16 @@
         }
       }
     },
+    "Pindahkan Sakuu Pro ke akun ini?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Sakuu Pro to this account?"
+          }
+        }
+      }
+    },
     "Pindahkan atau salin dompet pribadi": {
       "localizations": {
         "en": {
@@ -20593,6 +20643,16 @@
         }
       }
     },
+    "Sakuu Pro baru saja dipindahkan. Kamu bisa memindahkannya lagi mulai %@. Salah akun? Kabari kami di hi@sakuu.app.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro was just moved. You can move it again from %@. Wrong account? Tell us at hi@sakuu.app."
+          }
+        }
+      }
+    },
     "Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.": {
       "localizations": {
         "en": {
@@ -20619,6 +20679,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sakuu Pro ended %@. All your data is still here."
+          }
+        }
+      }
+    },
+    "Sakuu Pro dipindahkan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro was moved"
           }
         }
       }
@@ -20659,6 +20729,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Owner's Sakuu Pro ended, so this Workspace is read-only for every member."
+          }
+        }
+      }
+    },
+    "Sakuu Pro sekarang aktif di akun ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro is now active on this account."
           }
         }
       }

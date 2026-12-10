@@ -10,7 +10,14 @@ import Supabase
 final class PlusPurchases: ObservableObject {
     static let shared = PlusPurchases()
 
-    enum Outcome: Equatable { case success, cancelled, pending, failed }
+    enum Outcome: Equatable { case success, cancelled, pending, failed, heldByOtherAccount }
+
+    /// What "Pulihkan pembelian" found (PRD P1, P3, P5). `heldByOther` asks the user to confirm the move; `limited` carries
+    /// the day it may move again.
+    enum RestoreResult: Equatable { case restored, noSubscription, heldByOther, limited(Date), failed }
+
+    /// What the server said about a subscription this device offered.
+    private enum ServerAnswer { case ok, heldByOther, limited(Date), rejected, unreachable }
 
     @Published private(set) var products: [PlusPlan: Product] = [:]
     @Published private(set) var productsFailed = false
@@ -45,12 +52,17 @@ final class PlusPurchases: ObservableObject {
             switch try await product.purchase(options: [.appAccountToken(userId)]) {
             case .success(let verification):
                 guard case .verified(let tx) = verification else { return fail("unverified") }
-                // the same Apple ID already holds this subscription through another Saku account
-                guard tx.appAccountToken == userId else { return fail("other-account") }
+                // Apple answers with the subscription this Apple ID already has: it must be this account's (P3 otherwise)
+                guard PlusOwnership.mayOffer(token: tx.appAccountToken, userId: userId, originalID: String(tx.originalID),
+                                             held: PlusStore.shared.heldOriginalTx) else { return .heldByOtherAccount }
                 PlusStore.shared.useAppStore()
-                await adopt(tx, jws: verification.jwsRepresentation, userId: userId)
+                let answer = await offer(tx, jws: verification.jwsRepresentation, userId: userId, transfer: false, trustWhenUnreachable: true)
                 await tx.finish()
-                return PlusStore.shared.isPlus ? .success : fail("not-plus")
+                switch answer {
+                case .ok, .unreachable: return PlusStore.shared.isPlus ? .success : fail("not-plus")
+                case .heldByOther, .limited: return .heldByOtherAccount
+                case .rejected: return fail("rejected")
+                }
             case .userCancelled: return .cancelled
             case .pending: return .pending
             @unknown default: return fail("unknown-result")
@@ -62,11 +74,24 @@ final class PlusPurchases: ObservableObject {
 
     private func fail(_ code: String) -> Outcome { failureCode = code; return .failed }
 
-    /// US7: asks the App Store for this Apple ID's subscriptions, then re-reads them. True when Plus is open after.
-    func restore() async -> Bool {
+    /// US7: asks the App Store for this Apple ID's subscription and offers it to the server for this account. Without
+    /// `transfer`, a subscription another account holds comes back as `.heldByOther` and nothing changes; with it (the user
+    /// confirmed), the server moves it here and the other account goes back to Gratis.
+    func restore(transfer: Bool = false) async -> RestoreResult {
         try? await AppStore.sync()
-        await refresh()
-        return PlusStore.shared.isPlus
+        guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return .failed }
+        var found = false
+        for await result in StoreKit.Transaction.currentEntitlements {
+            guard case .verified(let tx) = result, Entitlement.plan(forProduct: tx.productID) != nil, tx.revocationDate == nil else { continue }
+            found = true
+            switch await offer(tx, jws: result.jwsRepresentation, userId: userId, transfer: transfer, trustWhenUnreachable: false) {
+            case .ok: return .restored
+            case .heldByOther: return .heldByOther
+            case .limited(let date): return .limited(date)
+            case .rejected, .unreachable: return .failed
+            }
+        }
+        return found ? .failed : .noSubscription
     }
 
     // MARK: Staying in step
@@ -78,7 +103,7 @@ final class PlusPurchases: ObservableObject {
             for await update in StoreKit.Transaction.updates {
                 guard case .verified(let tx) = update, let self,
                       let userId = try? await SupabaseSDK.client.auth.session.user.id else { continue }
-                await self.adopt(tx, jws: update.jwsRepresentation, userId: userId)
+                await self.sync(tx, jws: update.jwsRepresentation, userId: userId)
                 await tx.finish()
             }
         }
@@ -87,23 +112,30 @@ final class PlusPurchases: ObservableObject {
     /// Reads the current subscription from the App Store and makes the device and the server agree with it.
     /// Called after the profile is read, so a purchase the server has not heard of yet is not lost offline.
     func refresh() async {
-        // `adopt` tells the server and reads the profile again, and reading the profile calls `refresh`: without this it loops
+        // `offer` tells the server and reads the profile again, and reading the profile calls `refresh`: without this it loops
         guard !isRefreshing else { return }
         isRefreshing = true
         defer { isRefreshing = false }
         guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return }
         for await result in StoreKit.Transaction.currentEntitlements {
-            if case .verified(let tx) = result, tx.appAccountToken == userId {
-                await adopt(tx, jws: result.jwsRepresentation, userId: userId)
-            }
+            if case .verified(let tx) = result { await sync(tx, jws: result.jwsRepresentation, userId: userId) }
         }
     }
 
     // MARK: Applying
 
-    private func adopt(_ tx: StoreKit.Transaction, jws: String, userId: UUID) async {
-        guard !PlusStore.shared.testSwitchOverrides,
-              tx.appAccountToken == userId, Entitlement.plan(forProduct: tx.productID) != nil else { return }
+    /// A change the App Store pushed or a launch-time read: offered only when this account bought it or the server says it
+    /// holds it (P6), and never to take over another account's subscription (no `transfer`).
+    private func sync(_ tx: StoreKit.Transaction, jws: String, userId: UUID) async {
+        guard PlusOwnership.mayOffer(token: tx.appAccountToken, userId: userId, originalID: String(tx.originalID),
+                                     held: PlusStore.shared.heldOriginalTx) else { return }
+        _ = await offer(tx, jws: jws, userId: userId, transfer: false, trustWhenUnreachable: false)
+    }
+
+    /// Sends the subscription to the server first and turns Pro on here only once the server agrees. Offline, the device
+    /// trusts it when the last profile read said this account holds it, or when `trustWhenUnreachable` (a purchase just made).
+    private func offer(_ tx: StoreKit.Transaction, jws: String, userId: UUID, transfer: Bool, trustWhenUnreachable: Bool) async -> ServerAnswer {
+        guard !PlusStore.shared.testSwitchOverrides, Entitlement.plan(forProduct: tx.productID) != nil else { return .rejected }
         let status = await subscriptionStatus(for: tx.productID)
         let renewal = status?.renewalInfo
         var grace: Date?
@@ -112,12 +144,22 @@ final class PlusPurchases: ObservableObject {
             productID: tx.productID, expiresAt: tx.expirationDate,
             isFreeTrial: tx.offer?.type == .introductory && tx.offer?.paymentMode == .freeTrial,
             isRevoked: tx.revocationDate != nil, graceUntil: grace)
-        // the device keeps working offline; a revoked or ended subscription takes the store's Plus away again
+        let answer = await sendToServer(jws: jws, renewalJws: renewal?.jwsRepresentation, transfer: transfer)
+        let held = PlusStore.shared.heldOriginalTx == String(tx.originalID)
+        switch answer {
+        case .ok: applyLocally(entitlement)
+        case .unreachable: if held || trustWhenUnreachable { applyLocally(entitlement) }
+        case .heldByOther, .limited, .rejected: break
+        }
+        return answer
+    }
+
+    /// The device keeps working offline; a revoked or ended subscription takes the store's Plus away again.
+    private func applyLocally(_ entitlement: Entitlement) {
         PlusStore.shared.storeUntil = entitlement.isPlus() ? entitlement.until : nil
         if entitlement.isPlus() || PlusStore.shared.entitlement.status != .free {
             PlusStore.shared.apply(entitlement, isTester: PlusStore.shared.isTester)
         }
-        await sendToServer(jws: jws, renewalJws: renewal?.jwsRepresentation)
     }
 
     private func subscriptionStatus(for productID: String) async -> Product.SubscriptionInfo.Status? {
@@ -126,15 +168,35 @@ final class PlusPurchases: ObservableObject {
         return try? await product?.subscription?.status.first
     }
 
-    private func sendToServer(jws: String, renewalJws: String?) async {
+    private struct ServerError: Decodable { let error: String?; let retryAt: String? }
+
+    private func sendToServer(jws: String, renewalJws: String?, transfer: Bool) async -> ServerAnswer {
         var body: [String: AnyJSON] = ["signedTransaction": .string(jws)]
         if let renewalJws { body["signedRenewalInfo"] = .string(renewalJws) }
+        if transfer { body["transfer"] = .bool(true) }
         do {
             try await SupabaseSDK.client.functions.invoke("apple-iap", options: FunctionInvokeOptions(body: body))
-            let session = try await SupabaseSDK.client.auth.session
-            _ = try await SupabaseSDK.fetchProfile(authUserId: session.user.id)
+            if let session = try? await SupabaseSDK.client.auth.session {
+                _ = try? await SupabaseSDK.fetchProfile(authUserId: session.user.id)
+            }
+            return .ok
+        } catch FunctionsError.httpError(let code, let data) {
+            let reply = try? JSONDecoder().decode(ServerError.self, from: data)
+            if code == 403, reply?.error == "other_account" { return .heldByOther }
+            if code == 429, reply?.error == "transfer_limited" {
+                return .limited(reply?.retryAt.flatMap(AccountDeletion.parse) ?? Date().addingTimeInterval(7 * 86400))
+            }
+            return code >= 500 ? .unreachable : .rejected
         } catch {
-            // not deployed yet or offline: the device copy stands and `refresh()` tries again at the next launch
+            return .unreachable
         }
+    }
+}
+
+/// Who may offer a subscription to the server for an account (P6). The transaction's appAccountToken stays the first
+/// buyer's for good, so it proves ownership only until a move: after one, the server's record decides.
+enum PlusOwnership {
+    nonisolated static func mayOffer(token: UUID?, userId: UUID, originalID: String, held: String?) -> Bool {
+        token == userId || held == originalID
     }
 }

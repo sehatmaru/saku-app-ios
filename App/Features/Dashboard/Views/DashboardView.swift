@@ -27,6 +27,7 @@ struct DashboardView: View {
     @State private var selectedTab: AppTab = .home
     /// Beranda's stack; Dompet is pushed here from the hero's pill.
     @State private var homePath = NavigationPath()
+    @State private var showsTransferNotice = false
     @State private var didWelcome = false
     /// "Tambah dompet" on the empty Beranda opens Dompet straight into the add sheet.
     @State private var addsWalletOnOpen = false
@@ -105,6 +106,14 @@ struct DashboardView: View {
         }
         .onAppear { openDraftsIfRequested(); askAIConsentOnce(); announceReferralReward() }
         // the welcome screen after setup sits over Beranda: the AI question waits until it is gone
+        .onReceive(PlusStore.shared.$profileApplied) { ready in
+            guard ready, authViewModel.currentUser?.isGuest == false else { return }
+            Task { if await SupabaseSDK.hasUnseenPlusTransfer() { showsTransferNotice = true } }
+        }
+        .confirmDialog(isPresented: $showsTransferNotice, icon: "arrow.left.arrow.right", title: L("Sakuu Pro dipindahkan"),
+                       message: L("Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke paket Gratis. Semua datamu tetap ada."),
+                       confirmTitle: nil, cancelTitle: L("Mengerti")) {}
+        .onChange(of: showsTransferNotice) { _, shown in if !shown { Task { await SupabaseSDK.markPlusTransferSeen() } } }
         .onReceive(NotificationCenter.default.publisher(for: .openAutoRecord)) { _ in selectedTab = .profile }
         .onReceive(NotificationCenter.default.publisher(for: .openAddWallet)) { _ in
             selectedTab = .home

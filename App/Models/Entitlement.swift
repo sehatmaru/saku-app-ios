@@ -52,6 +52,7 @@ final class PlusStore: ObservableObject {
     private nonisolated static let wasTrialKey = "plusWasTrial"
     private nonisolated static let trialEndedSeenKey = "plusTrialEndedSeen"
     private nonisolated static let flagsOwnerKey = "plusTrialFlagsOwner"
+    private nonisolated static let heldTxKey = "plusHeldOriginalTx"
 
     @Published private(set) var entitlement: Entitlement
     /// Tester accounts may use the internal switch (US8); the server checks it again.
@@ -71,12 +72,15 @@ final class PlusStore: ObservableObject {
         forgetTrialFlagsOfAnotherAccount(profile.id.uuidString)
         var new = Entitlement(status: profile.plusStatus, until: profile.plusUntil)
         new.plan = profile.plusPlan.flatMap(PlusPlan.init(rawValue:)) ?? entitlement.plan
+        heldOriginalTx = profile.appleOriginalTransactionId
         // The server may not have heard of a purchase yet (offline, or the notification is late): until it has,
-        // a free profile does not take away Plus that the App Store confirmed on this device.
-        if !new.isPlus(), let until = storeUntil, until > Date() {
+        // a free profile does not take away Plus that the App Store confirmed on this device. Only while this profile holds
+        // that subscription: after a move to another account the copy on this device must not keep Pro alive (P6).
+        if !new.isPlus(), heldOriginalTx != nil, let until = storeUntil, until > Date() {
             isTester = profile.isTester ?? false
             return
         }
+        if heldOriginalTx == nil { storeUntil = nil }
         apply(new, isTester: profile.isTester ?? false)
     }
 
@@ -90,6 +94,13 @@ final class PlusStore: ObservableObject {
     }
 
     func useAppStore() { UserDefaults.standard.set(false, forKey: Self.testOverrideKey) }
+
+    /// The original transaction the server says this account holds, as of the last profile read. Offline, a purchase is
+    /// trusted only when it matches this; appAccountToken alone proves nothing after a move (it stays the first buyer's).
+    private(set) var heldOriginalTx: String? {
+        get { UserDefaults.standard.string(forKey: Self.heldTxKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.heldTxKey) }
+    }
 
     /// The end of the Plus the App Store confirmed on this device; nil when it did not.
     var storeUntil: Date? {
@@ -142,7 +153,7 @@ final class PlusStore: ObservableObject {
     func markTrialEndedSeen() { UserDefaults.standard.set(true, forKey: Self.trialEndedSeenKey) }
 
     /// Signing out: the next account starts from free.
-    func reset() { profileApplied = false; storeUntil = nil; apply(.free, isTester: false) }
+    func reset() { profileApplied = false; storeUntil = nil; heldOriginalTx = nil; apply(.free, isTester: false) }
 
     /// For code that cannot reach the main actor (Shortcuts intents).
     nonisolated static var cachedIsPlus: Bool { cached.isPlus() }

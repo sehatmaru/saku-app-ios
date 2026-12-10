@@ -7,6 +7,7 @@ struct PlusStatusView: View {
     @Environment(\.openURL) private var openURL
     @State private var paywall: PlusReason?
     @State private var failure: String?
+    @StateObject private var restoreFlow = PlusRestoreFlow()
 
     private var phase: PlusPhase { plus.entitlement.phase() }
     private var onPlus: Bool { [.trial, .active, .grace].contains(phase) }
@@ -36,6 +37,7 @@ struct PlusStatusView: View {
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .plusOffer($paywall)
+        .plusRestoreDialog(restoreFlow, done: {}, say: { failure = $0 })
         .alert(failure ?? "", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
             Button("Tutup", role: .cancel) {}
         }
@@ -172,10 +174,7 @@ struct PlusStatusView: View {
 
     private func manageTapped() {
         if onPlus, let subscriptionsURL { openURL(subscriptionsURL); return }
-        Task {
-            if await PlusPurchases.shared.restore() { return }
-            failure = L("Tidak ada langganan Sakuu Pro di Apple ID ini.")
-        }
+        restoreFlow.start(done: {}, say: { failure = $0 })
     }
 }
 
