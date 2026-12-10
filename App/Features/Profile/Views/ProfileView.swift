@@ -55,7 +55,7 @@ struct ProfileView: View {
     @State private var floating = false
 
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
     }
 
     private var memberSinceDate: String {
@@ -95,8 +95,8 @@ struct ProfileView: View {
                         appearanceSection.stEnter(5)
                         accountSection.stEnter(6)
                         Text(authViewModel.currentUser?.isGuest == true
-                             ? L("Sakuu versi %@", appVersion)
-                             : L("Bergabung sejak %@ · Sakuu versi %@", memberSinceDate, appVersion))
+                             ? "Sakuu \(appVersion)"
+                             : L("Bergabung sejak %@", memberSinceDate) + " · Sakuu \(appVersion)")
                             .font(.app(13))
                             .foregroundStyle(Color.appTextTertiary)
                             .multilineTextAlignment(.center)
@@ -156,17 +156,13 @@ struct ProfileView: View {
             .onChange(of: showLogoutAlert) { _, isOpen in
                 if isOpen { smartButtonHold.hold() } else { smartButtonHold.release() }
             }
-            // the same pop-up as "Matikan Smart Tracker?" (BUG-36); a guest gets the sheet that says what is lost
-            .confirmDialog(isPresented: Binding(get: { showLogoutAlert && authViewModel.currentUser?.isGuest != true },
-                                                set: { showLogoutAlert = $0 }),
-                           icon: "rectangle.portrait.and.arrow.right", destructive: true,
-                           title: L("Keluar dari Sakuu?"),
-                           message: L("Kamu akan keluar. Datamu tetap tersimpan."),
+            // the same pop-up as "Matikan Smart Tracker?" (BUG-36)
+            .confirmDialog(isPresented: $showLogoutAlert, icon: "rectangle.portrait.and.arrow.right", destructive: true,
+                           title: authViewModel.currentUser?.isGuest == true ? L("Keluar dari akun tamu?") : L("Keluar dari Sakuu?"),
+                           message: authViewModel.currentUser?.isGuest == true
+                               ? L("Data tamumu tidak bisa dibuka lagi setelah keluar. Tautkan akunmu dulu untuk menyimpannya.")
+                               : L("Kamu akan keluar. Datamu tetap tersimpan."),
                            confirmTitle: L("Keluar")) { showLogoutAlert = false; authViewModel.logout() }
-            .sheet(isPresented: Binding(get: { showLogoutAlert && authViewModel.currentUser?.isGuest == true },
-                                        set: { showLogoutAlert = $0 })) {
-                GuestSignOutSheet { showLogoutAlert = false } onSignOut: { showLogoutAlert = false; authViewModel.logout() }
-            }
         }
         .id(stackReset)
     }
@@ -187,10 +183,6 @@ struct ProfileView: View {
                 Text(isGuest ? L("Belum tertaut ke akun") : authViewModel.currentUser?.email ?? "")
                     .font(.app(14))
                     .foregroundStyle(Color.appTextSecondary)
-                if !isGuest {
-                    Label(L("Datamu tersimpan aman"), systemImage: "checkmark.circle.fill")
-                        .font(.app(13)).foregroundStyle(Color.appPrimary)
-                }
             }
             .lineLimit(1)
             Spacer(minLength: 8)
@@ -877,30 +869,6 @@ struct ProfileEditView: View {
             } else if let error = viewModel.errorMessage {
                 ToastCenter.shared.show(error, icon: .error)
             }
-        }
-    }
-}
-
-
-
-/// Sign out of a guest account: one line on what is lost, left-aligned like the other sheets.
-private struct GuestSignOutSheet: View {
-    let onCancel: () -> Void
-    let onSignOut: () -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(L("Keluar dari akun tamu?")).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(L("Data tamumu tidak bisa dibuka lagi setelah keluar. Tautkan akunmu dulu untuk menyimpannya."))
-                .font(.app(17)).foregroundStyle(Color.appTextSecondary).lineSpacing(3)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, 24).padding(.top, 20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .filterSheet {
-            SmartSheetFooter(primary: L("Keluar"), destructive: true, secondary: L("Batal"),
-                             onPrimary: onSignOut, onSecondary: onCancel)
         }
     }
 }

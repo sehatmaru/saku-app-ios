@@ -2343,6 +2343,16 @@
         }
       }
     },
+    "AI mati. Smart Tracker tetap jalan dengan aturan di perangkat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI stays off. Smart Tracker still works with on-device rules."
+          }
+        }
+      }
+    },
     "AI tanpa batas": {
       "localizations": {
         "en": {
@@ -4703,16 +4713,6 @@
         }
       }
     },
-    "Belum ada teman yang memakai kodemu.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No friends have used your code yet."
-          }
-        }
-      }
-    },
     "Belum ada teman. Setiap teman yang mencatat transaksi pertama menambah +10.": {
       "localizations": {
         "en": {
@@ -5283,26 +5283,6 @@
         }
       }
     },
-    "Bergabung sejak %@ · Sakuu versi %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Joined %@ · Sakuu version %@"
-          }
-        }
-      }
-    },
-    "Berhasil · %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done · %@"
-          }
-        }
-      }
-    },
     "Berhenti": {
       "localizations": {
         "en": {
@@ -5779,16 +5759,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create a budget, starting with %@, your biggest expense."
-          }
-        }
-      }
-    },
-    "Buat dompet terlebih dahulu\nsebelum menambahkan transaksi.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Create a wallet first\nbefore adding transactions."
           }
         }
       }
@@ -7348,7 +7318,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Coba Sakuu Pro"
+            "value": "Try Sakuu Pro"
           }
         }
       }
@@ -8023,16 +7993,6 @@
         }
       }
     },
-    "Datamu tersimpan aman": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your data is saved safely"
-          }
-        }
-      }
-    },
     "Datamu tetap ada": {
       "localizations": {
         "en": {
@@ -8189,16 +8149,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Above the healthy reference"
-          }
-        }
-      }
-    },
-    "Di atas batas": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over the limit"
           }
         }
       }
@@ -10703,6 +10653,26 @@
         }
       }
     },
+    "Gratis 7 hari, lalu %@ per bulan. Batalkan kapan saja.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days free, then %@ per month. Cancel anytime."
+          }
+        }
+      }
+    },
+    "Gratis 7 hari, lalu %@ per tahun. Batalkan kapan saja.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 days free, then %@ per year. Cancel anytime."
+          }
+        }
+      }
+    },
     "Gratis 7 hari, lalu %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.": {
       "localizations": {
         "en": {
@@ -10713,22 +10683,12 @@
         }
       }
     },
-    "Gratis 7 hari, lalu %@. Batalkan kapan saja.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Free for 7 days, then %@. Cancel anytime."
-          }
-        }
-      }
-    },
     "Gratis 7 hari, lalu sesuai harga di App Store. Batalkan kapan saja.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free for 7 days, then the App Store price. Cancel anytime."
+            "value": "7 days free, then the App Store price. Cancel anytime."
           }
         }
       }
@@ -11519,6 +11479,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Biggest day"
+          }
+        }
+      }
+    },
+    "Hemat %@ dibanding 12 kali bayar bulanan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save %@ compared to 12 monthly payments."
           }
         }
       }
@@ -14233,16 +14203,6 @@
         }
       }
     },
-    "Kode hanya bisa dipakai sekali, oleh akun baru yang belum mencatat transaksi.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A code can be used once, by a new account that hasn't recorded a transaction yet."
-          }
-        }
-      }
-    },
     "Kode kamu": {
       "localizations": {
         "en": {
@@ -16443,16 +16403,6 @@
         }
       }
     },
-    "Menunggu transaksi pertama": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waiting for first transaction"
-          }
-        }
-      }
-    },
     "Menyiapkan halaman utamamu.": {
       "localizations": {
         "en": {
@@ -17689,16 +17639,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use the categories you already made."
-          }
-        }
-      }
-    },
-    "Pakai kode": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Use code"
           }
         }
       }
@@ -20003,16 +19943,6 @@
         }
       }
     },
-    "Punya kode dari teman?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Have a code from a friend?"
-          }
-        }
-      }
-    },
     "Punya kode undangan?": {
       "localizations": {
         "en": {
@@ -20349,16 +20279,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "History"
-          }
-        }
-      }
-    },
-    "Riwayat ajakan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invite history"
           }
         }
       }
@@ -20879,16 +20799,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sakuu can't read other apps' notifications. But iOS has an automation in Shortcuts that can forward a notification to Sakuu. Set it up once per app."
-          }
-        }
-      }
-    },
-    "Sakuu versi %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sakuu version %@"
           }
         }
       }
@@ -22249,16 +22159,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjust bill"
-          }
-        }
-      }
-    },
-    "Setara %@/bln": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "About %@/mo"
           }
         }
       }
@@ -24119,6 +24019,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add wallet"
+          }
+        }
+      }
+    },
+    "Tambah dompet dulu, lalu catat transaksimu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a wallet first, then record your transaction."
           }
         }
       }
@@ -28241,16 +28151,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ignored"
-          }
-        }
-      }
-    },
-    "dibanding bayar bulanan": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "compared with paying monthly"
           }
         }
       }

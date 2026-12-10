@@ -53,7 +53,6 @@
   "Belum ada. Tagihan yang jatuh tempo muncul di sini setelah dicatat.": "None yet. Bills that come due show up here once recorded.",
   "Belum diatur": "Not set",
   "Belum punya budget": "No budget yet",
-  "Bergabung sejak %@ · Sakuu versi %@": "Joined %@ · Sakuu version %@",
   "Berulang": "Recurring",
   "Buat kategori sekaligus atur budgetnya": "Create a category and set its budget",
   "Budget": "Budget",
@@ -269,7 +268,6 @@
   "Warna %@": "Color %@",
   "kategori": "categories",
   "· tiap tahun": "· every year",
-  "Buat dompet terlebih dahulu\nsebelum menambahkan transaksi.": "Create a wallet first\nbefore adding transactions.",
   "Default": "Default",
   "Dompet default": "Default wallet",
   "Jadikan dompet default": "Make default wallet"
