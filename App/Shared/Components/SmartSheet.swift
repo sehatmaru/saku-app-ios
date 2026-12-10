@@ -38,7 +38,7 @@ struct SmartSheet<Extra: View, Footer: View>: View {
     @ViewBuilder var extra: () -> Extra
     @ViewBuilder var footer: () -> Footer
 
-    /// Sheets without promises (confirm, info) centre a large badge and the message, as in the design.
+    /// Sheets without promises (confirm, info): the title and one message, left-aligned like every other sheet. `icon` is only used by the list form.
     private var isHero: Bool { promises.isEmpty }
 
     var body: some View {
@@ -52,19 +52,16 @@ struct SmartSheet<Extra: View, Footer: View>: View {
     }
 
     private var hero: some View {
-        VStack(spacing: 0) {
-            Text(title).font(.app(22, weight: .bold)).tracking(-0.3).multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true).padding(.top, 18)
-            Image(systemName: icon).font(.system(size: 40)).foregroundStyle(tone.ink)
-                .frame(width: 88, height: 88).background(tone.tint, in: Circle()).padding(.top, 28)
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(.app(22, weight: .bold)).tracking(-0.3).fixedSize(horizontal: false, vertical: true)
             if let message {
-                Text(message).font(.app(16)).lineSpacing(3).foregroundStyle(Color.appTextSecondary)
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).padding(.top, 24)
+                Text(message).font(.app(17)).lineSpacing(3).foregroundStyle(Color.appTextSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             extra()
         }
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.top, 2)
     }
 
     private var list: some View {

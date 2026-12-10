@@ -53,7 +53,7 @@ Semua di `App/Shared/Components/` kecuali dicatat. Kolom "Kapan" adalah aturan p
 | Komponen | File | Catatan |
 |---|---|---|
 | `ToastCenter.shared.show(_, icon:, undo:)` | `ToastCenter.swift` | 1.9 dtk, 3.8 dtk bila ada "Urungkan"; pegas `duration 0.48 bounce 0.35` |
-| `confirmDialog(...)` | `ConfirmDialog.swift` | Konfirmasi ikon + judul + pesan + tombol; `destructive`, `inkButton` |
+| `confirmDialog(...)` | `ConfirmDialog.swift` | Konfirmasi judul + satu pesan (rata kiri, tanpa badge) + tombol; `destructive`, `inkButton` |
 | `ErrorStateView`, `ErrorBanner` | `ErrorStateView.swift` | Galat layar penuh dan banner |
 | `EmptyMessage` | `QuietUI.swift` | Status kosong: ikon, judul, pesan |
 | `SkeletonBlock`, `ShimmerModifier` | `QuietUI.swift`, `ShimmerModifier.swift` | Pemuatan dengan bentuk yang sama dengan hasil |

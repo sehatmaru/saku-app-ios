@@ -53,7 +53,7 @@ struct ThemeSheet: View {
                         VStack(spacing: 10) {
                             preview(option.key)
                                 .frame(height: 124)
-                                .background(on ? Color.appPrimary.opacity(0.10) : Color.appFill)
+                                .background(on ? Color.appPrimary.opacity(0.10) : Color.appSheetField)
                                 .overlay {
                                     RoundedRectangle(cornerRadius: 18)
                                         .strokeBorder(on ? Color.appPrimary : .clear, lineWidth: 2)
@@ -184,7 +184,7 @@ struct LanguageSheet: View {
                         }
                         .padding(16)
                         .frame(maxWidth: .infinity, minHeight: 156, alignment: .topLeading)
-                        .background(on ? Color.appPrimary.opacity(0.10) : Color.appFill, in: RoundedRectangle(cornerRadius: 20))
+                        .background(on ? Color.appPrimary.opacity(0.10) : Color.appSheetField, in: RoundedRectangle(cornerRadius: 20))
                         .overlay {
                             RoundedRectangle(cornerRadius: 20)
                                 .strokeBorder(on ? Color.appPrimary : .clear, lineWidth: 2)
@@ -270,7 +270,7 @@ struct BalanceSheet: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.appFill, in: RoundedRectangle(cornerRadius: 20))
+            .background(Color.appSheetField, in: RoundedRectangle(cornerRadius: 20))
             .padding(.horizontal, 24)
             .padding(.top, 18)
             .animation(.easeOut(duration: 0.25), value: on)
@@ -298,7 +298,7 @@ struct BalanceSheet: View {
                         }
                         .padding(16)
                         .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-                        .background(isOn ? Color.appPrimary.opacity(0.10) : Color.appFill, in: RoundedRectangle(cornerRadius: 20))
+                        .background(isOn ? Color.appPrimary.opacity(0.10) : Color.appSheetField, in: RoundedRectangle(cornerRadius: 20))
                         .overlay {
                             RoundedRectangle(cornerRadius: 20)
                                 .strokeBorder(isOn ? Color.appPrimary : .clear, lineWidth: 2)
