@@ -28065,16 +28065,6 @@
         }
       }
     },
-    "Workspace bersama milikmu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shared Workspace you own"
-          }
-        }
-      }
-    },
     "Workspace default berubah": {
       "localizations": {
         "en": {

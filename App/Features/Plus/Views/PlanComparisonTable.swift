@@ -22,7 +22,7 @@ struct PlanComparisonTable: View {
             Row(id: "categories", title: L("Kategori"), free: FreeLimits.expenseCategories),
         ]
         // K37: the free plan owns one shared Workspace, once Workspace is open to the person
-        if workspaces.showsSwitcher { list.append(Row(id: "workspace", title: L("Workspace bersama milikmu"), free: 1)) }
+        if workspaces.showsSwitcher { list.append(Row(id: "workspace", title: L("Workspace bersama"), free: 1)) }
         list += [
             Row(id: "receipt", title: L("Foto struk atau screenshot"), free: nil),
             Row(id: "notifications", title: L("Notifikasi bank lewat Pintasan"), free: nil),
