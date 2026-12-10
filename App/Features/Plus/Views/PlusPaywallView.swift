@@ -105,6 +105,7 @@ struct PlusPaywallView: View {
 
     var body: some View {
         withPurchaseUI(asPage ? AnyView(pageBody) : AnyView(sheetBody))
+            .task { await purchases.loadProducts() }
     }
 
     /// The success screen, the error alert and the dismiss guard that both forms share.
