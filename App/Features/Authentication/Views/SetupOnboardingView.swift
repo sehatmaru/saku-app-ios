@@ -37,8 +37,6 @@ struct SetupOnboardingView: View {
     @State private var isCheckingCode = false
     @State private var joinsPlus = false
     @State private var phase: Phase = .steps
-    @State private var buyingPlus = false
-    @State private var plusError: String?
     @State private var didRestore = false
 
     /// Whose answers are kept on this phone: the signed-in account, or the guest-to-be.
@@ -106,7 +104,7 @@ struct SetupOnboardingView: View {
                     case 3: balanceStep
                     case 4: categoryStep
                     case 5: SetupPaydayStep(payday: $payday)
-                    default: SetupPlusStep()
+                    default: PlusPaywallView(reason: .general, setup: SetupOffer(done: { finish(joiningPlus: true) }, skip: { finish() }))
                     }
                 }
                 .id(step)
@@ -117,7 +115,7 @@ struct SetupOnboardingView: View {
                 .frame(maxHeight: .infinity, alignment: .top)
                 .clipped()
 
-                cta
+                if step < 6 { cta }
             }
             .background(Color.appBackground)
 
@@ -132,9 +130,6 @@ struct SetupOnboardingView: View {
         }
         .onChange(of: draft) { _, value in
             if didRestore, phase == .steps { SetupDraftStore.save(value, owner: draftOwner) }
-        }
-        .alert(plusError ?? "", isPresented: Binding(get: { plusError != nil }, set: { if !$0 { plusError = nil } })) {
-            Button("OK", role: .cancel) {}
         }
     }
 
@@ -209,8 +204,7 @@ struct SetupOnboardingView: View {
                                      onPrimary: { move(to: 6) }, onSecondary: { finish() })
                 }
             default:
-                SmartSheetFooter(primary: L("Coba 7 hari"), isBusy: buyingPlus, secondary: Lx("Batal", en: "Not Now"),
-                                 onPrimary: { joinPlus() }, onSecondary: { finish() })
+                EmptyView()
             }
         }
         .padding(.horizontal, 24)
@@ -222,28 +216,6 @@ struct SetupOnboardingView: View {
                 .frame(height: 32)
                 .offset(y: -32)
                 .allowsHitTesting(false)
-        }
-    }
-
-    /// The trial starts through the App Store, the same purchase as the paywall (yearly plan). Cancelling stays here
-    /// without a message; success saves the setup and opens the Plus welcome.
-    private func joinPlus() {
-        guard !buyingPlus else { return }
-        buyingPlus = true
-        Task {
-            defer { buyingPlus = false }
-            let purchases = PlusPurchases.shared
-            await purchases.loadProducts()
-            if purchases.products.isEmpty, PlusStore.isInternalBuild { finish(joiningPlus: true); return }
-            switch await purchases.purchase(.yearly) {
-            case .success: finish(joiningPlus: true)
-            case .cancelled: break
-            case .pending: plusError = L("Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.")
-            case .failed:
-                plusError = purchases.productsFailed
-                    ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
-                    : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
-            }
         }
     }
 

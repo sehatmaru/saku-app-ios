@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 /// Why the paywall is shown. The offer reads the same for every reason.
 enum PlusReason: Identifiable, Equatable {
@@ -27,11 +28,19 @@ enum PlusPricing {
     }
 }
 
+/// What setup does with the last step's paywall.
+struct SetupOffer {
+    let done: () -> Void
+    let skip: () -> Void
+}
+
 /// Full-screen paywall (design 1g). Buying goes through StoreKit 2 (`PlusPurchases`).
 struct PlusPaywallView: View {
     let reason: PlusReason
     /// Opened from Profil as a page of its own (back button, scrolls, one button at the bottom) instead of a sheet.
     var asPage = false
+    /// The last step of setup: the same offer, with its own bar; a purchase or "Batal" hands control back to setup.
+    var setup: SetupOffer?
     @Environment(\.dismiss) private var dismiss
     @State private var yearly = true
     /// The purchase went through.
@@ -43,27 +52,31 @@ struct PlusPaywallView: View {
     @ObservedObject private var purchases = PlusPurchases.shared
     @State private var restoring = false
 
-    /// The App Store's own prices. nil while the products have not loaded.
-    private var yearlyPrice: String? { purchases.products[.yearly]?.displayPrice }
-    private var monthlyPrice: String? { purchases.products[.monthly]?.displayPrice }
-    private var chosenPrice: String? { yearly ? yearlyPrice : monthlyPrice }
-    private var yearlyPerMonth: String? {
-        guard let p = purchases.products[.yearly] else { return nil }
-        return (p.price / 12).formatted(p.priceFormatStyle)
+    /// The App Store's prices, written the same way in both languages: Rp179,000 in English, Rp179.000 in Indonesian.
+    private func money(_ price: Decimal, _ product: Product) -> String {
+        let locale = Locale(identifier: AppLanguage.code == "en" ? "en_ID" : "id_ID")
+        return price.formatted(.currency(code: product.priceFormatStyle.currencyCode).presentation(.narrow)
+            .precision(.fractionLength(0)).locale(locale))
     }
-    /// Twelve monthly payments, for the struck-through comparison. Only when both plans loaded and yearly really is cheaper.
-    private var twelveMonths: String? {
+    private var yearlyPrice: String? { purchases.products[.yearly].map { money($0.price, $0) } }
+    private var monthlyPrice: String? { purchases.products[.monthly].map { money($0.price, $0) } }
+    private var chosenPrice: String? { yearly ? yearlyPrice : monthlyPrice }
+    /// The prices are still coming from the App Store: the price lines show a placeholder instead of an empty space.
+    private var loadingPrices: Bool { chosenPrice == nil && !purchases.productsFailed }
+    /// What the yearly plan saves against twelve monthly payments. Only when both plans loaded and yearly really is cheaper.
+    private var yearlySaving: String? {
         guard let m = purchases.products[.monthly], let y = purchases.products[.yearly], m.price * 12 > y.price else { return nil }
-        return (m.price * 12).formatted(m.priceFormatStyle)
+        return money(m.price * 12 - y.price, y)
     }
     /// "Gratis 7 hari, lalu ..." with the price when it is known.
     private var trialLine: String {
         guard let chosenPrice else { return L("Gratis 7 hari, lalu sesuai harga di App Store. Batalkan kapan saja.") }
-        return L("Gratis 7 hari, lalu %@. Batalkan kapan saja.", "\(chosenPrice)/\(yearly ? L("tahun") : L("bulan"))")
+        return yearly ? L("Gratis 7 hari, lalu %@ per tahun. Batalkan kapan saja.", chosenPrice)
+                      : L("Gratis 7 hari, lalu %@ per bulan. Batalkan kapan saja.", chosenPrice)
     }
 
     var body: some View {
-        withPurchaseUI(asPage ? AnyView(pageBody) : AnyView(sheetBody))
+        withPurchaseUI(setup != nil ? AnyView(setupBody) : asPage ? AnyView(pageBody) : AnyView(sheetBody))
             .task { await purchases.loadProducts() }
     }
 
@@ -91,6 +104,7 @@ struct PlusPaywallView: View {
                 planSwitch
                 priceBlock.padding(.top, 20)
                 Text(trialLine)
+                    .redacted(reason: loadingPrices ? .placeholder : [])
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
             }
             .stEnter(1)
@@ -106,6 +120,32 @@ struct PlusPaywallView: View {
                              onPrimary: { startTrial() }, onSecondary: { dismiss() })
         }
         .presentationDetents([.medium, .large])
+    }
+
+    /// Setup step 6: the sheet's content in a scroll view, the two actions pinned under it like the other steps.
+    private var setupBody: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                offerHeader(titleSize: 28)
+                VStack(alignment: .leading, spacing: 0) {
+                    planSwitch
+                    priceBlock.padding(.top, 20)
+                    Text(trialLine)
+                        .redacted(reason: loadingPrices ? .placeholder : [])
+                        .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
+                }
+                PlanComparisonTable()
+                legalBlock
+            }
+            .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 16)
+        }
+        .scrollIndicators(.hidden)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            SmartSheetFooter(primary: L("Coba gratis 7 hari"), isBusy: isBuying, secondary: Lx("Batal", en: "Not Now"),
+                             onPrimary: { startTrial() }, onSecondary: { setup?.skip() })
+                .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 10)
+                .background(Color.appBackground)
+        }
     }
 
     private var renewalPhrase: String {
@@ -175,6 +215,7 @@ struct PlusPaywallView: View {
             VStack(spacing: 10) {
                 PrimaryButton(title: L("Coba gratis 7 hari"), isLoading: isBuying) { startTrial() }
                 Text(trialLine)
+                    .redacted(reason: loadingPrices ? .placeholder : [])
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity)
             }
@@ -194,7 +235,7 @@ struct PlusPaywallView: View {
             await purchases.loadProducts()
             if purchases.products.isEmpty, PlusStore.isInternalBuild { await startTestTrial(); return }
             switch await purchases.purchase(yearly ? .yearly : .monthly) {
-            case .success: withAnimation(.easeOut(duration: 0.3)) { purchased = true }
+            case .success: if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
             case .cancelled: break
             case .pending: purchaseError = L("Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.")
             case .failed: purchaseError = purchases.productsFailed
@@ -208,7 +249,7 @@ struct PlusPaywallView: View {
         restoring = true
         Task {
             defer { restoring = false }
-            if await purchases.restore() { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
+            if await purchases.restore() { if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } } }
             else { purchaseError = L("Tidak ada langganan Sakuu Pro di Apple ID ini.") }
         }
     }
@@ -218,7 +259,7 @@ struct PlusPaywallView: View {
             try await SupabaseSDK.setTestPlusState("trial7")
             let session = try await SupabaseSDK.client.auth.session
             _ = try await SupabaseSDK.fetchProfile(authUserId: session.user.id)
-            withAnimation(.easeOut(duration: 0.3)) { purchased = true }
+            if let setup { setup.done() } else { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
         } catch {
             purchaseError = "\(error)".contains("test_plus_off")
                 ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
@@ -266,27 +307,23 @@ struct PlusPaywallView: View {
         VStack(alignment: .leading, spacing: 2) {
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 // the chosen price pulses once each time the plan changes
-                Text(chosenPrice ?? "–").font(.app(44, weight: .light)).tracking(-1).monospacedDigit()
+                Text(chosenPrice ?? (loadingPrices ? "Rp179.000" : "–")).font(.app(44, weight: .light)).tracking(-1).monospacedDigit()
                     .lineLimit(1).minimumScaleFactor(0.7).foregroundStyle(Color.appText)
+                    .redacted(reason: loadingPrices ? .placeholder : [])
                     .keyframeAnimator(initialValue: 1.0, trigger: pulse) { content, scale in
                         content.scaleEffect(scale, anchor: .leading)
                     } keyframes: { _ in
                         CubicKeyframe(1.04, duration: 0.21)
                         CubicKeyframe(1.0, duration: 0.21)
                     }
-                Text("/" + (yearly ? L("tahun") : L("bulan"))).font(.app(16)).foregroundStyle(Color.appTextSecondary)
+                Text("/ " + (yearly ? L("tahun") : L("bulan"))).font(.app(16)).foregroundStyle(Color.appTextSecondary)
             }
-            if yearly, let perMonth = yearlyPerMonth {
-                if let strike = twelveMonths {
-                    (Text(L("Setara %@/bln", perMonth)) + Text(" · ") + Text(strike).strikethrough().foregroundColor(Color.appTextTertiary)
-                     + Text(" " + L("dibanding bayar bulanan")))
-                        .font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                } else {
-                    Text(L("Setara %@/bln", perMonth)).font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                }
-            } else if yearly {
-                EmptyView()
-            } else {
+            if yearly, let saving = yearlySaving {
+                Text(L("Hemat %@ dibanding 12 kali bayar bulanan.", saving)).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+            } else if yearly, loadingPrices {
+                Text(L("Hemat %@ dibanding 12 kali bayar bulanan.", "Rp49.000")).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                    .redacted(reason: .placeholder)
+            } else if !yearly {
                 Text(L("Ditagih tiap bulan")).font(.app(13)).foregroundStyle(Color.appTextSecondary)
             }
         }

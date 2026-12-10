@@ -2,7 +2,7 @@ import SwiftUI
 import UserNotifications
 
 // The steps added or redrawn for Enhancement 2 ("Setup awal pendaftaran", design v4): 1 Nama on a pocket,
-// 5 Gajian, 6 Saku Plus. Steps 2 to 4 stay as they were.
+// 5 Gajian. Step 6 is the paywall itself (PlusPaywallView in setup mode). Steps 2 to 4 stay as they were.
 
 /// Title and subtitle of a step, rising in one after the other.
 struct SetupHeading: View {
@@ -425,130 +425,5 @@ struct SetupPeriodCard: View {
         .padding(.horizontal, 24)
         .animation(.settle(0.3), value: day)
         .onAppear { DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { armed = true } }
-    }
-}
-
-// MARK: - 6 · Saku Plus
-
-/// "Coba Plus gratis 7 hari": what Plus gives and a seven-day strip that walks through the trial. The two buttons
-/// ("Coba 7 hari", "Nanti saja") are the step's footer, in the parent.
-struct SetupPlusStep: View {
-    @State private var day = 1
-    @State private var autoplay = true
-
-    private static let perks: [(icon: String, title: String, text: String)] = [
-        ("sparkles", "Bantuan AI tanpa batas", "Tanya soal uangmu kapan saja."),
-        ("doc.text", "Laporan PDF", "Ekspor ringkasan bulanan."),
-        ("chart.line.uptrend.xyaxis", "Analisis keuangan", "Pola belanja dan perkiraan sisa periode."),
-    ]
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 6) {
-                    Image(systemName: "sparkles").font(.system(size: 13, weight: .semibold))
-                    Text("Sakuu Pro").font(.app(13, weight: .semibold))
-                }
-                .foregroundStyle(Color.appPrimary)
-                .padding(.horizontal, 12).padding(.vertical, 5)
-                .background(Color.appPrimary.opacity(0.12), in: Capsule())
-                .padding(.horizontal, 24)
-                .rise(true, y: 16)
-                .padding(.top, 20)
-
-                SetupHeading(title: L("Coba Sakuu Pro gratis 7 hari"),
-                             subtitle: L("Uji coba mulai saat kamu memilih bergabung. Batalkan kapan saja sebelum berakhir."))
-                    .padding(.top, 10)
-
-                VStack(spacing: 0) {
-                    ForEach(Array(Self.perks.enumerated()), id: \.offset) { index, perk in
-                        HStack(spacing: 14) {
-                            Image(systemName: perk.icon).font(.system(size: 18, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                                .frame(width: 40, height: 40).background(Color.appPrimary.opacity(0.12), in: Circle())
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(L(perk.title)).font(.app(16, weight: .semibold))
-                                Text(L(perk.text)).font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(1.5)
-                            }
-                            Spacer(minLength: 0)
-                        }
-                        .frame(minHeight: 56).padding(.vertical, 4)
-                        .rise(true, y: 16, delay: 0.2 + Double(index) * 0.08)
-                    }
-                }
-                .padding(.horizontal, 24).padding(.top, 14)
-
-                trial
-                    .padding(.horizontal, 24).padding(.top, 14)
-                    .rise(true, y: 16, delay: 0.4)
-            }
-            .padding(.bottom, 28)
-        }
-        .scrollIndicators(.hidden)
-        .task(id: autoplay) {
-            guard autoplay else { return }
-            day = 1
-            while day < 7 {
-                try? await Task.sleep(for: .milliseconds(850))
-                if Task.isCancelled { return }
-                withAnimation(.settle(0.5)) { day += 1 }
-            }
-        }
-    }
-
-    private var info: (title: String, text: String) {
-        switch day {
-        case 1: (L("Hari 1 · Mulai"), L("Semua fitur Sakuu Pro terbuka. Belum ada tagihan."))
-        case 5: (L("Hari 5 · Pengingat"), L("Kami kirim pengingat sebelum uji coba berakhir."))
-        case 6: (L("Hari 6 · Besok berakhir"), L("Kamu masih bisa batal kapan saja."))
-        case 7: (L("Hari 7 · Uji coba berakhir"), L("Batalkan kapan saja sebelum itu, tanpa biaya."))
-        default: (L("Hari %lld · Pakai sepuasnya", day), L("Tanya AI, ekspor laporan, dan lihat analisis tanpa batas."))
-        }
-    }
-
-    private var trial: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Text("Ketuk hari untuk melihat apa yang terjadi").font(.app(13)).foregroundStyle(Color.appTextSecondary).padding(.horizontal, 2)
-            ZStack {
-                GeometryReader { proxy in
-                    Rectangle().fill(Color.appBorder.opacity(0.4)).frame(height: 2).padding(.horizontal, 14).offset(y: 13)
-                    Rectangle().fill(Color.appPrimary).frame(width: (proxy.size.width - 28) * CGFloat(day - 1) / 6, height: 2)
-                        .offset(x: 14, y: 13)
-                        .animation(.settle(0.5), value: day)
-                }
-                HStack {
-                    ForEach(1...7, id: \.self) { index in
-                        let reached = index <= day
-                        Button {
-                            autoplay = false
-                            withAnimation(.settle(0.3)) { day = index }
-                        } label: {
-                            Text("\(index)")
-                                .font(.app(12, weight: .semibold)).monospacedDigit()
-                                .foregroundStyle(reached ? .white : Color.appTextSecondary)
-                                .frame(width: 28, height: 28)
-                                .background(Circle().fill(reached ? Color.appPrimary : Color.appBackground))
-                                .overlay(Circle().strokeBorder(reached ? Color.appPrimary : Color.appBorder.opacity(0.5), lineWidth: 2))
-                                .scaleEffect(index == day ? 1.2 : 1)
-                                .animation(.settle(0.3), value: day)
-                        }
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
-                    }
-                }
-            }
-            .frame(height: 28)
-            .padding(.top, 14)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(info.title).font(.app(17, weight: .semibold))
-                Text(info.text).font(.app(14)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
-            }
-            .id(day)
-            .transition(.opacity.combined(with: .offset(y: day % 2 == 0 ? 12 : 12)))
-            .frame(maxWidth: .infinity, minHeight: 62, alignment: .topLeading)
-            .padding(.top, 14)
-            .animation(.settle(0.35), value: day)
-        }
-        .padding(.horizontal, 16).padding(.top, 18).padding(.bottom, 16)
-        .background(Color.appFill, in: RoundedRectangle(cornerRadius: 20))
     }
 }
