@@ -18,6 +18,7 @@ final class PlusPurchases: ObservableObject {
     private(set) var failureCode = ""
 
     private var listener: Task<Void, Never>?
+    private var isRefreshing = false
 
     private init() {}
 
@@ -86,6 +87,10 @@ final class PlusPurchases: ObservableObject {
     /// Reads the current subscription from the App Store and makes the device and the server agree with it.
     /// Called after the profile is read, so a purchase the server has not heard of yet is not lost offline.
     func refresh() async {
+        // `adopt` tells the server and reads the profile again, and reading the profile calls `refresh`: without this it loops
+        guard !isRefreshing else { return }
+        isRefreshing = true
+        defer { isRefreshing = false }
         guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return }
         for await result in StoreKit.Transaction.currentEntitlements {
             if case .verified(let tx) = result, tx.appAccountToken == userId {

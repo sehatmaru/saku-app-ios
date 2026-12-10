@@ -105,6 +105,7 @@ struct DashboardView: View {
         }
         .onAppear { openDraftsIfRequested(); askAIConsentOnce(); announceReferralReward() }
         // the welcome screen after setup sits over Beranda: the AI question waits until it is gone
+        .onReceive(NotificationCenter.default.publisher(for: .openAutoRecord)) { _ in selectedTab = .profile }
         .onReceive(NotificationCenter.default.publisher(for: .openAddWallet)) { _ in
             selectedTab = .home
             addsWalletOnOpen = true

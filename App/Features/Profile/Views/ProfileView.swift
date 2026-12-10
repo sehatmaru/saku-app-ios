@@ -72,6 +72,7 @@ struct ProfileView: View {
 
     /// Bumped by "Tautkan akun" on the notice: a new stack puts Profil back at its top, where the Apple and Google buttons are.
     @State private var stackReset = 0
+    @State private var showsAutoRecord = false
 
     var body: some View {
         NavigationStack {
@@ -153,6 +154,11 @@ struct ProfileView: View {
                 viewModel.loadProfile(from: authViewModel.currentUser)
             }
             .onChange(of: authViewModel.profileLinkRequests) { _, _ in stackReset += 1 }
+            .navigationDestination(isPresented: $showsAutoRecord) { AutoRecordView().detailPage() }
+            .onReceive(NotificationCenter.default.publisher(for: .openAutoRecord)) { _ in
+                stackReset += 1
+                Task { try? await Task.sleep(for: .milliseconds(400)); showsAutoRecord = true }
+            }
             .onChange(of: showLogoutAlert) { _, isOpen in
                 if isOpen { smartButtonHold.hold() } else { smartButtonHold.release() }
             }

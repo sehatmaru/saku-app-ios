@@ -340,5 +340,7 @@ struct UserProfile: Codable, Identifiable {
 extension Notification.Name {
     static let dataDidChange = Notification.Name("com.saku.dataDidChange")
     /// Asked by a screen with no wallet: Beranda opens Dompet with the add form.
+    /// Asked after buying Pro: Profil opens Catat otomatis (bank notifications).
+    static let openAutoRecord = Notification.Name("com.saku.openAutoRecord")
     static let openAddWallet = Notification.Name("com.saku.openAddWallet")
 }

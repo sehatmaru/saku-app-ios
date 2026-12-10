@@ -85,7 +85,10 @@ struct PlusPaywallView: View {
         content
             .overlay {
                 if purchased {
-                    PlusSuccessView(reason: reason) { dismiss() }
+                    PlusSuccessView(reason: reason, onDone: { dismiss() }, onFirstStep: {
+                        dismiss()
+                        NotificationCenter.default.post(name: .openAutoRecord, object: nil)
+                    })
                         .transition(.opacity)
                 }
             }
@@ -353,170 +356,74 @@ private struct Shine: View {
     }
 }
 
-// MARK: - Motion helpers
+// MARK: - After buying
 
-/// CSS-like motion: every animation in the design is a function of the seconds since its scene began.
-private enum Mo {
-    static func clamp(_ x: Double) -> Double { min(max(x, 0), 1) }
-    /// Ease-out close to cubic-bezier(.2,.9,.25,1).
-    static func ease(_ x: Double) -> Double { 1 - pow(1 - clamp(x), 3.2) }
-    /// An animation of `dur` ms that starts after `delay` ms, held before and after ("both").
-    static func p(_ t: Double, _ delay: Double, _ dur: Double) -> Double { ease((t * 1000 - delay) / dur) }
-    /// Keyframes over the scene's 4.8 s: stops are (percent, value), linear in between.
-    static func kf(_ t: Double, _ stops: [(Double, Double)]) -> Double {
-        let f = t / 4.8 * 100
-        guard let first = stops.first, let last = stops.last else { return 0 }
-        if f <= first.0 { return first.1 }
-        if f >= last.0 { return last.1 }
-        for i in 1..<stops.count where f <= stops[i].0 {
-            let a = stops[i - 1], b = stops[i]
-            return a.1 + (b.1 - a.1) * (f - a.0) / (b.0 - a.0)
-        }
-        return last.1
-    }
-
-    struct Fx { var o = 1.0, x = 0.0, y = 0.0, s = 1.0, r = 0.0 }
-
-    static func s1(_ t: Double) -> Fx { Fx(o: kf(t, [(0, 0), (6, 1), (30, 1), (38, 0)]), y: kf(t, [(0, -20), (6, 0), (30, 0), (38, -6)]), s: kf(t, [(0, 1), (30, 1), (38, 0.9)])) }
-    static func s2(_ t: Double) -> Fx { Fx(o: kf(t, [(0, 0), (30, 0), (36, 1), (44, 1), (50, 0)]), y: kf(t, [(0, 8), (30, 8), (36, 0)]), s: kf(t, [(0, 1), (44, 1), (50, 0.9)])) }
-    static func s3(_ t: Double) -> Fx { Fx(o: kf(t, [(0, 0), (46, 0), (54, 1), (94, 1), (100, 0)]), y: kf(t, [(0, 14), (46, 14), (54, 0)])) }
-    static func out(_ t: Double) -> Double { kf(t, [(0, 1), (40, 1), (48, 0)]) }
-    static func inn(_ t: Double) -> Fx { Fx(o: kf(t, [(0, 0), (44, 0), (54, 1)]), y: kf(t, [(0, 6), (44, 6), (54, 0)])) }
-    static func btnOut(_ t: Double) -> Double { kf(t, [(0, 1), (70, 1), (74, 0)]) }
-    static func btnIn(_ t: Double) -> Fx { Fx(o: kf(t, [(0, 0), (72, 0), (78, 1)]), s: kf(t, [(0, 0.7), (72, 0.7), (78, 1)])) }
-    /// Fade up from 14 pt.
-    static func hin(_ t: Double, _ delay: Double, _ dur: Double) -> Fx { let u = p(t, delay, dur); return Fx(o: u, y: 14 * (1 - u)) }
-    static func slideL(_ t: Double, _ delay: Double, _ dur: Double) -> Fx { let u = p(t, delay, dur); return Fx(o: u, x: -30 * (1 - u)) }
-    /// Fade up from 14 pt (the design's "rise").
-    static func rise(_ t: Double, _ delay: Double, _ dur: Double) -> Fx { hin(t, delay, dur) }
-    /// Fade in from 10 pt down at 92% size ("tileIn").
-    static func tile(_ t: Double, _ delay: Double, _ dur: Double) -> Fx { let u = p(t, delay, dur); return Fx(o: u, y: 10 * (1 - u), s: 0.92 + 0.08 * u) }
-    /// Scale 0 to 1.15 and settle at 1.
-    static func pop(_ t: Double, _ delay: Double, _ dur: Double) -> Fx {
-        let u = clamp((t * 1000 - delay) / dur)
-        return Fx(o: min(1, u / 0.6), s: u < 0.6 ? 1.15 * u / 0.6 : 1.15 - 0.15 * (u - 0.6) / 0.4)
-    }
-}
-
-/// "Selamat datang di Saku Plus" (design 2a): a circle pops, its check is drawn, two rings and 22 particles spread,
-/// the features tick on one by one and the next step slides in.
+/// The page after a purchase: the same black and gold welcome as the setup's Pro finish, with the one step worth doing next.
 private struct PlusSuccessView: View {
     let reason: PlusReason
     let onDone: () -> Void
-    @State private var start = Date()
+    let onFirstStep: () -> Void
+    @EnvironmentObject private var authViewModel: AuthViewModel
+    @ObservedObject private var plus = PlusStore.shared
+    @State private var shown = false
 
-    private let particles: [(x: Double, y: Double, size: CGFloat, round: Bool, color: Int, delay: Double)] = (0..<22).map { i in
-        let angle = Double(i) / 22 * .pi * 2 + Double(i % 2) * 0.2
-        let dist = 70 + Double(i * 37 % 50)
-        return (cos(angle) * dist, sin(angle) * dist, i % 3 == 0 ? 8 : 5, i % 4 != 2, i % 4, 480 + Double(i % 5) * 30)
+    private let gold = Color(hex: "E3B34F")
+    private var isTrial: Bool { plus.entitlement.status == .trial }
+    private var firstName: String? {
+        authViewModel.currentUser?.displayName?.split(separator: " ").first.map(String.init)
     }
-
-    private var tiles: [(String, String)] { [
-        ("infinity", L("Tanpa batas")), ("bell.badge", L("Notifikasi bank")), ("camera", L("Foto struk")),
-        ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI tanpa batas")),
-    ] }
 
     private var cta: String {
         switch reason {
         case .moneyWallets, .investmentWallets: L("Lanjut tambah dompet")
         case .categories: L("Lanjut tambah kategori")
         case .budgets: L("Lanjut tambah budget")
-        default: L("Selesai")
+        default: L("Mulai")
         }
     }
 
     var body: some View {
-        TimelineView(.animation) { context in
-            let t = context.date.timeIntervalSince(start)
-            ScrollView {
-                VStack(spacing: 0) {
-                    celebration(t).frame(width: 104, height: 104).padding(.top, 70)
-                    Text("Sakuu Pro").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                        .padding(.horizontal, 12).padding(.vertical, 4).background(Color.appPrimary.opacity(0.12), in: Capsule())
-                        .fx(Mo.rise(t, 900, 480)).padding(.top, 22)
-                    Text("Selamat datang di Sakuu Pro").font(.app(30, weight: .bold)).tracking(-0.4).multilineTextAlignment(.center)
-                        .foregroundStyle(Color.appText).fx(Mo.rise(t, 1000, 480)).padding(.top, 14)
-                    Text("Pilihan yang cerdas untuk keuanganmu. Semua sudah terbuka di setiap perangkat akunmu.")
-                        .font(.app(15)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true).fx(Mo.rise(t, 1100, 480)).padding(.top, 8)
-                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
-                        ForEach(Array(tiles.enumerated()), id: \.offset) { i, tile in
-                            VStack(alignment: .leading, spacing: 8) {
-                                Image(systemName: tile.0).font(.system(size: 19)).foregroundStyle(Color.appPrimary)
-                                Text(tile.1).font(.app(12, weight: .medium)).foregroundStyle(Color.appText)
-                                    .fixedSize(horizontal: false, vertical: true)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 72, alignment: .topLeading).padding(.horizontal, 10).padding(.vertical, 12)
-                            .background(Color.stChip, in: RoundedRectangle(cornerRadius: 16))
-                            .overlay(alignment: .topTrailing) {
-                                Image(systemName: "checkmark").font(.system(size: 9, weight: .bold)).foregroundStyle(.white)
-                                    .frame(width: 16, height: 16).background(Color.appPrimary, in: Circle()).padding(8)
-                                    .fx(Mo.pop(t, 1450 + Double(i) * 90, 340))
-                            }
-                            .fx(Mo.tile(t, 1250 + Double(i) * 90, 420))
-                        }
-                    }
-                    .padding(.top, 20)
+        ZStack {
+            Color(hex: "0B0B0C").ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 0) {
+                PlusTrialHero(days: isTrial ? 7 : nil).padding(.top, 40)
+                Text(firstName.map { L("Selamat datang di Sakuu Pro, %@", $0) } ?? L("Selamat datang di Sakuu Pro"))
+                    .font(.app(34, weight: .bold)).tracking(-0.5).foregroundStyle(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .rise(shown, y: 16, delay: 0.3, fade: 0.7, move: 0.7)
+                if isTrial, let until = plus.entitlement.until {
+                    Text(L("Uji coba Sakuu Pro aktif sampai %@. Batalkan kapan saja.", PaydayCycle.dayMonth.string(from: until)))
+                        .font(.app(14)).foregroundStyle(Color(hex: "A1A1A6")).lineSpacing(2)
+                        .padding(.top, 10).rise(shown, y: 16, delay: 0.5, fade: 0.6, move: 0.6)
+                }
+                Button(action: onFirstStep) {
                     HStack(spacing: 12) {
-                        Image(systemName: "bolt").font(.system(size: 18)).foregroundStyle(Color.appPrimary)
+                        Image(systemName: "bell.badge").font(.system(size: 18)).foregroundStyle(gold)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Langkah pertama yang disarankan").font(.app(14, weight: .semibold)).foregroundStyle(Color.appText)
-                            Text("Aktifkan catat dari notifikasi bank").font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                            Text("Langkah pertama yang disarankan").font(.app(14, weight: .semibold)).foregroundStyle(.white)
+                            Text("Aktifkan catat dari notifikasi bank").font(.app(13)).foregroundStyle(Color(hex: "A1A1A6"))
                         }
                         Spacer(minLength: 0)
-                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Color.appTextTertiary)
+                        Image(systemName: "chevron.right").font(.system(size: 12, weight: .bold)).foregroundStyle(Color(hex: "6E6E73"))
                     }
                     .padding(.horizontal, 16).padding(.vertical, 14)
-                    .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.appBorder.opacity(0.6), lineWidth: 1))
-                    .fx(Mo.rise(t, 1900, 460)).padding(.top, 14)
-                    PrimaryButton(title: cta, action: onDone).fx(Mo.rise(t, 2100, 480)).padding(.top, 24)
+                    .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color(hex: "2A2A2D"), lineWidth: 1))
+                    .contentShape(Rectangle())
                 }
-                .padding(.horizontal, 24).padding(.bottom, 24)
+                .buttonStyle(PressScaleStyle())
+                .padding(.top, 24).rise(shown, y: 16, delay: 0.7, fade: 0.6, move: 0.6)
+                Spacer(minLength: 0)
+                Button(action: onDone) {
+                    Text(cta).font(.app(17, weight: .semibold)).foregroundStyle(Color(hex: "111111"))
+                        .frame(maxWidth: .infinity).frame(height: 52).background(gold, in: Capsule())
+                }
+                .buttonStyle(PressScaleStyle())
+                .padding(.top, 12).rise(shown, y: 16, delay: 0.9, fade: 0.6, move: 0.6)
             }
-            .scrollIndicators(.hidden)
+            .padding(.horizontal, 24).padding(.bottom, 24)
         }
-        .background(Color.paywallSurface)
-        .onAppear { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        .onAppear { shown = true; UINotificationFeedbackGenerator().notificationOccurred(.success) }
     }
-
-    private func celebration(_ t: Double) -> some View {
-        let cols: [Color] = [Color.appPrimary, Color.appSecondary, Color.appInvestment, Color.appText]
-        return ZStack {
-            ForEach(0..<2, id: \.self) { i in
-                let u = Mo.clamp((t * 1000 - (500 + Double(i) * 300)) / 1400)
-                Circle().stroke(Color.appPrimary, lineWidth: 2).scaleEffect(0.85 + 1.25 * Mo.ease(u))
-                    .opacity(u <= 0 ? 0 : 0.55 * (1 - Mo.ease(u)))
-            }
-            ForEach(0..<particles.count, id: \.self) { i in
-                let pt = particles[i]
-                let u = Mo.clamp((t * 1000 - pt.delay) / 1100), e = Mo.ease(u)
-                RoundedRectangle(cornerRadius: pt.round ? pt.size : 2).fill(cols[pt.color])
-                    .frame(width: pt.size, height: pt.size)
-                    .scaleEffect(0.2 + 0.8 * e).offset(x: pt.x * e, y: pt.y * e)
-                    .opacity(u <= 0 ? 0 : (u < 0.15 ? u / 0.15 : 1 - Mo.clamp((u - 0.15) / 0.85)))
-            }
-            Circle().fill(Color.appPrimary)
-                .scaleEffect(Mo.pop(t, 150, 520).s * (1 + 0.04 * sin(max(0, t - 1.6) / 2.8 * .pi * 2) * (t > 1.6 ? 1 : 0)))
-                .opacity(Mo.pop(t, 150, 520).o)
-            Path { path in
-                path.move(to: CGPoint(x: 12, y: 24)); path.addLine(to: CGPoint(x: 20, y: 32)); path.addLine(to: CGPoint(x: 35, y: 15))
-            }
-            .trim(from: 0, to: Mo.p(t, 560, 420))
-            .stroke(.white, style: StrokeStyle(lineWidth: 4.5, lineCap: .round, lineJoin: .round))
-            .frame(width: 46, height: 46)
-        }
-    }
-}
-
-private extension View {
-    func fx(_ f: Mo.Fx) -> some View {
-        opacity(f.o).scaleEffect(f.s).rotationEffect(.degrees(f.r)).offset(x: f.x, y: f.y)
-    }
-}
-
-private extension Color {
-    /// The paywall's own surface (the design's "surface-dialog"): white, or #1C1C1E in dark.
-    static let paywallSurface = Color(light: 0xFFFFFF, dark: 0x1C1C1E)
 }
 
 private extension Color {

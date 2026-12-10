@@ -143,7 +143,17 @@ struct SetupWelcomeView: View {
         .frame(maxWidth: .infinity)
     }
 
-    private var plusHero: some View {
+    private var plusHero: some View { PlusTrialHero(days: 7) }
+}
+
+// MARK: - Pieces
+
+/// The black and gold hero of a Plus start: a ring of days counting up (or a check when no trial is running).
+/// Shared by the setup finish and the page after a purchase.
+struct PlusTrialHero: View {
+    let days: Int?
+
+    var body: some View {
         ZStack {
             ForEach(0..<2, id: \.self) { index in
                 Halo(color: Color(hex: "E3B34F"), size: 200, lineWidth: 1, duration: 2.2, delay: 0.1 + Double(index) * 0.5)
@@ -157,11 +167,18 @@ struct SetupWelcomeView: View {
                         .offset(x: 99 * cos(angle), y: 99 * sin(angle))
                         .popIn(duration: 0.5, delay: 0.2 + Double(index) * 0.12)
                 }
-                VStack(spacing: 2) {
-                    CountUp(target: 7, duration: 1.2, delay: 0)
-                        .font(.app(88, weight: .ultraLight)).tracking(-3)
-                        .foregroundStyle(Color(hex: "E3B34F")).monospacedDigit()
-                    Text("hari Sakuu Pro gratis").font(.app(15)).foregroundStyle(.white)
+                if days != nil {
+                    VStack(spacing: 2) {
+                        CountUp(target: Double(days ?? 0), duration: 1.2, delay: 0)
+                            .font(.app(88, weight: .ultraLight)).tracking(-3)
+                            .foregroundStyle(Color(hex: "E3B34F")).monospacedDigit()
+                        Text("hari Sakuu Pro gratis").font(.app(15)).foregroundStyle(.white)
+                    }
+                } else {
+                    VStack(spacing: 10) {
+                        Image(systemName: "checkmark").font(.system(size: 56, weight: .light)).foregroundStyle(Color(hex: "E3B34F"))
+                        Text("Sakuu Pro aktif").font(.app(15)).foregroundStyle(.white)
+                    }
                 }
             }
             .frame(width: 200, height: 200)
@@ -177,7 +194,6 @@ struct SetupWelcomeView: View {
     }
 }
 
-// MARK: - Pieces
 
 /// A ring that grows from the middle and fades out.
 private struct Halo: View {
