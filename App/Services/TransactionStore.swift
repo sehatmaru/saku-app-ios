@@ -147,6 +147,19 @@ final class TransactionStore: ObservableObject {
         return true
     }
 
+    /// Takes a transaction out of the loaded rows at once (delete with Urungkan still open); returns it for `restore`.
+    func hide(id: String) -> Transaction? {
+        guard let row = transactions.first(where: { $0.id == id }) else { return nil }
+        transactions = transactions.filter { $0.id != id }
+        return row
+    }
+
+    /// Puts back a transaction taken out by `hide`.
+    func restore(_ row: Transaction) {
+        guard !transactions.contains(where: { $0.id == row.id }) else { return }
+        transactions = (transactions + [row]).newestFirst()
+    }
+
     /// Several writes in a row become one reload.
     private func scheduleReload() {
         guard hasLoaded else { return }

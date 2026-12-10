@@ -138,7 +138,7 @@ final class SupabaseRepository: @unchecked Sendable {
             offset += pageSize
         }
         PerfLog.fetch("transactions", rows: all.count, since: started)
-        return all
+        return all.filter { !PendingDeletes.ids.contains($0.id) }
     }
 
     /// Specific transactions by id, for the purchase behind an installment that is older than what is loaded.
@@ -197,7 +197,7 @@ final class SupabaseRepository: @unchecked Sendable {
     }
 
     func fetchTransactions(accountId: String, userId: String) async throws -> [Transaction] {
-        try await client
+        let rows: [Transaction] = try await client
             .from("transactions")
             .select()
             .or("primary_account_id.eq.\(accountId),counterparty_account_id.eq.\(accountId)")
@@ -206,6 +206,7 @@ final class SupabaseRepository: @unchecked Sendable {
             .order("created_at", ascending: false)
             .execute()
             .value
+        return rows.filter { !PendingDeletes.ids.contains($0.id) }
     }
 
     /// The atomic balance functions (migration 20261116010000) may not be on the server yet: the first call that
@@ -968,4 +969,15 @@ enum PerfLog {
         let ms = Int(Date().timeIntervalSince(start) * 1000)
         logger.info("\(name, privacy: .public): \(rows) rows in \(ms) ms")
     }
+}
+
+
+/// Transactions deleted on screen whose Urungkan window is still open: every fetch leaves them out, so lists drop them
+/// at once, and Urungkan only has to take the id out and reload.
+enum PendingDeletes {
+    nonisolated(unsafe) private(set) static var ids = Set<String>()
+    private static let lock = NSLock()
+
+    static func add(_ id: String) { lock.lock(); ids.insert(id); lock.unlock() }
+    static func remove(_ id: String) { lock.lock(); ids.remove(id); lock.unlock() }
 }

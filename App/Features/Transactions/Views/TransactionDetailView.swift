@@ -57,9 +57,7 @@ struct TransactionDetailView: View {
         var id: String { rawValue }
     }
 
-    @State private var isConfirmingDelete = false
-    @State private var pendingDelete: Task<Void, Never>?
-
+        
     init(transaction: Transaction, categories: [Category], accounts: [Account], isEditable: Bool = true, onUpdate: ((Transaction) -> Void)? = nil) {
         self.categories = categories
         self.isEditable = isEditable
@@ -93,7 +91,6 @@ struct TransactionDetailView: View {
     private var typeLabel: String { isBillPayment ? L("Bayar tagihan") : style.label }
     private var typeIcon: String { isBillPayment ? "creditcard" : style.icon }
     private var signedAdjustment: Double { txn.delta ?? txn.amount }
-    private var isDeleted: Bool { pendingDelete != nil }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -129,23 +126,15 @@ struct TransactionDetailView: View {
                     .transition(.opacity)
                 }
             }
-            .opacity(isDeleted ? 0.3 : 1)
-            .allowsHitTesting(!isDeleted)
-            .animation(.easeInOut(duration: 0.4), value: isDeleted)
 
             if !isEditingAmount, !noteFocused, isDirty {
                 footer
-                    .opacity(isDeleted ? 0.3 : 1)
-                    .allowsHitTesting(!isDeleted)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
             }
         }
         .animation(.settle(0.35), value: isDirty)
         .animation(.settle(0.3), value: noteFocused)
         .background(Color.appBackground)
-        .confirmDialog(isPresented: $isConfirmingDelete, icon: "trash", destructive: true,
-                       title: L("Hapus transaksi ini?"), message: deleteSubtitle,
-                       confirmTitle: L("Hapus")) { isConfirmingDelete = false; startDelete() }
         .confirmDialog(isPresented: $isConfirmingDiscard, icon: "arrow.uturn.backward", destructive: true,
                        title: L("Buang perubahan?"), message: L("Perubahan yang belum disimpan akan hilang."),
                        confirmTitle: L("Buang")) { isConfirmingDiscard = false; dismiss() }
@@ -160,10 +149,6 @@ struct TransactionDetailView: View {
         }
         .task { await loadContext() }
         .task { preferences = (try? await SupabaseRepository.shared.fetchCategoryPreferences()) ?? [] }
-        .onDisappear {
-            // Leaving during the undo window still deletes.
-            if pendingDelete != nil { finishDelete(now: true) }
-        }
         .sheet(item: Binding(get: { planKind.map(PlanSheetID.init) }, set: { planKind = $0?.kind })) { id in
             if let savedAccount, let userId = authViewModel.currentUser?.id {
                 TransactionPlanSheet(kind: id.kind, txn: txn, account: savedAccount, category: categories.first { $0.id == txn.categoryId }, plan: installment,
@@ -248,7 +233,7 @@ struct TransactionDetailView: View {
 
     /// "Lunasi lebih cepat" for a running installment; setting or changing it is the chip under the amount.
     @ViewBuilder private var planActions: some View {
-        if isEditable, draftType == .expense, !isDeleted, installment != nil, draftMonths > 0,
+        if isEditable, draftType == .expense, installment != nil, draftMonths > 0,
            let running = runningPlan, running.settlement == nil, running.remainingParts > 0 {
             action(L("Lunasi lebih cepat"), "checkmark.circle") { payoffItem = running }
                 .padding(.horizontal, 24)
@@ -416,7 +401,7 @@ struct TransactionDetailView: View {
 
     /// Balance adjustments and card payments have no rows to edit; so does a Workspace you can only read.
     private var canEdit: Bool { !isAdjustment && txn.type != .cardPayment }
-    private var canChange: Bool { isEditable && canEdit && !isDeleted }
+    private var canChange: Bool { isEditable && canEdit }
 
     // MARK: - Draft
 
@@ -490,7 +475,7 @@ struct TransactionDetailView: View {
     }
 
     /// A recurring bill only for an expense that is not itself one; an installment only for a card expense.
-    private var canRepeat: Bool { isEditable && draftType == .expense && !isDeleted && !txn.isRecurring }
+    private var canRepeat: Bool { isEditable && draftType == .expense && !txn.isRecurring }
     private var canInstall: Bool { canRepeat && savedAccount?.isCreditCard == true }
 
     private func openRepeat() {
@@ -732,7 +717,7 @@ struct TransactionDetailView: View {
                     .padding(.horizontal, 24)
                     .padding(.top, 22)
                     .padding(.bottom, 4)
-                Button { isConfirmingDelete = true } label: {
+                Button { startDelete() } label: {
                     HStack(spacing: 12) {
                         Image(systemName: "trash").font(.system(size: 17)).frame(width: 24)
                         Text(L("Hapus transaksi")).font(.app(16, weight: .medium))
@@ -924,54 +909,34 @@ struct TransactionDetailView: View {
 
     // MARK: - Delete
 
-    private var deleteSubtitle: String {
-        let amount = "Rp" + txn.amount.formattedAsDigits()
-        guard let account = savedAccount else { return L("Transaksi akan dihapus.") }
-        let restored: Double
-        switch txn.type {
-        case .expense: restored = account.balance + (account.isCreditCard ? -txn.amount : txn.amount)
-        case .income: restored = account.balance - (account.isCreditCard ? -txn.amount : txn.amount)
-        case .transfer where isBillPayment:
-            return L("%@ akan kembali ke %@ dan tagihan %@ naik lagi.", amount, account.name, counterparty?.name ?? L("kartu"))
-        case .transfer: return L("%@ akan kembali ke %@ dan keluar dari %@.", amount, account.name, counterparty?.name ?? L("dompet tujuan"))
-        case .adjustment: restored = account.balance - signedAdjustment
-        case .cardPayment: restored = account.balance + txn.amount
-        }
-        let base = account.isCreditCard ? L("Tagihan %@ kembali jadi %@", account.name, rupiah(restored)) : L("Saldo %@ kembali jadi %@", account.name, rupiah(restored))
-        if txn.type == .expense, let name = categories.first(where: { $0.id == txn.categoryId })?.name, activeBudgets.contains(where: { $0.categoryId == txn.categoryId }) {
-            return L("%@ dan budget %@ bertambah %@.", base, name, amount)
-        }
-        return L("%@.", base)
-    }
-
-    /// Hides the transaction and offers Urungkan; the real delete runs when the toast ends.
+    /// No question first: the transaction leaves every list at once and the screen closes. Urungkan, for 3.8 s, brings it
+    /// back; the real delete runs when the toast ends. The task is captured here, not read from state, because this
+    /// screen is gone by the time Urungkan is tapped.
     private func startDelete() {
-        ToastCenter.shared.show(L("Transaksi dihapus"), icon: .trash, undo: .init(run: undoDelete), duration: 3.8)
-        pendingDelete = Task {
+        let id = txn.id
+        PendingDeletes.add(id)
+        let hidden = TransactionStore.shared.hide(id: id)
+        let task = Task {
             try? await Task.sleep(for: .seconds(3.8))
             guard !Task.isCancelled else { return }
-            finishDelete(now: false)
-        }
-    }
-
-    private func undoDelete() {
-        pendingDelete?.cancel()
-        pendingDelete = nil
-    }
-
-    private func finishDelete(now: Bool) {
-        pendingDelete?.cancel()
-        pendingDelete = nil
-        let id = txn.id
-        Task {
             do {
                 try await SupabaseRepository.shared.softDeleteTransaction(id: id)
+                PendingDeletes.remove(id)
                 NotificationCenter.default.post(name: .dataDidChange, object: nil)
-                if !now { dismiss() }
             } catch {
+                PendingDeletes.remove(id)
+                if let hidden { TransactionStore.shared.restore(hidden) }
+                NotificationCenter.default.post(name: .dataDidChange, object: nil)
                 ToastCenter.shared.show(L("Gagal menghapus"), icon: .error)
             }
         }
+        ToastCenter.shared.show(L("Transaksi dihapus"), icon: .trash, undo: .init(run: {
+            task.cancel()
+            PendingDeletes.remove(id)
+            if let hidden { TransactionStore.shared.restore(hidden) }
+            NotificationCenter.default.post(name: .dataDidChange, object: nil)
+        }), duration: 3.8)
+        dismiss()
     }
 
     /// Card surface that stays distinct from the black page in dark mode.
