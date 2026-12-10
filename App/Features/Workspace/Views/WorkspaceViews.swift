@@ -305,9 +305,9 @@ struct WorkspaceStatusBanner: View {
                        action: workspace.isOwner ? (L("Batalkan penghapusan"), { cancel(workspace) }) : nil)
             } else if workspace.isReadOnly {
                 banner(icon: "lock", tone: .warning,
-                       text: workspace.isOwner ? L("Pro-mu berakhir, jadi Workspace ini baca saja untuk semua anggota.")
-                                              : L("Pro Pemilik berakhir, jadi Workspace ini baca saja untuk semua anggota."),
-                       action: workspace.isOwner ? (L("Aktifkan Pro lagi"), { plusReason = .general }) : nil)
+                       text: workspace.isOwner ? L("Sakuu Pro kamu berakhir, jadi Workspace ini baca saja untuk semua anggota.")
+                                              : L("Sakuu Pro milik Pemilik berakhir, jadi Workspace ini baca saja untuk semua anggota."),
+                       action: workspace.isOwner ? (L("Aktifkan Sakuu Pro lagi"), { plusReason = .general }) : nil)
             }
         }
     }

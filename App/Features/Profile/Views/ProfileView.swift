@@ -249,7 +249,7 @@ struct ProfileView: View {
                 if let bars = plus.entitlement.bars() { planRing(bars, daysLeft: daysLeft) }
                 VStack(alignment: .leading, spacing: 2) {
                     Text(trial ? L("Sisa %lld hari", daysLeft) : L("Sakuu Pro aktif")).font(.app(16, weight: .semibold))
-                    Text(trial ? L("Uji coba Pro s.d. %@", shortUntil) : L("s.d. %@", longUntil))
+                    Text(trial ? L("Uji coba Sakuu Pro s.d. %@", shortUntil) : L("s.d. %@", longUntil))
                         .font(.app(13)).foregroundStyle(Color(light: 0xE3F4EC, dark: 0xE3F4EC))
                         .minimumScaleFactor(0.8)
                 }

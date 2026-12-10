@@ -63,7 +63,7 @@ struct AIQuotaView: View {
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
 
                 if !plus.isPlus {
-                    PrimaryButton(title: L("Tambah dengan Pro")) { paywall = .general }.padding(.top, 28)
+                    PrimaryButton(title: L("Tambah dengan Sakuu Pro")) { paywall = .general }.padding(.top, 28)
                     Button { showsReferral = true } label: {
                         Text("Ajak teman, dapat +5").font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
                             .frame(maxWidth: .infinity).frame(height: 44)

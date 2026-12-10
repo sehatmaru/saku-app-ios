@@ -112,7 +112,7 @@ struct MergeWizardView: View {
                     .padding(.top, 16)
                     if !isRescue && !preview.accounts.isEmpty { chooser(preview) }
                     if load == .limit {
-                        warning(L("%@ sudah hampir penuh. Batas dompet gratis Workspace mengikuti Pemilik, jadi %lld dompet uang tidak muat. Kurangi dompet dulu atau minta Pemilik berlangganan Pro.", preview.targetName, preview.moneyAfter))
+                        warning(L("%@ sudah hampir penuh. Batas dompet gratis Workspace mengikuti Pemilik, jadi %lld dompet uang tidak muat. Kurangi dompet dulu atau minta Pemilik berlangganan Sakuu Pro.", preview.targetName, preview.moneyAfter))
                     }
                     warning(isRescue ? L("Budget, preferensi kategori, dan draf tidak ikut pindah.")
                             : L("Seluruh riwayat dompet yang kamu pilih akan terlihat semua anggota %@. Tidak bisa dibatalkan.", preview.targetName))

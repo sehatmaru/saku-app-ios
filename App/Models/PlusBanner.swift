@@ -35,7 +35,7 @@ struct PlusBanner: Equatable {
         return switch kind {
         case .grace:
             PlusBanner(kind: .grace, key: "grace-\(until)", title: L("Pembayaran belum berhasil"),
-                       body: L("Pro tetap terbuka sampai %@. Perbarui metode pembayaran di App Store.", until),
+                       body: L("Sakuu Pro tetap terbuka sampai %@. Perbarui metode pembayaran di App Store.", until),
                        action: L("Perbarui pembayaran"))
         case .trialEnding(days: 2):
             PlusBanner(kind: kind, key: "trial-2-\(until)", title: L("Trial berakhir 2 hari lagi"),

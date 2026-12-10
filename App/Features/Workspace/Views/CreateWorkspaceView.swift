@@ -179,7 +179,7 @@ struct CreateWorkspaceView: View {
         case .payday: paydayStep
         case .done: doneStep
         case .fail: noticeStep(icon: "exclamationmark.triangle", tint: Color.appError, title: L("Workspace belum bisa dibuat"), text: L("Ada gangguan saat menyimpan. Datamu aman dan belum berubah. Coba lagi sebentar lagi."))
-        case .limit: noticeStep(icon: "crown", tint: Color.appPrimary, title: L("Kuota Workspace gratis terpakai"), text: L("Akun gratis bisa membuat 1 Workspace. Dengan Pro kamu bisa membuat tanpa batas. Bergabung ke Workspace orang lain tetap tidak dibatasi."))
+        case .limit: noticeStep(icon: "crown", tint: Color.appPrimary, title: L("Kuota Workspace gratis terpakai"), text: L("Akun gratis bisa membuat 1 Workspace. Dengan Sakuu Pro kamu bisa membuat tanpa batas. Bergabung ke Workspace orang lain tetap tidak dibatasi."))
         }
     }
 
@@ -202,7 +202,7 @@ struct CreateWorkspaceView: View {
 
     private var introRules: [String] { [
         L("Semua anggota boleh menambah, mengubah, dan menghapus catatan. Kategori dan budget hanya diatur Pemilik."),
-        L("Akun gratis bisa membuat 1 Workspace; Pro tanpa batas. Bergabung ke Workspace orang lain tidak dibatasi."),
+        L("Akun gratis bisa membuat 1 Workspace; Sakuu Pro tanpa batas. Bergabung ke Workspace orang lain tidak dibatasi."),
         L("Anggota yang keluar: catatannya tetap di Workspace, ditandai \"Mantan anggota\"."),
         L("Menghapus Workspace punya masa tunggu 7 hari sebelum data hilang permanen."),
     ] }
@@ -284,7 +284,7 @@ struct CreateWorkspaceView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .opacity(introShown ? 1 : 0).offset(y: introShown ? 0 : 12)
             .animation(.settle(0.3).delay(0.3), value: introShown)
-            infoNote(Text(L("Akun gratis bisa membuat 1 Workspace.") + " ") + Text("Pro").fontWeight(.semibold).foregroundColor(Color.appText) + Text(" " + L("tanpa batas.")))
+            infoNote(Text(L("Akun gratis bisa membuat 1 Workspace.") + " ") + Text("Sakuu Pro").fontWeight(.semibold).foregroundColor(Color.appText) + Text(" " + L("tanpa batas.")))
                 .opacity(introShown ? 1 : 0).offset(y: introShown ? 0 : 12)
                 .animation(.settle(0.3).delay(0.36), value: introShown)
         }
@@ -719,7 +719,7 @@ struct CreateWorkspaceView: View {
                 SmartSheetFooter(primary: L("Coba lagi"), isBusy: isSaving, secondary: L("Tutup"),
                                  onPrimary: { Task { await save() } }, onSecondary: { dismiss() })
             case .limit:
-                SmartSheetFooter(primary: L("Lihat Pro"), secondary: L("Tidak sekarang"),
+                SmartSheetFooter(primary: L("Lihat Sakuu Pro"), secondary: L("Tidak sekarang"),
                                  onPrimary: { dismiss(); onLimit() }, onSecondary: { dismiss() })
             default:
                 SmartSheetFooter(primary: step == questionSteps.last ? (start == .convert ? L("Ubah Workspace Pribadi") : L("Tambah workspace")) : L("Lanjut"),

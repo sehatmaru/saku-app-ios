@@ -118,7 +118,7 @@ struct SetupWelcomeView: View {
 
     private var plan: String {
         if let until = welcome.plusUntil, isPlus {
-            return L("Uji coba Pro aktif sampai %@. Batalkan kapan saja.", Self.dayMonth(until))
+            return L("Uji coba Sakuu Pro aktif sampai %@. Batalkan kapan saja.", Self.dayMonth(until))
         }
         return L("Paket Gratis: %lld dompet uang, %lld budget, %lld kategori pengeluaran.",
                  FreeLimits.moneyWallets, FreeLimits.budgets, FreeLimits.expenseCategories)
@@ -161,7 +161,7 @@ struct SetupWelcomeView: View {
                     CountUp(target: 7, duration: 1.2, delay: 0)
                         .font(.app(88, weight: .ultraLight)).tracking(-3)
                         .foregroundStyle(Color(hex: "E3B34F")).monospacedDigit()
-                    Text("hari Pro gratis").font(.app(15)).foregroundStyle(.white)
+                    Text("hari Sakuu Pro gratis").font(.app(15)).foregroundStyle(.white)
                 }
             }
             .frame(width: 200, height: 200)

@@ -701,12 +701,12 @@
         }
       }
     },
-    "%@ sudah hampir penuh. Batas dompet gratis Workspace mengikuti Pemilik, jadi %lld dompet uang tidak muat. Kurangi dompet dulu atau minta Pemilik berlangganan Pro.": {
+    "%@ sudah hampir penuh. Batas dompet gratis Workspace mengikuti Pemilik, jadi %lld dompet uang tidak muat. Kurangi dompet dulu atau minta Pemilik berlangganan Sakuu Pro.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is nearly full. The free wallet limit follows the Owner, so %lld money wallets do not fit. Reduce wallets first or ask the Owner to subscribe to Pro."
+            "value": "%@ is nearly full. The free wallet limit follows the Owner, so %lld money wallets do not fit. Reduce wallets first or ask the Owner to subscribe to Sakuu Pro."
           }
         }
       }
@@ -951,22 +951,22 @@
         }
       }
     },
-    "%@: gratis %lld, Pro tanpa batas": {
+    "%@: gratis %lld, Sakuu Pro tanpa batas": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: free %lld, Pro unlimited"
+            "value": "%@: free %lld, Sakuu Pro unlimited"
           }
         }
       }
     },
-    "%@: hanya di Pro": {
+    "%@: hanya di Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@: Pro only"
+            "value": "%@: Sakuu Pro only"
           }
         }
       }
@@ -2633,12 +2633,12 @@
         }
       }
     },
-    "Aktifkan Pro lagi": {
+    "Aktifkan Sakuu Pro lagi": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Turn Pro back on"
+            "value": "Turn Sakuu Pro back on"
           }
         }
       }
@@ -2763,32 +2763,32 @@
         }
       }
     },
-    "Akun gratis bisa membuat 1 Workspace. Dengan Pro kamu bisa membuat tanpa batas. Bergabung ke Workspace orang lain tetap tidak dibatasi.": {
+    "Akun gratis bisa membuat 1 Workspace. Dengan Sakuu Pro kamu bisa membuat tanpa batas. Bergabung ke Workspace orang lain tetap tidak dibatasi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Free accounts can create 1 Workspace. With Pro you can create unlimited ones. Joining other people's Workspaces is never limited."
+            "value": "Free accounts can create 1 Workspace. With Sakuu Pro you can create unlimited ones. Joining other people's Workspaces is never limited."
           }
         }
       }
     },
-    "Akun gratis bisa membuat 1 Workspace. Pro tanpa batas.": {
+    "Akun gratis bisa membuat 1 Workspace. Sakuu Pro tanpa batas.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A free account can create 1 Workspace. Pro is unlimited."
+            "value": "A free account can create 1 Workspace. Sakuu Pro is unlimited."
           }
         }
       }
     },
-    "Akun gratis bisa membuat 1 Workspace; Pro tanpa batas. Bergabung ke Workspace orang lain tidak dibatasi.": {
+    "Akun gratis bisa membuat 1 Workspace; Sakuu Pro tanpa batas. Bergabung ke Workspace orang lain tidak dibatasi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A free account can create 1 Workspace; Pro is unlimited. Joining someone else's Workspace has no limit."
+            "value": "A free account can create 1 Workspace; Sakuu Pro is unlimited. Joining someone else's Workspace has no limit."
           }
         }
       }
@@ -6643,12 +6643,12 @@
         }
       }
     },
-    "Butuh Pro": {
+    "Butuh Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Needs Pro"
+            "value": "Needs Sakuu Pro"
           }
         }
       }
@@ -7473,22 +7473,22 @@
         }
       }
     },
-    "Coba Pro gratis 7 hari": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try Pro free for 7 days"
-          }
-        }
-      }
-    },
     "Coba Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Try Sakuu Pro"
+            "value": "Coba Sakuu Pro"
+          }
+        }
+      }
+    },
+    "Coba Sakuu Pro gratis 7 hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Sakuu Pro free for 7 days"
           }
         }
       }
@@ -8203,52 +8203,52 @@
         }
       }
     },
-    "Dengan Pro": {
+    "Dengan Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Pro"
+            "value": "With Sakuu Pro"
           }
         }
       }
     },
-    "Dengan Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.": {
+    "Dengan Sakuu Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Pro, set a budget for every category. Or adjust the ones you have."
+            "value": "With Sakuu Pro, set a budget for every category. Or adjust the ones you have."
           }
         }
       }
     },
-    "Dengan Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.": {
+    "Dengan Sakuu Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Pro, make categories your way. Or hide the ones you don't use."
+            "value": "With Sakuu Pro, make categories your way. Or hide the ones you don't use."
           }
         }
       }
     },
-    "Dengan Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.": {
+    "Dengan Sakuu Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Pro, the PDF report includes analysis and advice for your period, ready to share."
+            "value": "With Sakuu Pro, the PDF report includes analysis and advice for your period, ready to share."
           }
         }
       }
     },
-    "Dengan Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.": {
+    "Dengan Sakuu Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "With Pro, add as many wallets as you need. Or archive the ones you rarely use."
+            "value": "With Sakuu Pro, add as many wallets as you need. Or archive the ones you rarely use."
           }
         }
       }
@@ -12233,12 +12233,12 @@
         }
       }
     },
-    "Jatah bantuan AI gratis bulan ini habis. Dengan Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.": {
+    "Jatah bantuan AI gratis bulan ini habis. Dengan Sakuu Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This month's free AI help is used up. With Pro, Sakuu keeps helping you read hard sentences and pictures."
+            "value": "This month's free AI help is used up. With Sakuu Pro, Sakuu keeps helping you read hard sentences and pictures."
           }
         }
       }
@@ -12373,16 +12373,6 @@
         }
       }
     },
-    "Join Sakuu Pro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Join Sakuu Pro"
-          }
-        }
-      }
-    },
     "Judul": {
       "localizations": {
         "en": {
@@ -12423,12 +12413,12 @@
         }
       }
     },
-    "Juga saat Pro berhenti": {
+    "Juga saat Sakuu Pro berhenti": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Even when Pro stops"
+            "value": "Even when Sakuu Pro stops"
           }
         }
       }
@@ -12923,12 +12913,12 @@
         }
       }
     },
-    "Kamu sudah memiliki 1 Workspace. Berlangganan Pro untuk membuat lebih banyak.": {
+    "Kamu sudah memiliki 1 Workspace. Berlangganan Sakuu Pro untuk membuat lebih banyak.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You already own 1 Workspace. Subscribe to Pro to create more."
+            "value": "You already own 1 Workspace. Subscribe to Sakuu Pro to create more."
           }
         }
       }
@@ -15033,12 +15023,12 @@
         }
       }
     },
-    "Lanjutkan dengan Pro": {
+    "Lanjutkan dengan Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue with Pro"
+            "value": "Continue with Sakuu Pro"
           }
         }
       }
@@ -15399,16 +15389,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "View"
-          }
-        }
-      }
-    },
-    "Lihat Pro": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "See Pro"
           }
         }
       }
@@ -18313,22 +18293,22 @@
         }
       }
     },
-    "Pembayaran belum berhasil. Pro berakhir %@ bila tidak diperbarui.": {
+    "Pembayaran belum berhasil. Sakuu Pro berakhir %@ bila tidak diperbarui.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The payment didn't go through. Pro ends %@ if it isn't updated."
+            "value": "The payment didn't go through. Sakuu Pro ends %@ if it isn't updated."
           }
         }
       }
     },
-    "Pembayaran belum berhasil. Pro tetap terbuka sampai %@.": {
+    "Pembayaran belum berhasil. Sakuu Pro tetap terbuka sampai %@.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The payment didn't go through. Pro stays open until %@."
+            "value": "The payment didn't go through. Sakuu Pro stays open until %@."
           }
         }
       }
@@ -18383,12 +18363,12 @@
         }
       }
     },
-    "Pembelian menunggu persetujuan. Pro terbuka begitu disetujui.": {
+    "Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The purchase is waiting for approval. Pro opens as soon as it is approved."
+            "value": "The purchase is waiting for approval. Sakuu Pro opens as soon as it is approved."
           }
         }
       }
@@ -20213,12 +20193,12 @@
         }
       }
     },
-    "Pratinjau. Begini Sakuu-mu setelah mencoba Pro.": {
+    "Pratinjau. Begini Sakuu-mu setelah mencoba Sakuu Pro.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preview. This is Sakuu after you try Pro."
+            "value": "Preview. This is Sakuu after you try Sakuu Pro."
           }
         }
       }
@@ -20229,66 +20209,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Privacy"
-          }
-        }
-      }
-    },
-    "Pro Pemilik berakhir, jadi Workspace ini baca saja untuk semua anggota.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The Owner's Pro ended, so this Workspace is read-only for every member."
-          }
-        }
-      }
-    },
-    "Pro berakhir": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro ended"
-          }
-        }
-      }
-    },
-    "Pro berakhir %@. Semua data tetap ada.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro ended %@. All your data is still here."
-          }
-        }
-      }
-    },
-    "Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro opens Investment wallets with no limit, all counted in Total wealth."
-          }
-        }
-      }
-    },
-    "Pro tetap terbuka sampai %@. Perbarui metode pembayaran di App Store.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pro stays open until %@. Update your payment method in the App Store."
-          }
-        }
-      }
-    },
-    "Pro-mu berakhir, jadi Workspace ini baca saja untuk semua anggota.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Pro ended, so this Workspace is read-only for every member."
           }
         }
       }
@@ -21033,12 +20953,72 @@
         }
       }
     },
+    "Sakuu Pro berakhir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro ended"
+          }
+        }
+      }
+    },
+    "Sakuu Pro berakhir %@. Semua data tetap ada.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro ended %@. All your data is still here."
+          }
+        }
+      }
+    },
+    "Sakuu Pro kamu berakhir, jadi Workspace ini baca saja untuk semua anggota.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Sakuu Pro ended, so this Workspace is read-only for every member."
+          }
+        }
+      }
+    },
+    "Sakuu Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro opens Investment wallets with no limit, all counted in Total wealth."
+          }
+        }
+      }
+    },
     "Sakuu Pro membuka semua batas dan mencatat otomatis dari bank dan struk.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Sakuu Pro lifts every limit and records automatically from your bank and receipts."
+          }
+        }
+      }
+    },
+    "Sakuu Pro milik Pemilik berakhir, jadi Workspace ini baca saja untuk semua anggota.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Owner's Sakuu Pro ended, so this Workspace is read-only for every member."
+          }
+        }
+      }
+    },
+    "Sakuu Pro tetap terbuka sampai %@. Perbarui metode pembayaran di App Store.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro stays open until %@. Update your payment method in the App Store."
           }
         }
       }
@@ -22303,22 +22283,22 @@
         }
       }
     },
-    "Semua fitur Pro terbuka. Belum ada tagihan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every Pro feature is open. Nothing is charged yet."
-          }
-        }
-      }
-    },
     "Semua fitur Sakuu Pro terbuka.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Every Sakuu Pro feature is unlocked."
+          }
+        }
+      }
+    },
+    "Semua fitur Sakuu Pro terbuka. Belum ada tagihan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Sakuu Pro feature is open. Nothing is charged yet."
           }
         }
       }
@@ -24393,12 +24373,12 @@
         }
       }
     },
-    "Tambah dengan Pro": {
+    "Tambah dengan Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add more with Pro"
+            "value": "Add more with Sakuu Pro"
           }
         }
       }
@@ -24833,12 +24813,12 @@
         }
       }
     },
-    "Tanpa Pro": {
+    "Tanpa Sakuu Pro": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Without Pro"
+            "value": "Without Sakuu Pro"
           }
         }
       }
@@ -27595,22 +27575,22 @@
         }
       }
     },
-    "Uji coba Pro aktif sampai %@. Batalkan kapan saja.": {
+    "Uji coba Sakuu Pro aktif sampai %@. Batalkan kapan saja.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your Pro trial is active until %@. Cancel any time."
+            "value": "Your Sakuu Pro trial is active until %@. Cancel any time."
           }
         }
       }
     },
-    "Uji coba Pro s.d. %@": {
+    "Uji coba Sakuu Pro s.d. %@": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pro trial until %@"
+            "value": "Sakuu Pro trial until %@"
           }
         }
       }
@@ -28605,12 +28585,12 @@
         }
       }
     },
-    "hari Pro gratis": {
+    "hari Sakuu Pro gratis": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "free Pro days"
+            "value": "free Sakuu Pro days"
           }
         }
       }

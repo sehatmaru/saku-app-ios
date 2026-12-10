@@ -89,8 +89,8 @@ struct PlanComparisonTable: View {
         }
         .frame(minHeight: 48)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(row.free.map { L("%@: gratis %lld, Pro tanpa batas", row.title, $0) }
-                            ?? L("%@: hanya di Pro", row.title))
+        .accessibilityLabel(row.free.map { L("%@: gratis %lld, Sakuu Pro tanpa batas", row.title, $0) }
+                            ?? L("%@: hanya di Sakuu Pro", row.title))
     }
 
     @ViewBuilder private func freeCell(_ limit: Int?) -> some View {

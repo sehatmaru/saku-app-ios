@@ -16,22 +16,6 @@ struct PlusStatusView: View {
     /// The dark card of the design (ink-950).
     private static let ink = Color(light: 0x111113, dark: 0x2A2A2E)
 
-    private var showsAI: Bool { PlusStore.isInternalBuild }
-
-    /// What the free plan allows: Dompet, Kategori, Budget (and Bantuan AI while it uses sample numbers).
-    private var limits: [(String, String)] {
-        var list = [(L("Dompet uang aktif"), "\(FreeLimits.moneyWallets)"), (L("Kategori pengeluaran"), "\(FreeLimits.expenseCategories)"), (L("Budget"), "\(FreeLimits.budgets)")]
-        // K37: free people own one shared Workspace, Plus any number
-        if WorkspaceStore.shared.showsSwitcher { list.insert((L("Workspace bersama"), "1"), at: 0) }
-        // AI help is counted on the server, which is not built yet: sample numbers, for test builds only
-        if showsAI { list.append((L("Bantuan AI per bulan"), "\(AIQuota.sample.total)")) }
-        return list
-    }
-
-    private var features: [String] {
-        [L("Catat dari notifikasi"), L("Foto struk dan screenshot"), L("Laporan PDF")]
-    }
-
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
@@ -41,10 +25,6 @@ struct PlusStatusView: View {
                 if !onPlus {
                     Text("Data yang melebihi batas tetap aman dan tetap dipakai. Hanya penambahan baru yang tertahan.")
                         .font(.app(13)).foregroundStyle(Color.appTextTertiary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
-                }
-                if showsAI && !onPlus {
-                    Text("Bantuan AI memakai angka contoh sampai server siap.")
-                        .font(.app(12)).foregroundStyle(Color.appTextTertiary).padding(.top, 6)
                 }
             }
             .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
@@ -61,7 +41,7 @@ struct PlusStatusView: View {
         }
     }
 
-    // MARK: Free (design 1a): dark card, then the Gratis vs Plus table
+    // MARK: Free (design 1a): dark card, then the Free vs Pro table
 
     private var freeHero: some View {
         VStack(alignment: .leading, spacing: 20) {
@@ -69,47 +49,13 @@ struct PlusStatusView: View {
                 Text("Kamu sedang memakai").font(.app(14)).foregroundStyle(.white.opacity(0.7))
                 Text("Sakuu Gratis").font(.app(30, weight: .semibold)).tracking(-0.3).foregroundStyle(.white)
             }
-            PrimaryButton(title: L("Join Sakuu Pro")) { paywall = .general }
+            PrimaryButton(title: L("Coba Sakuu Pro")) { paywall = .general }
         }
         .padding(24).frame(maxWidth: .infinity, alignment: .leading)
         .background(Self.ink, in: RoundedRectangle(cornerRadius: 28))
     }
 
-    private var table: some View {
-        VStack(spacing: 0) {
-            HStack {
-                Text("Yang kamu dapat").frame(maxWidth: .infinity, alignment: .leading)
-                Text("Gratis").frame(width: 64, alignment: .trailing)
-                Text(verbatim: "Pro").fontWeight(.semibold).foregroundStyle(Color.appPrimary).frame(width: 72, alignment: .trailing)
-            }
-            .font(.app(13, weight: .medium)).foregroundStyle(Color.appTextSecondary)
-            .padding(.horizontal, 16).padding(.vertical, 12).background(Color.appFill)
-            ForEach(Array(limits.enumerated()), id: \.offset) { index, row in
-                tableRow(row.0, index: index) {
-                    Text(row.1).font(.app(15)).foregroundStyle(Color.appTextSecondary).frame(width: 64, alignment: .trailing)
-                    Image(systemName: "infinity").font(.system(size: 18, weight: .bold)).foregroundStyle(Color.appPrimary).frame(width: 72, alignment: .trailing)
-                }
-            }
-            ForEach(Array(features.enumerated()), id: \.offset) { index, title in
-                tableRow(title, index: limits.count + index) {
-                    Text(verbatim: "–").font(.app(15)).foregroundStyle(Color.appTextTertiary).frame(width: 64, alignment: .trailing)
-                    Image(systemName: "checkmark.circle.fill").font(.system(size: 20)).foregroundStyle(Color.appPrimary).frame(width: 72, alignment: .trailing)
-                }
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.appDivider))
-    }
-
-    private func tableRow<T: View>(_ title: String, index: Int, @ViewBuilder trailing: () -> T) -> some View {
-        HStack(spacing: 12) {
-            Text(title).font(.app(16)).frame(maxWidth: .infinity, alignment: .leading)
-            trailing()
-        }
-        .padding(.horizontal, 16).padding(.vertical, 14)
-        .overlay(alignment: .top) { Rectangle().fill(Color.appDivider).frame(height: 1) }
-        .motion(.fleft, delay: Double(index) * 0.07)
-    }
+    private var table: some View { PlanComparisonTable(reason: .general) }
 
     // MARK: Plus states (design 2b trial, 3a active, 3b grace, 3c ended)
 
@@ -137,9 +83,9 @@ struct PlusStatusView: View {
             caption = L("Ditagih berikutnya %@", until)
         case .grace:
             big = "\(left)"; unit = L("hari lagi"); tag = L("Masa tenggang")
-            caption = L("Pembayaran belum berhasil. Pro berakhir %@ bila tidak diperbarui.", until)
+            caption = L("Pembayaran belum berhasil. Sakuu Pro berakhir %@ bila tidak diperbarui.", until)
         default:
-            big = L("Pro berakhir"); unit = ""; tag = L("Berakhir")
+            big = L("Sakuu Pro berakhir"); unit = ""; tag = L("Berakhir")
             caption = L("Berakhir %@. Datamu tetap aman.", until)
         }
         let (bars, filled) = plus.entitlement.bars() ?? (14, 0)

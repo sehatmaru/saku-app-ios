@@ -780,7 +780,7 @@ struct SetupPlusStep: View {
                 .rise(true, y: 16)
                 .padding(.top, 20)
 
-                SetupHeading(title: L("Coba Pro gratis 7 hari"),
+                SetupHeading(title: L("Coba Sakuu Pro gratis 7 hari"),
                              subtitle: L("Uji coba mulai saat kamu memilih bergabung. Batalkan kapan saja sebelum berakhir."))
                     .padding(.top, 10)
 
@@ -821,7 +821,7 @@ struct SetupPlusStep: View {
 
     private var info: (title: String, text: String) {
         switch day {
-        case 1: (L("Hari 1 · Mulai"), L("Semua fitur Pro terbuka. Belum ada tagihan."))
+        case 1: (L("Hari 1 · Mulai"), L("Semua fitur Sakuu Pro terbuka. Belum ada tagihan."))
         case 5: (L("Hari 5 · Pengingat"), L("Kami kirim pengingat sebelum uji coba berakhir."))
         case 6: (L("Hari 6 · Besok berakhir"), L("Kamu masih bisa batal kapan saja."))
         case 7: (L("Hari 7 · Uji coba berakhir"), L("Batalkan kapan saja sebelum itu, tanpa biaya."))

@@ -29,15 +29,15 @@ enum PlusReason: Identifiable, Equatable {
 
     var message: String {
         switch self {
-        case .moneyWallets: L("Dengan Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.")
-        case .investmentWallets: L("Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.")
-        case .categories: L("Dengan Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.")
-        case .budgets: L("Dengan Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
-        case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Pro untuk membuat lebih banyak.")
+        case .moneyWallets: L("Dengan Sakuu Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.")
+        case .investmentWallets: L("Sakuu Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.")
+        case .categories: L("Dengan Sakuu Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.")
+        case .budgets: L("Dengan Sakuu Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
+        case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Sakuu Pro untuk membuat lebih banyak.")
         case .notifications: L("Notifikasi BCA, GoPay, dan lainnya langsung jadi draf. Kamu tinggal periksa dan simpan.")
         case .receiptPhoto: L("Ambil foto struk atau screenshot, Sakuu mengisi jumlah, toko, dan tanggalnya.")
-        case .pdfReport: L("Dengan Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
-        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
+        case .pdfReport: L("Dengan Sakuu Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
+        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Sakuu Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
         case .general: L("Sakuu Pro membuka semua batas dan mencatat otomatis dari bank dan struk.")
         }
     }
@@ -290,7 +290,7 @@ struct PlusPaywallView: View {
             switch await purchases.purchase(yearly ? .yearly : .monthly) {
             case .success: withAnimation(.easeOut(duration: 0.3)) { purchased = true }
             case .cancelled: break
-            case .pending: purchaseError = L("Pembelian menunggu persetujuan. Pro terbuka begitu disetujui.")
+            case .pending: purchaseError = L("Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.")
             case .failed: purchaseError = purchases.productsFailed
                 ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
