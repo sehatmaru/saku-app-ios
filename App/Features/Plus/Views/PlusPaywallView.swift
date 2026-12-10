@@ -240,7 +240,7 @@ struct PlusPaywallView: View {
             case .pending: purchaseError = L("Pembelian menunggu persetujuan. Sakuu Pro terbuka begitu disetujui.")
             case .failed: purchaseError = purchases.productsFailed
                 ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
-                : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
+                : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.") + " (\(purchases.failureCode))"
             }
         }
     }

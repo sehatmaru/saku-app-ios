@@ -14,6 +14,8 @@ final class PlusPurchases: ObservableObject {
 
     @Published private(set) var products: [PlusPlan: Product] = [:]
     @Published private(set) var productsFailed = false
+    /// Why the last purchase came back `.failed`: a short code shown next to the message, so a TestFlight report says where it broke.
+    private(set) var failureCode = ""
 
     private var listener: Task<Void, Never>?
 
@@ -34,24 +36,30 @@ final class PlusPurchases: ObservableObject {
     // MARK: Buying
 
     func purchase(_ plan: PlusPlan) async -> Outcome {
+        failureCode = ""
         if products[plan] == nil { await loadProducts() }
-        guard let product = products[plan], let userId = try? await SupabaseSDK.client.auth.session.user.id else { return .failed }
+        guard let product = products[plan] else { return fail("no-product") }
+        guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return fail("no-session") }
         do {
             switch try await product.purchase(options: [.appAccountToken(userId)]) {
             case .success(let verification):
-                guard case .verified(let tx) = verification else { return .failed }
+                guard case .verified(let tx) = verification else { return fail("unverified") }
+                // the same Apple ID already holds this subscription through another Saku account
+                guard tx.appAccountToken == userId else { return fail("other-account") }
                 PlusStore.shared.useAppStore()
                 await adopt(tx, jws: verification.jwsRepresentation, userId: userId)
                 await tx.finish()
-                return PlusStore.shared.isPlus ? .success : .failed
+                return PlusStore.shared.isPlus ? .success : fail("not-plus")
             case .userCancelled: return .cancelled
             case .pending: return .pending
-            @unknown default: return .failed
+            @unknown default: return fail("unknown-result")
             }
         } catch {
-            return .failed
+            return fail("error-\((error as NSError).domain.suffix(12))-\((error as NSError).code)")
         }
     }
+
+    private func fail(_ code: String) -> Outcome { failureCode = code; return .failed }
 
     /// US7: asks the App Store for this Apple ID's subscriptions, then re-reads them. True when Plus is open after.
     func restore() async -> Bool {
