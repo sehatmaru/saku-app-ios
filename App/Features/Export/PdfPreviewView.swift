@@ -42,7 +42,7 @@ struct PdfPreviewView: View {
         .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            SmartSheetFooter(primary: L("Buka dengan Sakuu Pro"), secondary: L("Nanti saja"),
+            SmartSheetFooter(primary: L("Buka dengan Sakuu Pro"), secondary: Lx("Batal", en: "Not Now"),
                              onPrimary: { paywall = .pdfReport }, onSecondary: { dismiss() })
         }
         .presentationDetents([.large])

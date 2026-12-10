@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Why the paywall is shown. The offer reads the same for every reason; only the quiet second action differs.
+/// Why the paywall is shown. The offer reads the same for every reason.
 enum PlusReason: Identifiable, Equatable {
     case moneyWallets, investmentWallets, categories(CategoryType), budgets, workspaces, notifications, receiptPhoto, pdfReport, aiHelp, general
 
@@ -8,16 +8,6 @@ enum PlusReason: Identifiable, Equatable {
         switch self {
         case .categories(let type): "categories-\(type.rawValue)"
         default: "\(self)"
-        }
-    }
-
-    /// The quiet second action, only where the user can make room instead.
-    var makeRoomTitle: String? {
-        switch self {
-        case .moneyWallets, .investmentWallets: L("Atur dompet dulu")
-        case .categories: L("Atur kategori dulu")
-        case .budgets: L("Atur budget dulu")
-        default: nil
         }
     }
 }
@@ -112,7 +102,7 @@ struct PlusPaywallView: View {
         .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            SmartSheetFooter(primary: L("Coba gratis 7 hari"), isBusy: isBuying, secondary: reason.makeRoomTitle ?? L("Nanti saja"),
+            SmartSheetFooter(primary: L("Coba gratis 7 hari"), isBusy: isBuying, secondary: Lx("Batal", en: "Not Now"),
                              onPrimary: { startTrial() }, onSecondary: { dismiss() })
         }
         .presentationDetents([.medium, .large])
@@ -506,10 +496,25 @@ private extension Color {
 extension View {
     /// Presents the Plus paywall for `reason` (nil = closed): full screen from Profil, a sheet over the
     /// screen the user came from when a limit or a Plus feature opened it (design 1g and 1h).
-    func plusOffer(_ reason: Binding<PlusReason?>) -> some View {
-        let full = Binding<PlusReason?>(get: { reason.wrappedValue == .general ? .general : nil }, set: { reason.wrappedValue = $0 })
-        let sheet = Binding<PlusReason?>(get: { reason.wrappedValue == .general ? nil : reason.wrappedValue }, set: { reason.wrappedValue = $0 })
-        return fullScreenCover(item: full) { PlusPaywallView(reason: $0) }
+    /// A guest cannot buy: the link-account sheet opens instead.
+    func plusOffer(_ reason: Binding<PlusReason?>) -> some View { modifier(PlusOfferModifier(reason: reason)) }
+}
+
+private struct PlusOfferModifier: ViewModifier {
+    @Binding var reason: PlusReason?
+    @EnvironmentObject private var authViewModel: AuthViewModel
+
+    func body(content: Content) -> some View {
+        let guest = authViewModel.currentUser?.isGuest == true
+        let full = Binding<PlusReason?>(get: { !guest && reason == .general ? .general : nil }, set: { reason = $0 })
+        let sheet = Binding<PlusReason?>(get: { guest || reason == .general ? nil : reason }, set: { reason = $0 })
+        return content
+            .fullScreenCover(item: full) { PlusPaywallView(reason: $0) }
             .sheet(item: sheet) { PlusPaywallView(reason: $0) }
+            .onChange(of: reason) { _, new in
+                guard new != nil, guest else { return }
+                reason = nil
+                authViewModel.startGuestLink(reason: .plus)
+            }
     }
 }

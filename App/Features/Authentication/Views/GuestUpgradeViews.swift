@@ -93,7 +93,7 @@ struct GuestUpgradeButtons: View {
             .buttonStyle(.plain)
             .disabled(authViewModel.isLinking)
 
-            Text("Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu bisa beralih ke akun itu.")
+            Text("Sudah punya akun Sakuu? Gunakan metode masuk yang kamu pakai sebelumnya.")
                 .font(.app(12)).foregroundStyle(Color.appTextSecondary)
                 .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
                 .padding(.top, 2)
@@ -151,8 +151,8 @@ struct GuestSaveCard: View {
     }
 
     private var card: some View {
-        NoticeCard(icon: "checkmark.shield.fill", title: L("Amankan datamu"),
-                   message: L("Masuk supaya datamu tetap ada kalau ganti iPhone."),
+        NoticeCard(icon: "checkmark.shield.fill", title: L("Tautkan akunmu"),
+                   message: L("Masuk agar catatanmu bisa diakses lagi saat ganti iPhone atau instal ulang Sakuu."),
                    onClose: {
             dismissCount += 1
             hiddenUntil = Date().addingTimeInterval(Double(GuestCardPolicy.pauseDays) * 86_400).timeIntervalSince1970
@@ -193,8 +193,8 @@ struct GuestLinkSheet: View {
     @ViewBuilder private var footer: some View {
         switch authViewModel.guestLinkStep {
         case .beforeLogin:
-            SmartSheetFooter(primary: L("Lanjut"), secondary: L("Batal"),
-                             onPrimary: { authViewModel.continueGuestLink() }, onSecondary: { authViewModel.cancelSwitch() })
+            SmartSheetFooter(primary: L("Tautkan akun"), secondary: L("Batal"),
+                             onPrimary: { authViewModel.openProfileForLink() }, onSecondary: { authViewModel.cancelSwitch() })
         case .emailUnverified, .failed:
             SmartSheetFooter(primary: L("Coba lagi"), secondary: L("Tutup"),
                              onPrimary: { authViewModel.retryLink() }, onSecondary: { authViewModel.cancelSwitch() })
@@ -217,7 +217,7 @@ struct GuestLinkSheet: View {
             Text(title).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
                 .fixedSize(horizontal: false, vertical: true)
             if let text {
-                Text(text).font(.app(15)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
+                Text(text).font(.app(17)).foregroundStyle(Color.appTextSecondary).lineSpacing(3)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -261,28 +261,21 @@ struct GuestLinkSheet: View {
         .background(Color.appSheetField, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
     }
 
-    /// Why the guest is here when they tapped something that needs an account; nil for the plain "save your data" entry.
+    /// Why the guest is here: one title for every feature that needs an account, nil for the plain "save your data" entry.
     private var reasonTitle: String? {
-        switch authViewModel.guestLinkReason {
-        case .general: return nil
-        case .joinWorkspace: return L("Gabung ke Workspace perlu akun")
-        case .createWorkspace: return L("Membuat Workspace perlu akun")
-        case .ai: return L("Daftar untuk memakai AI")
-        }
+        authViewModel.guestLinkReason == .general ? nil : L("Masuk untuk memakai fitur ini")
     }
 
-    /// Before the Google screen opens. The text is the same for every account, so it never says whether one exists.
+    /// Before the Apple or Google screen opens. Short on purpose: the question about an existing account comes later.
     private var beforeLogin: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            if let title = reasonTitle {
-                heading(title, L("Tautkan akunmu dulu supaya datamu di sini ikut tersimpan. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
-            } else {
-                heading(L("Simpan datamu ke akun ini?"),
-                        L("Datamu di sini akan tersimpan ke akun ini. Kalau akun Google/Apple ini sudah punya akun Sakuu, kamu akan ditanya apakah mau beralih ke akun itu (data tamu ini tidak ikut pindah)."))
-            }
-            Text(L("Data tamu dihapus bila Sakuu tidak dibuka selama 90 hari. Tautkan akunmu agar datamu aman."))
-                .font(.app(13)).foregroundStyle(Color.appTextSecondary).lineSpacing(2)
+        VStack(alignment: .leading, spacing: 10) {
+            heading(reasonTitle ?? L("Simpan datamu ke akun ini?"),
+                    reasonTitle == nil ? L("Tautkan Apple atau Google agar catatanmu tetap ada.")
+                                       : L("Tautkan Apple atau Google. Catatan tamumu ikut tersimpan."))
+            Text(L("Data tamu dihapus jika Sakuu tidak dibuka selama 90 hari."))
+                .font(.app(14)).foregroundStyle(Color.appTextTertiary).lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4)
         }
     }
 

@@ -202,6 +202,7 @@ struct DashboardView: View {
         )) {
             mainTabs
         }
+        .onChange(of: authViewModel.profileLinkRequests) { _, _ in selectedTab = .profile }
     }
 
     @TabContentBuilder<AppTab>

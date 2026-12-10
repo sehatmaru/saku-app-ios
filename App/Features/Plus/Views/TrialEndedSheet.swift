@@ -49,7 +49,7 @@ struct TrialEndedSheet: View {
         .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            SmartSheetFooter(primary: L("Lihat Sakuu Pro"), secondary: L("Nanti saja"), onPrimary: { dismiss(); onOffer() }) { dismiss() }
+            SmartSheetFooter(primary: L("Lihat Sakuu Pro"), secondary: Lx("Batal", en: "Not Now"), onPrimary: { dismiss(); onOffer() }) { dismiss() }
         }
         .presentationDetents([.medium, .large])
         .onDisappear { PlusStore.shared.markTrialEndedSeen() }
