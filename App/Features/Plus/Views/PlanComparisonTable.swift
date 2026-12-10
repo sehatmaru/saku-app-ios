@@ -1,13 +1,11 @@
 import SwiftUI
 
-/// Free next to Plus, in the style of the landing page. Limits come from `FreeLimits`, so the table follows the app.
-/// The row for the reason the paywall opened goes first; the rest wait behind "Lihat semua".
+/// Free next to Pro, in the style of the landing page. Limits come from `FreeLimits`, so the table follows the app.
+/// The row for the reason the paywall opened goes first.
 struct PlanComparisonTable: View {
     let reason: PlusReason
-    @State private var showsAll = false
     @ObservedObject private var workspaces = WorkspaceStore.shared
 
-    private static let visibleCount = 6
     private static let columnWidth: CGFloat = 76
 
     private struct Row: Identifiable {
@@ -18,13 +16,10 @@ struct PlanComparisonTable: View {
     }
 
     private var rows: [Row] {
-        // Same order as the landing page. The AI row waits until the free quota is a real number.
         var list = [
             Row(id: "wallets", title: L("Dompet"), free: FreeLimits.moneyWallets),
-            Row(id: "investment", title: L("Dompet investasi"), free: FreeLimits.investmentWallets),
-            Row(id: "budgets", title: L("Budget"), free: FreeLimits.budgets),
-            Row(id: "expense", title: L("Kategori pengeluaran"), free: FreeLimits.expenseCategories),
-            Row(id: "income", title: L("Kategori pemasukan"), free: FreeLimits.incomeCategories),
+            Row(id: "ai", title: L("Bantuan AI per bulan"), free: FreeLimits.aiHelpsPerMonth),
+            Row(id: "categories", title: L("Kategori"), free: FreeLimits.expenseCategories),
         ]
         // K37: the free plan owns one shared Workspace, once Workspace is open to the person
         if workspaces.showsSwitcher { list.append(Row(id: "workspace", title: L("Workspace bersama milikmu"), free: 1)) }
@@ -42,38 +37,22 @@ struct PlanComparisonTable: View {
     /// The row that answers why the paywall opened.
     private var focusedID: String? {
         switch reason {
-        case .moneyWallets: "wallets"
-        case .investmentWallets: "investment"
-        case .categories(let type): type == .income ? "income" : "expense"
-        case .budgets: "budgets"
+        case .moneyWallets, .investmentWallets: "wallets"
+        case .categories: "categories"
+        case .aiHelp: "ai"
         case .workspaces: "workspace"
         case .notifications: "notifications"
         case .receiptPhoto: "receipt"
         case .pdfReport: "pdf"
-        case .aiHelp, .general: nil
+        case .budgets, .general: nil
         }
-    }
-
-    private var shownRows: [Row] {
-        showsAll ? rows : Array(rows.prefix(Self.visibleCount))
     }
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            ForEach(shownRows) { row in
+            ForEach(rows) { row in
                 rowView(row)
-            }
-            if rows.count > Self.visibleCount {
-                Button {
-                    withAnimation(.settle(0.3)) { showsAll.toggle() }
-                } label: {
-                    Text(showsAll ? L("Lebih sedikit") : L("Lihat semua"))
-                        .font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                }
-                .buttonStyle(.plain)
-                .padding(.trailing, Self.columnWidth)
             }
         }
         .background(alignment: .trailing) {

@@ -10,6 +10,8 @@ enum FreeLimits {
     /// Money wallets (every type but Investment) and Investment wallets, archived ones not counted.
     static let moneyWallets = 5
     static let investmentWallets = 1
+    /// AI helps a free account gets each month; the server's `ai_quota()` holds the same number (migration ai_quota_50).
+    static let aiHelpsPerMonth = 50
 
     /// Whether adding a wallet of this type is refused: only for accounts without Saku Plus (US9).
     static func isWalletLimited(_ type: Account.AccountType, in accounts: [Account], isPlus: Bool) -> Bool {
