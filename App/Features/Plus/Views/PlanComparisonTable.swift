@@ -1,9 +1,7 @@
 import SwiftUI
 
 /// Free next to Pro, in the style of the landing page. Limits come from `FreeLimits`, so the table follows the app.
-/// The row for the reason the paywall opened goes first.
 struct PlanComparisonTable: View {
-    let reason: PlusReason
     @ObservedObject private var workspaces = WorkspaceStore.shared
 
     private static let columnWidth: CGFloat = 76
@@ -28,24 +26,7 @@ struct PlanComparisonTable: View {
             Row(id: "notifications", title: L("Notifikasi bank lewat Pintasan"), free: nil),
             Row(id: "pdf", title: L("Laporan PDF lengkap dengan analisis"), free: nil),
         ]
-        if let first = focusedID, let index = list.firstIndex(where: { $0.id == first }) {
-            list.insert(list.remove(at: index), at: 0)
-        }
         return list
-    }
-
-    /// The row that answers why the paywall opened.
-    private var focusedID: String? {
-        switch reason {
-        case .moneyWallets, .investmentWallets: "wallets"
-        case .categories: "categories"
-        case .aiHelp: "ai"
-        case .workspaces: "workspace"
-        case .notifications: "notifications"
-        case .receiptPhoto: "receipt"
-        case .pdfReport: "pdf"
-        case .budgets, .general: nil
-        }
     }
 
     var body: some View {
@@ -75,12 +56,10 @@ struct PlanComparisonTable: View {
     }
 
     private func rowView(_ row: Row) -> some View {
-        let focused = row.id == focusedID
-        return HStack(spacing: 0) {
+        HStack(spacing: 0) {
             HStack(spacing: 8) {
-                if focused { Circle().fill(Color.appPrimary).frame(width: 6, height: 6) }
                 Text(row.title)
-                    .font(.app(15, weight: focused ? .semibold : .regular)).foregroundStyle(Color.appText)
+                    .font(.app(15, weight: .regular)).foregroundStyle(Color.appText)
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

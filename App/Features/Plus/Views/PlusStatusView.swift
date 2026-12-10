@@ -55,7 +55,7 @@ struct PlusStatusView: View {
         .background(Self.ink, in: RoundedRectangle(cornerRadius: 28))
     }
 
-    private var table: some View { PlanComparisonTable(reason: .general) }
+    private var table: some View { PlanComparisonTable() }
 
     // MARK: Plus states (design 2b trial, 3a active, 3b grace, 3c ended)
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Why the paywall is shown: a limit reached or a Plus feature tapped (design "Plus A Penawaran", TC 1, 23, 24).
+/// Why the paywall is shown. The offer reads the same for every reason; only the quiet second action differs.
 enum PlusReason: Identifiable, Equatable {
     case moneyWallets, investmentWallets, categories(CategoryType), budgets, workspaces, notifications, receiptPhoto, pdfReport, aiHelp, general
 
@@ -8,37 +8,6 @@ enum PlusReason: Identifiable, Equatable {
         switch self {
         case .categories(let type): "categories-\(type.rawValue)"
         default: "\(self)"
-        }
-    }
-
-    /// The benefit the user is reaching for (design "Plus A Penawaran").
-    var title: String {
-        switch self {
-        case .moneyWallets: L("Dompet tanpa batas")
-        case .investmentWallets: L("Investasi tanpa batas")
-        case .categories: L("Kategori tanpa batas")
-        case .budgets: L("Budget tanpa batas")
-        case .workspaces: L("Workspace tanpa batas")
-        case .notifications: L("Catat dari notifikasi")
-        case .receiptPhoto: L("Catat dari foto struk")
-        case .pdfReport: L("Laporan PDF lengkap")
-        case .aiHelp: L("Bantuan AI tanpa batas")
-        case .general: L("Catat lebih sedikit")
-        }
-    }
-
-    var message: String {
-        switch self {
-        case .moneyWallets: L("Dengan Sakuu Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.")
-        case .investmentWallets: L("Sakuu Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.")
-        case .categories: L("Dengan Sakuu Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.")
-        case .budgets: L("Dengan Sakuu Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
-        case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Sakuu Pro untuk membuat lebih banyak.")
-        case .notifications: L("Notifikasi BCA, GoPay, dan lainnya langsung jadi draf. Kamu tinggal periksa dan simpan.")
-        case .receiptPhoto: L("Ambil foto struk atau screenshot, Sakuu mengisi jumlah, toko, dan tanggalnya.")
-        case .pdfReport: L("Dengan Sakuu Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
-        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Sakuu Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
-        case .general: L("Sakuu Pro membuka semua batas dan mencatat otomatis dari bank dan struk.")
         }
     }
 
@@ -126,15 +95,7 @@ struct PlusPaywallView: View {
     /// The sheet: title and subtitle, the plan and price, the same Free vs Pro table as the page, and a bar with two actions.
     private var sheetBody: some View {
         VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text("Sakuu Pro").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                Text(reason.title).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(reason.message).font(.app(15)).foregroundStyle(Color.appTextSecondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .stEnter(0)
+            offerHeader(titleSize: 22).stEnter(0)
 
             VStack(alignment: .leading, spacing: 0) {
                 planSwitch
@@ -144,7 +105,7 @@ struct PlusPaywallView: View {
             }
             .stEnter(1)
 
-            PlanComparisonTable(reason: reason).stEnter(2)
+            PlanComparisonTable().stEnter(2)
 
             legalBlock
         }
@@ -184,6 +145,15 @@ struct PlusPaywallView: View {
 
     // MARK: Page (Profil › Coba Sakuu Pro): the same offer as the sheet, full screen
 
+    private func offerHeader(titleSize: CGFloat) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(pageTitle).font(.app(titleSize, weight: .bold)).tracking(-0.5).fixedSize(horizontal: false, vertical: true)
+            Text(L("Sakuu Pro membuka semua batas dan mencatat otomatis dari bank dan struk."))
+                .font(.app(15)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private var pageTitle: AttributedString {
         let name = "Sakuu Pro"
         var text = AttributedString(L("Coba Sakuu Pro"))
@@ -194,11 +164,7 @@ struct PlusPaywallView: View {
     private var pageBody: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(pageTitle).font(.app(28, weight: .bold)).tracking(-0.5).fixedSize(horizontal: false, vertical: true)
-                    Text(reason.message).font(.app(15)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
-                }
-                .stEnter(0)
+                offerHeader(titleSize: 28).stEnter(0)
 
                 VStack(alignment: .leading, spacing: 0) {
                     planSwitch
@@ -206,7 +172,7 @@ struct PlusPaywallView: View {
                 }
                 .stEnter(1)
 
-                PlanComparisonTable(reason: reason).stEnter(2)
+                PlanComparisonTable().stEnter(2)
 
                 legalBlock
 
