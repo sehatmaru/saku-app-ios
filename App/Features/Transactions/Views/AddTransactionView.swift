@@ -131,14 +131,10 @@ struct AddTransactionView: View {
     var body: some View {
         Group {
             if activeAccounts.isEmpty {
-                VStack(spacing: 0) {
-                    HStack {
-                        Button("Batal") { dismiss() }
-                        Spacer()
-                    }
-                    .padding(20)
-                    EmptyWalletView()
-                }
+                EmptyWalletView(onClose: { dismiss() }, onAdd: {
+                    dismiss()
+                    NotificationCenter.default.post(name: .openAddWallet, object: nil)
+                })
             } else {
                 form
             }
@@ -1166,20 +1162,27 @@ struct DetailRow: View {
     }
 }
 
+/// Adding a transaction before any wallet exists: say why, and offer the one thing that fixes it.
 struct EmptyWalletView: View {
+    let onClose: () -> Void
+    let onAdd: () -> Void
+
     var body: some View {
-        VStack(spacing: Spacing.lg) {
+        VStack(spacing: 0) {
+            HStack {
+                Button(action: onClose) {
+                    Text(L("Batal")).font(.app(16)).foregroundStyle(Color.appTextSecondary).frame(minHeight: 44)
+                }
+                .buttonStyle(.plain)
+                Spacer()
+            }
+            .padding(.horizontal, 24).padding(.top, 12)
             Spacer()
-            Image(systemName: "wallet.pass.fill")
-                .font(.system(size: 48))
-                .foregroundColor(.appTextSecondary.opacity(0.5))
-            Text("Belum ada dompet")
-                .font(.app(17, weight: .semibold))
-                .foregroundColor(.appText)
-            Text("Buat dompet terlebih dahulu\nsebelum menambahkan transaksi.")
-                .font(.app(13))
-                .foregroundColor(.appTextSecondary)
-                .multilineTextAlignment(.center)
+            EmptyMessage(icon: "wallet.bifold", title: L("Belum ada dompet"),
+                         message: L("Tambah dompet dulu, lalu catat transaksimu."))
+                .padding(.horizontal, 24)
+            EmptyStateButton(title: L("Tambah dompet"), action: onAdd).padding(.top, 24)
+            Spacer()
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

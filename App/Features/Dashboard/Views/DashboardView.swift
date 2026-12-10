@@ -104,6 +104,13 @@ struct DashboardView: View {
             }
         }
         .onAppear { openDraftsIfRequested(); askAIConsentOnce(); announceReferralReward() }
+        // the welcome screen after setup sits over Beranda: the AI question waits until it is gone
+        .onReceive(NotificationCenter.default.publisher(for: .openAddWallet)) { _ in
+            selectedTab = .home
+            addsWalletOnOpen = true
+            homePath = NavigationPath([HomeRoute.wallets])
+        }
+        .onChange(of: authViewModel.welcome == nil) { _, gone in if gone { askAIConsentOnce() } }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in announceReferralReward() }
         .sheet(isPresented: $showsAIConsent) {
             SmartTrackerConsentSheet(profileId: authViewModel.currentUser.flatMap { UUID(uuidString: $0.id) }) { showsAIConsent = false }
@@ -151,7 +158,7 @@ struct DashboardView: View {
 
     /// The AI agreement is asked once per person (accounts only; guests cannot turn AI on).
     private func askAIConsentOnce() {
-        guard authViewModel.isAuthenticated, let user = authViewModel.currentUser, !user.isGuest,
+        guard authViewModel.isAuthenticated, authViewModel.welcome == nil, let user = authViewModel.currentUser, !user.isGuest,
               !SmartTrackerConsent.isGranted, !SmartTrackerConsent.hasSeenPrompt(for: user.id) else { return }
         showsAIConsent = true
     }
@@ -320,12 +327,30 @@ struct DashboardView: View {
                     .padding(24)
             }
         }
-        .refreshable {
-            if let userId = authViewModel.currentUser?.id {
-                await viewModel.loadDashboard(userId: userId, forceRefresh: true)
-            }
-        }
+        .refreshable { await runRefresh { await refreshEverything() } }
         .toolbar(.hidden, for: .navigationBar)
+    }
+
+    /// Pull to refresh on Beranda reads everything again: wallets, transactions, budgets, the period, the plan and the Workspaces.
+    /// Dropping the cache and posting `.dataDidChange` makes the other tabs reload on their own.
+    private func refreshEverything() async {
+        guard let userId = authViewModel.currentUser?.id else { return }
+        AppDataCache.shared.clearAll()
+        NotificationCenter.default.post(name: .dataDidChange, object: nil)
+        async let dashboard: Void = viewModel.loadDashboard(userId: userId, forceRefresh: true)
+        async let workspaces: Void = workspaceStore.load()
+        async let schedule: Void = SupabaseSDK.refreshPaydaySchedule()
+        async let shifts: Void = SupabaseSDK.refreshPaydayShifts()
+        async let plan: Void = syncPlan()
+        _ = await (dashboard, workspaces, schedule, shifts, plan)
+    }
+
+    /// Plus state and the profile, so a change made elsewhere (another device, a purchase) shows up.
+    private func syncPlan() async {
+        await PlusPurchases.shared.refresh()
+        if let session = try? await SupabaseSDK.client.auth.session {
+            _ = try? await SupabaseSDK.fetchProfile(authUserId: session.user.id)
+        }
     }
 
     /// The period and what is left of it on the left, the eye on the right.
