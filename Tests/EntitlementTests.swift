@@ -15,7 +15,7 @@ final class EntitlementTests: XCTestCase {
         let now = Date()
         XCTAssertFalse(Entitlement.free.isPlus())
         for status in [PlusStatus.trial, .active, .grace] {
-            XCTAssertTrue(Entitlement(status: status).isPlus(at: now), "\(status) counts as Plus")
+            XCTAssertTrue(Entitlement(status: status).isPlus(at: now), "\(status) counts as Pro")
         }
         XCTAssertTrue(Entitlement(status: .active, until: now.addingTimeInterval(60)).isPlus(at: now))
         XCTAssertFalse(Entitlement(status: .active, until: now.addingTimeInterval(-60)).isPlus(at: now), "ended")

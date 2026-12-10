@@ -489,7 +489,7 @@ struct ExportSheet: View {
     }
 
     private var plusPill: some View {
-        Text("Plus").font(.app(11, weight: .bold)).foregroundStyle(Color.appPrimary)
+        Text("Pro").font(.app(11, weight: .bold)).foregroundStyle(Color.appPrimary)
             .padding(.horizontal, 8).padding(.vertical, 2)
             .background(Color.appPrimary.opacity(0.10), in: Capsule())
     }
@@ -560,7 +560,7 @@ struct ExportSheet: View {
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(spacing: 8) {
                         plusPill
-                        Text(L("Laporan PDF khusus Sakuu Plus")).font(.app(15, weight: .semibold))
+                        Text(L("Laporan PDF khusus Sakuu Pro")).font(.app(15, weight: .semibold))
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         RoundedRectangle(cornerRadius: 4).fill(Color.appBorder).frame(height: 8).frame(maxWidth: 140, alignment: .leading)

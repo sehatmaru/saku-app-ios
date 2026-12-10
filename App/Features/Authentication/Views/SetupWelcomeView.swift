@@ -105,7 +105,7 @@ struct SetupWelcomeView: View {
     private var greeting: some View {
         VStack(alignment: .leading, spacing: 0) {
             if isPlus {
-                Words(text: L("Selamat datang di Sakuu Plus, %@", shownName), size: 34, tracking: -0.5, spacing: 9, start: 0.1, step: 0.1)
+                Words(text: L("Selamat datang di Sakuu Pro, %@", shownName), size: 34, tracking: -0.5, spacing: 9, start: 0.1, step: 0.1)
             } else {
                 Words(text: L("Selamat datang, %@", shownName), size: 38, tracking: -0.6, spacing: 10, start: 0.1, step: 0.11)
                 Text("Sakuu siap kamu pakai.")
@@ -118,7 +118,7 @@ struct SetupWelcomeView: View {
 
     private var plan: String {
         if let until = welcome.plusUntil, isPlus {
-            return L("Uji coba Plus aktif sampai %@. Batalkan kapan saja.", Self.dayMonth(until))
+            return L("Uji coba Pro aktif sampai %@. Batalkan kapan saja.", Self.dayMonth(until))
         }
         return L("Paket Gratis: %lld dompet uang, %lld budget, %lld kategori pengeluaran.",
                  FreeLimits.moneyWallets, FreeLimits.budgets, FreeLimits.expenseCategories)
@@ -161,7 +161,7 @@ struct SetupWelcomeView: View {
                     CountUp(target: 7, duration: 1.2, delay: 0)
                         .font(.app(88, weight: .ultraLight)).tracking(-3)
                         .foregroundStyle(Color(hex: "E3B34F")).monospacedDigit()
-                    Text("hari Plus gratis").font(.app(15)).foregroundStyle(.white)
+                    Text("hari Pro gratis").font(.app(15)).foregroundStyle(.white)
                 }
             }
             .frame(width: 200, height: 200)

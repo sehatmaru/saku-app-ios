@@ -576,7 +576,7 @@ struct DraftQueueView: View {
                 optionChips(d)
                 if aiOn && aiOut && d.reader != .ai {
                     Button { plusReason = .aiHelp } label: {
-                        Text(L("Coba Sakuu Plus untuk AI tanpa batas")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
+                        Text(L("Coba Sakuu Pro untuk AI tanpa batas")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
                             .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     }
                 }

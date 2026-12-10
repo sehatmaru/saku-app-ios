@@ -248,8 +248,8 @@ struct ProfileView: View {
             HStack(spacing: 12) {
                 if let bars = plus.entitlement.bars() { planRing(bars, daysLeft: daysLeft) }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(trial ? L("Sisa %lld hari", daysLeft) : L("Sakuu Plus aktif")).font(.app(16, weight: .semibold))
-                    Text(trial ? L("Uji coba Plus s.d. %@", shortUntil) : L("s.d. %@", longUntil))
+                    Text(trial ? L("Sisa %lld hari", daysLeft) : L("Sakuu Pro aktif")).font(.app(16, weight: .semibold))
+                    Text(trial ? L("Uji coba Pro s.d. %@", shortUntil) : L("s.d. %@", longUntil))
                         .font(.app(13)).foregroundStyle(Color(light: 0xE3F4EC, dark: 0xE3F4EC))
                         .minimumScaleFactor(0.8)
                 }
@@ -291,14 +291,14 @@ struct ProfileView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 8) {
                 Image(systemName: "crown.fill").font(.system(size: 18)).foregroundStyle(Color.appInvestment)
-                Text(L("Coba Sakuu Plus")).font(.app(18, weight: .semibold))
+                Text(L("Coba Sakuu Pro")).font(.app(18, weight: .semibold))
             }
             VStack(alignment: .leading, spacing: 8) {
                 benefit(L("Semua fitur terbuka"))
                 benefit(L("Bantuan AI tanpa batas"))
                 benefit(L("Ekspor dan laporan lengkap"))
             }
-            PrimaryButton(title: L("Coba Sakuu Plus")) { showsPlusPage = true }
+            PrimaryButton(title: L("Coba Sakuu Pro")) { showsPlusPage = true }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -753,7 +753,7 @@ struct ProfileEditView: View {
     private var plusBadge: some View {
         HStack(spacing: 4) {
             Image(systemName: "crown.fill").font(.system(size: 12))
-            Text(verbatim: "Plus").font(.app(12, weight: .semibold))
+            Text(verbatim: "Pro").font(.app(12, weight: .semibold))
         }
         .foregroundStyle(Color.appInvestment)
         .frame(height: 22).padding(.horizontal, 9)

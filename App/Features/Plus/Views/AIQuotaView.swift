@@ -48,7 +48,7 @@ struct AIQuotaView: View {
                 Divider().overlay(Color.appDivider).padding(.top, 22).padding(.bottom, 14)
                 Text("Asal jatah").font(.app(15, weight: .semibold))
                 VStack(spacing: 0) {
-                    row(icon: plus.isPlus ? "crown" : "gift", title: plus.isPlus ? L("Sakuu Plus") : L("Gratis bulanan"),
+                    row(icon: plus.isPlus ? "crown" : "gift", title: plus.isPlus ? L("Sakuu Pro") : L("Gratis bulanan"),
                         sub: L("Setiap tanggal 1"), value: "+\(quota.base)")
                     row(icon: "person.2", title: L("Dari teman"), sub: L("1 teman bergabung · berlaku sampai 31 Okt"), value: "+\(quota.fromFriends)")
                 }
@@ -63,7 +63,7 @@ struct AIQuotaView: View {
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
 
                 if !plus.isPlus {
-                    PrimaryButton(title: L("Tambah dengan Plus")) { paywall = .general }.padding(.top, 28)
+                    PrimaryButton(title: L("Tambah dengan Pro")) { paywall = .general }.padding(.top, 28)
                     Button { showsReferral = true } label: {
                         Text("Ajak teman, dapat +5").font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
                             .frame(maxWidth: .infinity).frame(height: 44)

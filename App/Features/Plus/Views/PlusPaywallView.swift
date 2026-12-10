@@ -29,16 +29,16 @@ enum PlusReason: Identifiable, Equatable {
 
     var message: String {
         switch self {
-        case .moneyWallets: L("Dengan Plus, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.")
-        case .investmentWallets: L("Plus membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.")
-        case .categories: L("Dengan Plus, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.")
-        case .budgets: L("Dengan Plus, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
-        case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Plus untuk membuat lebih banyak.")
+        case .moneyWallets: L("Dengan Pro, tambah dompet sebanyak yang kamu perlukan. Atau arsipkan yang jarang dipakai.")
+        case .investmentWallets: L("Pro membuka Dompet Investasi tanpa batas, semua masuk ke Total kekayaan.")
+        case .categories: L("Dengan Pro, buat kategori sesuai caramu. Atau sembunyikan yang tidak terpakai.")
+        case .budgets: L("Dengan Pro, atur budget untuk setiap kategori. Atau ubah budget yang ada.")
+        case .workspaces: L("Kamu sudah memiliki 1 Workspace. Berlangganan Pro untuk membuat lebih banyak.")
         case .notifications: L("Notifikasi BCA, GoPay, dan lainnya langsung jadi draf. Kamu tinggal periksa dan simpan.")
         case .receiptPhoto: L("Ambil foto struk atau screenshot, Sakuu mengisi jumlah, toko, dan tanggalnya.")
-        case .pdfReport: L("Dengan Plus, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
-        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Plus, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
-        case .general: L("Sakuu Plus membuka semua batas dan mencatat otomatis dari bank dan struk.")
+        case .pdfReport: L("Dengan Pro, laporan PDF memuat analisis dan saran untuk periodemu, siap dibagikan.")
+        case .aiHelp: L("Jatah bantuan AI gratis bulan ini habis. Dengan Pro, Sakuu terus membantu membaca kalimat dan gambar yang sulit.")
+        case .general: L("Sakuu Pro membuka semua batas dan mencatat otomatis dari bank dan struk.")
         }
     }
 
@@ -127,7 +127,7 @@ struct PlusPaywallView: View {
     private var sheetBody: some View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Sakuu Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                Text("Sakuu Pro").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
                 Text(reason.title).font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(reason.message).font(.app(15)).foregroundStyle(Color.appTextSecondary)
@@ -208,8 +208,8 @@ struct PlusPaywallView: View {
     }
 
     private var pageTitle: AttributedString {
-        let name = "Sakuu Plus"
-        var text = AttributedString(L("Coba Sakuu Plus"))
+        let name = "Sakuu Pro"
+        var text = AttributedString(L("Coba Sakuu Pro"))
         if let range = text.range(of: name) { text[range].foregroundColor = Color.appPrimary }
         return text
     }
@@ -223,15 +223,14 @@ struct PlusPaywallView: View {
                 }
                 .stEnter(0)
 
-                PaywallHero(compact: false, tall: true).stEnter(1)
-
                 VStack(alignment: .leading, spacing: 0) {
                     planSwitch
                     priceBlock.padding(.top, 20)
                 }
-                .stEnter(2)
+                .stEnter(1)
 
-                featureLists
+                PlanComparisonTable(reason: reason).stEnter(2)
+
                 legalBlock
 
             }
@@ -291,9 +290,9 @@ struct PlusPaywallView: View {
             switch await purchases.purchase(yearly ? .yearly : .monthly) {
             case .success: withAnimation(.easeOut(duration: 0.3)) { purchased = true }
             case .cancelled: break
-            case .pending: purchaseError = L("Pembelian menunggu persetujuan. Plus terbuka begitu disetujui.")
+            case .pending: purchaseError = L("Pembelian menunggu persetujuan. Pro terbuka begitu disetujui.")
             case .failed: purchaseError = purchases.productsFailed
-                ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
             }
         }
@@ -304,7 +303,7 @@ struct PlusPaywallView: View {
         Task {
             defer { restoring = false }
             if await purchases.restore() { withAnimation(.easeOut(duration: 0.3)) { purchased = true } }
-            else { purchaseError = L("Tidak ada langganan Sakuu Plus di Apple ID ini.") }
+            else { purchaseError = L("Tidak ada langganan Sakuu Pro di Apple ID ini.") }
         }
     }
 
@@ -316,7 +315,7 @@ struct PlusPaywallView: View {
             withAnimation(.easeOut(duration: 0.3)) { purchased = true }
         } catch {
             purchaseError = "\(error)".contains("test_plus_off")
-                ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
                 : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
         }
     }
@@ -489,10 +488,10 @@ private struct PlusSuccessView: View {
             ScrollView {
                 VStack(spacing: 0) {
                     celebration(t).frame(width: 104, height: 104).padding(.top, 70)
-                    Text("Sakuu Plus").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                    Text("Sakuu Pro").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimary)
                         .padding(.horizontal, 12).padding(.vertical, 4).background(Color.appPrimary.opacity(0.12), in: Capsule())
                         .fx(Mo.rise(t, 900, 480)).padding(.top, 22)
-                    Text("Selamat datang di Sakuu Plus").font(.app(30, weight: .bold)).tracking(-0.4).multilineTextAlignment(.center)
+                    Text("Selamat datang di Sakuu Pro").font(.app(30, weight: .bold)).tracking(-0.4).multilineTextAlignment(.center)
                         .foregroundStyle(Color.appText).fx(Mo.rise(t, 1000, 480)).padding(.top, 14)
                     Text("Pilihan yang cerdas untuk keuanganmu. Semua sudah terbuka di setiap perangkat akunmu.")
                         .font(.app(15)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
@@ -582,8 +581,6 @@ private extension Color {
 /// also advances by itself every 4.8 s.
 private struct PaywallHero: View {
     let compact: Bool
-    /// The page has room for a taller scene.
-    var tall = false
 
     private static let sceneCount = 7
     private static let duration = 4.8
@@ -593,8 +590,8 @@ private struct PaywallHero: View {
     /// Changes when the user moves the hero, so the 4.8 s timer starts over.
     @State private var restart = 0
 
-    private var height: CGFloat { compact ? 116 : (tall ? 196 : 164) }
-    private var scale: CGFloat { compact ? 0.62 : (tall ? 1.05 : 0.9) }
+    private var height: CGFloat { compact ? 116 : 164 }
+    private var scale: CGFloat { compact ? 0.62 : 0.9 }
 
     private var captions: [String] { [
         L("Notifikasi bank jadi draf, tinggal simpan"), L("Foto struk dibaca otomatis"),
@@ -902,7 +899,7 @@ private struct PaywallHero: View {
         return ZStack(alignment: .topLeading) {
             HStack {
                 ZStack(alignment: .leading) {
-                    Text("Sakuu Plus").font(.app(12, weight: .semibold)).foregroundStyle(.white)
+                    Text("Sakuu Pro").font(.app(12, weight: .semibold)).foregroundStyle(.white)
                         .padding(.horizontal, 10).frame(height: 24).background(Color.appPrimary, in: Capsule()).opacity(out)
                     Text("Sakuu Gratis").font(.app(12, weight: .semibold)).foregroundStyle(Color.appText)
                         .padding(.horizontal, 10).frame(height: 24).background(Color.paywallSurface, in: Capsule()).fx(inn)
@@ -940,7 +937,7 @@ private struct PaywallHero: View {
             card {
                 HStack(spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Sakuu Plus · Tahunan").font(.app(15)).foregroundStyle(Color.appText)
+                        Text("Sakuu Pro · Tahunan").font(.app(15)).foregroundStyle(Color.appText)
                         ZStack(alignment: .leading) {
                             Text("Diperpanjang 15 Okt").font(.app(12)).foregroundStyle(Color.appTextSecondary).opacity(out)
                             Text("Dibatalkan · tanpa biaya").font(.app(12)).foregroundStyle(Color.appText).fx(inn)

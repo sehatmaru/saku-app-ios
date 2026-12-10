@@ -267,10 +267,10 @@ struct SetupOnboardingView: View {
             switch await purchases.purchase(.yearly) {
             case .success: finish(joiningPlus: true)
             case .cancelled: break
-            case .pending: plusError = L("Pembelian menunggu persetujuan. Plus terbuka begitu disetujui.")
+            case .pending: plusError = L("Pembelian menunggu persetujuan. Pro terbuka begitu disetujui.")
             case .failed:
                 plusError = purchases.productsFailed
-                    ? L("Sakuu Plus belum bisa dibeli. Kami kabari saat sudah dibuka.")
+                    ? L("Sakuu Pro belum bisa dibeli. Kami kabari saat sudah dibuka.")
                     : L("Pembelian belum berhasil. Kamu belum ditagih apa pun. Coba lagi sebentar lagi.")
             }
         }

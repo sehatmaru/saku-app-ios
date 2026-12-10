@@ -24,7 +24,7 @@ enum AccountDeletion {
             case .otherApp: return L("Pindah ke aplikasi lain")
             case .features: return L("Fiturnya kurang sesuai")
             case .privacy: return L("Khawatir privasi data")
-            case .price: return L("Terlalu mahal (Sakuu Plus)")
+            case .price: return L("Terlalu mahal (Sakuu Pro)")
             case .other: return L("Lainnya")
             }
         }

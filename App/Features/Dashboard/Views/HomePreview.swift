@@ -14,9 +14,9 @@ final class HomePreview: ObservableObject {
             switch self {
             case .overdue: "Tagihan kartu lewat tempo"
             case .overdueMany: "Tagihan kartu, 2 kartu"
-            case .grace: "Plus: pembayaran gagal"
-            case .trial2: "Plus: trial 2 hari lagi"
-            case .trial1: "Plus: trial besok"
+            case .grace: "Pro: pembayaran gagal"
+            case .trial2: "Pro: trial 2 hari lagi"
+            case .trial1: "Pro: trial besok"
             case .guest: "Simpan akun tamu"
             case .guestClosed: "Catatan kartu tamu ditutup"
             case .noWallet: "Tambah dompet pertama"

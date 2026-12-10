@@ -106,7 +106,7 @@ struct DeleteAccountView: View {
             Image(systemName: "creditcard").font(.system(size: 18)).foregroundStyle(Color.appTextSecondary).padding(.top, 1)
             VStack(alignment: .leading, spacing: 3) {
                 Text("Langgananmu tidak ikut berhenti").font(.app(14, weight: .semibold))
-                Text("Langganan Sakuu Plus di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.")
+                Text("Langganan Sakuu Pro di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.")
                     .font(.app(13)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
                 Button {
                     if let url = URL(string: "https://apps.apple.com/account/subscriptions") { openURL(url) }

@@ -37,7 +37,7 @@ struct ReadImageIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         SakuShortcut.screenshot.noteRun()
         guard PlusStore.cachedIsPlus else {
-            return .result(dialog: await stop("Baca gambar butuh Sakuu Plus", "Draf yang sudah ada tetap bisa diperiksa dan disimpan."))
+            return .result(dialog: await stop("Baca gambar butuh Sakuu Pro", "Draf yang sudah ada tetap bisa diperiksa dan disimpan."))
         }
         guard SmartTrackerConsent.isGranted else {
             return .result(dialog: await stop("Smart Tracker belum disetujui", "Buka Sakuu dan setujui Smart Tracker supaya gambar bisa dibaca."))
@@ -83,7 +83,7 @@ struct RecordFromNotificationIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         SakuShortcut.notification.noteRun()
         // Recording from notifications is a Saku Plus feature; drafts already queued stay (US6, TC 17).
-        guard PlusStore.cachedIsPlus else { return .result(dialog: "Fitur ini butuh Sakuu Plus. Draf yang sudah ada tetap bisa diperiksa dan disimpan.") }
+        guard PlusStore.cachedIsPlus else { return .result(dialog: "Fitur ini butuh Sakuu Pro. Draf yang sudah ada tetap bisa diperiksa dan disimpan.") }
         NotificationFilter.remember(title: notificationTitle)
         guard NotificationFilter.allows(title: notificationTitle, subtitle: subtitle) else {
             return .result(dialog: "Notifikasi diabaikan sesuai pengaturan Notifikasi aplikasi.")

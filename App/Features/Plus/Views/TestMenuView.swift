@@ -36,14 +36,14 @@ struct TestMenuView: View {
                         .frame(maxWidth: .infinity, alignment: .leading).frame(minHeight: 44)
                 }
                 .buttonStyle(RowPressStyle())
-                item("Layar sambutan setup (Plus jika paket aktif Plus)", selected: false) {
+                item("Layar sambutan setup (Pro jika paket aktif Pro)", selected: false) {
                     authViewModel.welcome = SetupWelcome(
                         name: "Rina", wallets: 3, categories: 11, paydayDay: 25, budgetTotal: 0, joinedPlus: plus.isPlus,
                         plusUntil: plus.isPlus ? plus.entitlement.until : nil,
                         walletNames: ["BNC", "BCA Visa", "Tunai"], expenseCategories: 7, incomeCategories: 4)
                 }
 
-                header("Sakuu Plus")
+                header("Sakuu Pro")
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach([("free", "Gratis"), ("trial", "Trial"), ("active", "Aktif"), ("monthly", "Bulanan"), ("grace", "Tenggang"), ("ended", "Berakhir")], id: \.0) { key, title in

@@ -65,7 +65,7 @@ final class ShareViewController: UIViewController {
         }
         // say what happened on screen too: the notification only shows when the app has permission
         let message: String
-        if needsPlus && added == 0 { message = "Membaca gambar butuh Sakuu Plus. Teks tetap bisa dibagikan ke Sakuu." }
+        if needsPlus && added == 0 { message = "Membaca gambar butuh Sakuu Pro. Teks tetap bisa dibagikan ke Sakuu." }
         else if imagesSeen > 0 && added == 0 { message = "Tidak ada tulisan yang terbaca di gambarnya, jadi belum ada yang masuk ke Konfirmasi transaksi." }
         else if added == 0 { message = "Tidak ada yang bisa dikirim ke Sakuu." }
         else { message = "Masuk ke Konfirmasi transaksi. Ketuk untuk memeriksa drafnya." }
@@ -74,7 +74,7 @@ final class ShareViewController: UIViewController {
         if added > 0 {
             await announce(title: "Terkirim ke Sakuu, cek sekarang!", body: "Ketuk untuk membaca dan memeriksa drafnya.", route: "drafts")
         } else if needsPlus {
-            await announce(title: "Baca gambar butuh Sakuu Plus", body: "Teks tetap bisa dibagikan ke Sakuu.", route: nil)
+            await announce(title: "Baca gambar butuh Sakuu Pro", body: "Teks tetap bisa dibagikan ke Sakuu.", route: nil)
         }
         if added == 0 { try? await Task.sleep(for: .seconds(3)) }
         extensionContext?.completeRequest(returningItems: nil)

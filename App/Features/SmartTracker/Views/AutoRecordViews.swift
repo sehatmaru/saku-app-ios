@@ -428,7 +428,7 @@ struct AutoRecordView: View {
 
     /// Reading pictures and notifications is Saku Plus; saying so here saves a failed first try.
     private var plusNote: some View {
-        ListLine(icon: "info.circle", title: L("Catat otomatis butuh Sakuu Plus"), divider: false) {
+        ListLine(icon: "info.circle", title: L("Catat otomatis butuh Sakuu Pro"), divider: false) {
             Button { plusReason = .aiHelp } label: {
                 Text(L("Lihat")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimaryText).frame(minWidth: 44, minHeight: 44)
             }
