@@ -8,7 +8,7 @@ struct ReferralView: View {
     @State private var summary: ReferralSummary?
     @State private var failed = false
     @State private var copied = false
-    @State private var entersCode = false
+    @State private var showsHow = false
 
     private var shareText: String {
         guard let summary else { return "" }
@@ -38,7 +38,7 @@ struct ReferralView: View {
         .background(Color.appBackground)
         .hidesSmartButton()
         .task { await load() }
-        .sheet(isPresented: $entersCode) { ReferralRedeemSheet { Task { await load() } } }
+        .sheet(isPresented: $showsHow) { ReferralHowSheet() }
     }
 
     @ViewBuilder
@@ -83,19 +83,9 @@ struct ReferralView: View {
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Color.appBorder, lineWidth: 1))
         .padding(.top, 16).stEnter(2)
 
-        // an account that skipped the code at sign-up (or signed up before this existed) may still enter one
-        if summary.canRedeem {
-            Button { entersCode = true } label: { linkRow(L("Punya kode dari teman?"), trailing: "") }
-                .buttonStyle(.plain).padding(.top, 14)
-        }
-
         if !plus.isPlus {
-            NavigationLink(destination: ReferralHistoryView(summary: summary).detailPage()) {
-                linkRow(L("Riwayat ajakan"), trailing: summary.friends.isEmpty ? "" : "\(summary.friends.count)")
-            }
-            .buttonStyle(.plain).padding(.top, 14)
-            NavigationLink(destination: ReferralHowView(shareText: shareText).detailPage()) { linkRow(L("Cara kerjanya"), trailing: "") }
-                .buttonStyle(.plain)
+            Button { showsHow = true } label: { linkRow(L("Cara kerjanya"), trailing: "") }
+                .buttonStyle(.plain).padding(.top, 14)
         }
 
         ShareLink(item: shareText) {
@@ -133,58 +123,9 @@ struct ReferralView: View {
     }
 }
 
-/// Riwayat ajakan: per month, friends with their status. A friend's name shows only when they allow it.
-struct ReferralHistoryView: View {
-    let summary: ReferralSummary
-
-    private var months: [String] {
-        var seen: [String] = []
-        for friend in summary.friends where !seen.contains(friend.month) { seen.append(friend.month) }
-        return seen
-    }
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Riwayat ajakan").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
-                if summary.friends.isEmpty {
-                    Text("Belum ada teman yang memakai kodemu.").font(.app(15)).foregroundStyle(Color.appTextSecondary).padding(.top, 20)
-                }
-                ForEach(months, id: \.self) { month in
-                    Text(month).font(.app(13, weight: .semibold)).foregroundStyle(Color.appTextSecondary).padding(.top, 24).padding(.bottom, 4)
-                    ForEach(summary.friends.filter { $0.month == month }) { friend in
-                        HStack(spacing: 14) {
-                            Text(String(friend.name.prefix(1))).font(.app(15, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
-                                .frame(width: 36, height: 36).background(Color.stChip, in: Circle())
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(friend.name).font(.app(15)).foregroundStyle(friend.name == L("Teman") ? Color.appTextSecondary : Color.appText).lineLimit(1)
-                                Text(friend.joined.map { L("Berhasil · %@", $0) } ?? L("Menunggu transaksi pertama"))
-                                    .font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                            }
-                            Spacer(minLength: 8)
-                            if friend.joined != nil {
-                                if friend.counts {
-                                    Text(verbatim: "+10").font(.app(15)).monospacedDigit().foregroundStyle(Color.appPrimary)
-                                } else {
-                                    Text("Di atas batas").font(.app(12)).foregroundStyle(Color.appTextTertiary)
-                                }
-                            }
-                        }
-                        .padding(.vertical, 8)
-                    }
-                }
-            }
-            .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
-        }
-        .scrollIndicators(.hidden)
-        .background(Color.appBackground)
-        .hidesSmartButton()
-    }
-}
-
-/// Cara kerjanya (design 8c): three numbered steps, then the rules.
-struct ReferralHowView: View {
-    let shareText: String
+/// Cara kerjanya: three numbered steps, then the rules, in a sheet with one button.
+struct ReferralHowSheet: View {
+    @Environment(\.dismiss) private var dismiss
 
     private var steps: [(String, String)] { [
         (L("Bagikan kodemu"), L("Kirim kode atau tautan lewat WhatsApp, pesan, atau aplikasi apa saja.")),
@@ -199,96 +140,36 @@ struct ReferralHowView: View {
     ] }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Cara kerjanya").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
-                VStack(alignment: .leading, spacing: 0) {
-                    ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
-                        HStack(alignment: .top, spacing: 16) {
-                            Text("\(i + 1)").font(.app(30, weight: .ultraLight)).monospacedDigit().frame(width: 28)
-                                .foregroundStyle(i == steps.count - 1 ? Color.appPrimary : Color.appText)
-                            VStack(alignment: .leading, spacing: 3) {
-                                Text(step.0).font(.app(16, weight: .semibold))
-                                Text(step.1).font(.app(14)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
-                            }
-                            .padding(.bottom, 22)
-                        }
-                        .stEnter(i)
-                    }
-                }
-                .padding(.top, 20)
-                Divider().overlay(Color.appDivider).padding(.top, 4).padding(.bottom, 14)
-                Text("Ketentuan").font(.app(15, weight: .semibold))
-                ForEach(rules, id: \.0) { rule in
-                    HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: rule.0).font(.system(size: 16)).foregroundStyle(Color.appTextSecondary).frame(width: 24).padding(.top, 2)
-                        Text(rule.1).font(.app(14)).foregroundStyle(Color.appBody).fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(.vertical, 8)
-                }
-                ShareLink(item: shareText) {
-                    Label(L("Bagikan kode"), systemImage: "square.and.arrow.up")
-                        .font(.app(17, weight: .semibold)).foregroundStyle(.white)
-                        .frame(maxWidth: .infinity).frame(height: 54).background(Color.appPrimary, in: Capsule())
-                }
-                .padding(.top, 24)
-            }
-            .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
-        }
-        .scrollIndicators(.hidden)
-        .background(Color.appBackground)
-        .hidesSmartButton()
-    }
-}
-
-/// "Punya kode dari teman?" from Ajak teman: for an account that did not enter a code at sign-up.
-struct ReferralRedeemSheet: View {
-    let onDone: () -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var code = ""
-    @State private var message: String?
-    @State private var isChecking = false
-
-    var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Color.clear.frame(height: 24)
-            VStack(alignment: .leading, spacing: 14) {
-                Text("Punya kode dari teman?").font(.app(22, weight: .bold)).tracking(-0.3)
-                Text("Kode hanya bisa dipakai sekali, oleh akun baru yang belum mencatat transaksi.")
-                    .font(.app(14)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
-                TextField("", text: $code, prompt: Text("Kode").foregroundStyle(Color.appTextTertiary))
-                    .font(.app(22, weight: .medium)).tracking(3)
-                    .textInputAutocapitalization(.characters).autocorrectionDisabled()
-                    .padding(.horizontal, 14).frame(height: 52)
-                    .background(Color.appFill, in: RoundedRectangle(cornerRadius: 14))
-                    .onChange(of: code) { _, value in
-                        let cleaned = String(value.uppercased().filter { $0.isLetter || $0.isNumber }.prefix(6))
-                        if cleaned != value { code = cleaned }
-                        message = nil
+            Text("Cara kerjanya").font(.app(22, weight: .bold)).tracking(-0.3).foregroundStyle(Color.appText)
+            VStack(alignment: .leading, spacing: 0) {
+                ForEach(Array(steps.enumerated()), id: \.offset) { i, step in
+                    HStack(alignment: .top, spacing: 16) {
+                        Text("\(i + 1)").font(.app(30, weight: .ultraLight)).monospacedDigit().frame(width: 28)
+                            .foregroundStyle(i == steps.count - 1 ? Color.appPrimary : Color.appText)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(step.0).font(.app(16, weight: .semibold))
+                            Text(step.1).font(.app(14)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
+                        }
+                        .padding(.bottom, 22)
                     }
-                if let message { Text(message).font(.app(13)).foregroundStyle(Color.appError).fixedSize(horizontal: false, vertical: true) }
+                }
             }
-            .padding(.horizontal, 24).padding(.top, 18).padding(.bottom, 24)
+            .padding(.top, 20)
+            Divider().overlay(Color.appDivider).padding(.top, 4).padding(.bottom, 14)
+            Text("Ketentuan").font(.app(15, weight: .semibold))
+            ForEach(rules, id: \.0) { rule in
+                HStack(alignment: .top, spacing: 14) {
+                    Image(systemName: rule.0).font(.system(size: 16)).foregroundStyle(Color.appTextSecondary).frame(width: 24).padding(.top, 2)
+                    Text(rule.1).font(.app(14)).foregroundStyle(Color.appBody).fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.vertical, 8)
+            }
         }
+        .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
         .filterSheet {
-            PrimaryButton(title: L("Pakai kode"), isLoading: isChecking, isEnabled: code.count == 6) { redeem() }
-        }
-
-        .background(Color.appBackground)
-    }
-
-    private func redeem() {
-        guard !isChecking else { return }
-        isChecking = true
-        Task {
-            defer { isChecking = false }
-            do {
-                try await SupabaseSDK.redeemReferralCode(code)
-                onDone()
-                dismiss()
-            } catch {
-                message = ReferralFailure.message(for: error)
-            }
+            SmartSheetFooter(primary: L("Tutup"), onPrimary: { dismiss() })
         }
     }
 }
