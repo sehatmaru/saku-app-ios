@@ -13,8 +13,16 @@ struct SetupDraft: Codable, Equatable {
     /// The code was already redeemed on the server; it can only be used once, so it must survive a restart.
     var referralAccepted = false
     var referralChecked: String?
-    var budgets: [String: Double] = [:]
-    var trackerOn = false
+    /// Nil for a draft saved before the Budget and Cara mencatat steps were removed (old steps 5 to 8 were
+    /// Budget, Cara mencatat, Gajian, Saku Plus; now 5 is Gajian and 6 Saku Plus).
+    var version: Int?
+
+    static let currentVersion = 2
+
+    var currentStep: Int {
+        guard version == nil, step > 4 else { return step }
+        return step >= 8 ? 6 : 5
+    }
 }
 
 enum SetupDraftStore {

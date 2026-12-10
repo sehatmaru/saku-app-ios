@@ -120,7 +120,7 @@ struct SetupWelcomeView: View {
         if let until = welcome.plusUntil, isPlus {
             return L("Uji coba Sakuu Pro aktif sampai %@. Batalkan kapan saja.", Self.dayMonth(until))
         }
-        return L("Paket Gratis: %lld dompet uang, %lld budget, %lld kategori pengeluaran.",
+        return L("Sakuu Gratis: %lld dompet uang, %lld budget, %lld kategori pengeluaran.",
                  FreeLimits.moneyWallets, FreeLimits.budgets, FreeLimits.expenseCategories)
     }
 

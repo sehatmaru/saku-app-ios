@@ -1,7 +1,6 @@
 import SwiftUI
 
-/// Setup for every new user: name, wallets, rough starting balances, categories, a first budget, how to record
-/// (Smart Tracker and notifications), payday and, for real accounts, the Saku Plus trial offer (Enhancement 2).
+/// Setup for every new user: name, wallets, rough starting balances, categories, payday and, for real accounts, the Saku Plus trial offer (Enhancement 2).
 /// Guests run it before their account exists (`onBack` returns to sign-in) and skip the Plus offer; Google/Apple
 /// users run it right after signing up, with the name prefilled.
 struct SetupOnboardingView: View {
@@ -23,8 +22,8 @@ struct SetupOnboardingView: View {
     @State private var payday: Int?
     /// Tiles rise in one after another when step 4 opens.
     @State private var categoriesEntered = false
-    /// Picked wallet ids, oldest first; the last three sit on top of the pocket.
-    @State private var picked: [String] = []
+    /// Picked wallet ids, oldest first; the last three sit on top of the pocket. Every wallet offered starts on.
+    @State private var picked: [String] = GuestWallet.all.map(\.id)
     @State private var amounts: [String: Double] = [:]
     @State private var focusedCard: String?
     @FocusState private var isNameFocused: Bool
@@ -36,11 +35,6 @@ struct SetupOnboardingView: View {
     @State private var isTestingCode = false
     @State private var referralMessage: String?
     @State private var isCheckingCode = false
-    /// Monthly budget per expense category, by key (step 5).
-    @State private var budgets: [String: Double] = [:]
-    @State private var focusedBudget: String?
-    @State private var trackerOn = false
-    @State private var notification: SetupNotificationState = .idle
     @State private var joinsPlus = false
     @State private var phase: Phase = .steps
     @State private var buyingPlus = false
@@ -52,7 +46,7 @@ struct SetupOnboardingView: View {
     private var draft: SetupDraft {
         SetupDraft(step: step, name: name, selectedCategories: selectedCategories.sorted(), payday: payday, picked: picked,
                    amounts: amounts, referralCode: referralCode, referralAccepted: referralAccepted,
-                   referralChecked: referralChecked, budgets: budgets, trackerOn: trackerOn)
+                   referralChecked: referralChecked, version: SetupDraft.currentVersion)
     }
 
     /// Brings back the answers of a setup that was interrupted (app killed), once.
@@ -60,47 +54,32 @@ struct SetupOnboardingView: View {
         guard !didRestore else { return }
         didRestore = true
         guard let saved = SetupDraftStore.load(owner: draftOwner) else { return }
-        step = min(max(saved.step, 1), stepCount)
+        step = min(max(saved.currentStep, 1), stepCount)
         name = saved.name
         if !saved.selectedCategories.isEmpty { selectedCategories = Set(saved.selectedCategories) }
         payday = saved.payday
-        picked = saved.picked
-        amounts = saved.amounts
+        let offered = saved.picked.filter { id in GuestWallet.all.contains { $0.id == id } }
+        picked = offered.isEmpty ? GuestWallet.all.map(\.id) : offered
+        amounts = saved.amounts.filter { picked.contains($0.key) }
         referralCode = saved.referralCode
         referralAccepted = saved.referralAccepted
         referralChecked = saved.referralChecked
-        budgets = saved.budgets
-        trackerOn = saved.trackerOn
     }
 
     private var trimmedName: String { name.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var pickedWallets: [GuestWallet] { picked.compactMap { id in GuestWallet.all.first { $0.id == id } } }
-    /// Credit cards start at 0, so Saldo only lists the other wallets.
-    private var balanceWallets: [GuestWallet] { pickedWallets.filter { $0.type != .credit } }
+    private var balanceWallets: [GuestWallet] { pickedWallets }
     private var total: Double { balanceWallets.reduce(0) { $0 + (amounts[$1.id] ?? 0) } }
-    /// What the Free plan will actually create: the first picks up to its limits (5 money wallets, 1 investment).
-    private var createdWallets: [GuestWallet] {
-        var money = 0, investments = 0
-        return pickedWallets.filter { w in
-            if w.type == .investment { investments += 1; return investments <= FreeLimits.investmentWallets }
-            money += 1
-            return money <= FreeLimits.moneyWallets
-        }
-    }
-    private var isOverFreeLimit: Bool { createdWallets.count < pickedWallets.count }
 
     private var isGuest: Bool { onBack != nil }
-    private var stepCount: Int { isGuest ? 7 : 8 }
-    private var budgetCategories: [OnboardingCategory] { OnboardingCategory.expense.filter { selectedCategories.contains($0.key) } }
+    private var stepCount: Int { isGuest ? 5 : 6 }
 
     private var setup: OnboardingSetup {
         OnboardingSetup(
             name: trimmedName,
-            wallets: createdWallets.map { .init(name: $0.name, type: $0.type, icon: $0.iconId, balance: $0.type == .credit ? 0 : amounts[$0.id] ?? 0) },
+            wallets: pickedWallets.map { .init(name: $0.name, type: $0.type, icon: $0.iconId, balance: amounts[$0.id] ?? 0) },
             hiddenCategoryKeys: Set(OnboardingCategory.all.map(\.key)).subtracting(selectedCategories),
             paydayDay: payday,
-            budgets: budgets.filter { selectedCategories.contains($0.key) && $0.value > 0 },
-            smartTrackerConsent: trackerOn,
             joinsPlus: joinsPlus && !isGuest
         )
     }
@@ -126,9 +105,7 @@ struct SetupOnboardingView: View {
                     case 2: walletStep
                     case 3: balanceStep
                     case 4: categoryStep
-                    case 5: SetupBudgetStep(categories: budgetCategories, amounts: $budgets, focused: $focusedBudget)
-                    case 6: SetupTrackingStep(isGuest: isGuest, tracker: $trackerOn, notification: $notification)
-                    case 7: SetupPaydayStep(payday: $payday)
+                    case 5: SetupPaydayStep(payday: $payday)
                     default: SetupPlusStep()
                     }
                 }
@@ -164,7 +141,6 @@ struct SetupOnboardingView: View {
     private func move(to newStep: Int) {
         isForward = newStep > step
         isNameFocused = false
-        focusedBudget = nil
         withAnimation(.settle(0.5)) { step = newStep }
     }
 
@@ -226,19 +202,14 @@ struct SetupOnboardingView: View {
             case 4:
                 PrimaryButton(title: categoryCTA, isEnabled: categoriesValid) { move(to: 5) }
             case 5:
-                PrimaryButton(title: L("Lanjut")) { move(to: 6) }
-            case 6:
-                SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati semua"),
-                                 onPrimary: { move(to: 7) }, onSecondary: { finish() })
-            case 7:
                 if isGuest {
-                    SmartSheetFooter(primary: L("Mulai pakai Sakuu"), onPrimary: { finish() })
+                    SmartSheetFooter(primary: L("Masuk ke Sakuu"), onPrimary: { finish() })
                 } else {
-                    SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati semua"),
-                                     onPrimary: { move(to: 8) }, onSecondary: { finish() })
+                    SmartSheetFooter(primary: L("Lanjut"), secondary: L("Lewati"),
+                                     onPrimary: { move(to: 6) }, onSecondary: { finish() })
                 }
             default:
-                SmartSheetFooter(primary: L("Coba 7 hari"), isBusy: buyingPlus, secondary: L("Nanti saja"),
+                SmartSheetFooter(primary: L("Coba 7 hari"), isBusy: buyingPlus, secondary: Lx("Batal", en: "Not Now"),
                                  onPrimary: { joinPlus() }, onSecondary: { finish() })
             }
         }
@@ -429,29 +400,15 @@ struct SetupOnboardingView: View {
                     .animation(.easeInOut(duration: 0.2), value: picked.count)
                     .padding(.top, 12)
 
-                if let note = walletNote {
-                    Text(note)
-                        .font(.app(13))
-                        .foregroundStyle(Color.appTextSecondary)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, 24)
-                        .padding(.top, 6)
-                        .transition(.opacity)
-                }
+                Text("Lepas yang tidak perlu. Dompet lain bisa ditambah nanti di menu Dompet.")
+                    .font(.app(13))
+                    .foregroundStyle(Color.appTextTertiary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+                    .padding(.top, 2)
 
                 VStack(alignment: .leading, spacing: 0) {
-                    ForEach(GuestWallet.groups, id: \.name) { group in
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text(L(group.name))
-                                .font(.app(13))
-                                .tracking(0.2)
-                                .foregroundStyle(Color.appTextSecondary)
-                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-                                ForEach(group.items) { walletTile($0) }
-                            }
-                        }
-                        .padding(.top, 22)
-                    }
+                    ForEach(GuestWallet.groups, id: \.name) { walletGroup($0.name, $0.items) }
                 }
                 .padding(.horizontal, 24)
             }
@@ -460,13 +417,27 @@ struct SetupOnboardingView: View {
         .scrollIndicators(.hidden)
     }
 
-    /// One line under the count: the Free plan limit when it cuts picks off, else where to finish a card.
-    private var walletNote: String? {
-        if isOverFreeLimit {
-            return L("Paket Gratis: maksimal %lld dompet uang dan %lld Dompet Investasi, sisanya tidak dibuat.",
-                     FreeLimits.moneyWallets, FreeLimits.investmentWallets)
+    private func walletGroup(_ title: String, _ items: [GuestWallet]) -> some View {
+        let count = items.filter { picked.contains($0.id) }.count
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(L(title))
+                    .font(.app(13))
+                    .tracking(0.2)
+                    .foregroundStyle(Color.appTextSecondary)
+                Spacer()
+                Text("\(count) dari \(items.count)")
+                    .font(.app(13))
+                    .foregroundStyle(count == 0 ? Color.appError : Color.appTextSecondary)
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .animation(.easeInOut(duration: 0.2), value: count)
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
+                ForEach(items) { walletTile($0) }
+            }
         }
-        return picked.contains("credit") ? L("Lengkapi detailnya di Dompet") : nil
+        .padding(.top, 22)
     }
 
     /// The three latest picks fan out of a green pocket; the rest fade away inside it.
@@ -489,7 +460,7 @@ struct SetupOnboardingView: View {
                         Text(w.short)
                             .font(.app(10, weight: .heavy))
                             .tracking(0.5)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(w.ink)
                             .padding(10)
                     }
                     .frame(width: slot.width, height: 115)
@@ -524,10 +495,10 @@ struct SetupOnboardingView: View {
         return Button { toggle(w.id) } label: {
             VStack(alignment: .leading, spacing: 0) {
                 RoundedRectangle(cornerRadius: 3)
-                    .fill(on ? Color.white.opacity(0.35) : w.color)
+                    .fill(on ? w.ink.opacity(0.35) : w.color)
                     .frame(width: 22, height: 14)
                 Spacer(minLength: 0)
-                Text(w.type == .credit ? L(w.name) : w.name)
+                Text(w.name)
                     .font(.app(14, weight: .semibold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
@@ -535,11 +506,11 @@ struct SetupOnboardingView: View {
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .frame(height: 78)
-            .foregroundStyle(on ? Color.white : Color.appText)
+            .foregroundStyle(on ? w.ink : Color.appText)
             .background(on ? w.color : Color.appFill, in: RoundedRectangle(cornerRadius: 14))
             .overlay(alignment: .topTrailing) {
                 Circle()
-                    .fill(.white)
+                    .fill(w.ink)
                     .frame(width: 20, height: 20)
                     .overlay {
                         Image(systemName: "checkmark")
@@ -630,7 +601,7 @@ struct SetupOnboardingView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(w.name).font(.app(15, weight: .bold))
-                    Text(w.type == .cash ? "Cash" : w.type.rawValue).font(.app(12)).opacity(0.78)
+                    Text(w.type.rawValue).font(.app(12)).opacity(0.78)
                 }
                 Spacer()
                 Text("Rp" + amount.formattedAsDigits())
@@ -664,7 +635,7 @@ struct SetupOnboardingView: View {
                                 .font(.app(13, weight: .semibold))
                                 .padding(.horizontal, 12)
                                 .frame(height: 32)
-                                .background(.white.opacity(0.2), in: Capsule())
+                                .background(w.ink.opacity(0.2), in: Capsule())
                         }
                         .buttonStyle(.plain)
                     }
@@ -676,12 +647,12 @@ struct SetupOnboardingView: View {
         .padding(.horizontal, 18)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: isOpen ? 172 : 64, alignment: .top)
-        .foregroundStyle(.white)
+        .foregroundStyle(w.ink)
         .background {
             RoundedRectangle(cornerRadius: 16)
                 .fill(w.color)
                 .overlay(alignment: .topTrailing) {
-                    Circle().stroke(.white.opacity(0.12), lineWidth: 1)
+                    Circle().stroke(w.ink.opacity(0.12), lineWidth: 1)
                         .frame(width: 220, height: 220)
                         .offset(x: 50, y: -70)
                 }
@@ -869,38 +840,23 @@ extension SetupOnboardingView {
 private struct GuestWallet: Identifiable {
     let id: String
     let name: String
-    let hex: String
     let type: Account.AccountType
 
-    var color: Color { Color(hex: hex) }
-    var short: String { type == .cash ? "CASH" : type == .credit ? "KARTU" : name.uppercased() }
-    /// Empty for a card: it has no brand until its details are filled in under Dompet.
-    var iconId: String { id == "credit" ? "" : id == "shopeepay" ? WalletIcon.customIconId(text: "ShopeePay", colorName: "jingga") : id }
+    /// The brand colour the wallet has everywhere else in the app (`WalletIcon`).
+    var color: Color { WalletIcon.resolve(id)?.color ?? Color.appBrand }
+    /// Text and marks on top of the colour: dark on light brands (Jago's yellow), white on the rest.
+    var ink: Color { color.isLight ? Color(hex: "1C1C1E") : .white }
+    var short: String { name.uppercased() }
+    var iconId: String { id }
 
+    /// The five banks of the Free plan's wallet limit, all on from the start; other wallets are added later under Dompet.
     static let groups: [(name: String, items: [GuestWallet])] = [
         ("Bank", [
-            GuestWallet(id: "bca", name: "BCA", hex: "0066AE", type: .bank),
-            GuestWallet(id: "mandiri", name: "Mandiri", hex: "003D79", type: .bank),
-            GuestWallet(id: "bri", name: "BRI", hex: "00529C", type: .bank),
-            GuestWallet(id: "bni", name: "BNI", hex: "F15A23", type: .bank),
-            GuestWallet(id: "jago", name: "Jago", hex: "00A86B", type: .bank),
-        ]),
-        ("E-Wallet", [
-            GuestWallet(id: "gopay", name: "GoPay", hex: "00AA44", type: .ewallet),
-            GuestWallet(id: "ovo", name: "OVO", hex: "472B91", type: .ewallet),
-            GuestWallet(id: "dana", name: "DANA", hex: "118EEA", type: .ewallet),
-            GuestWallet(id: "shopeepay", name: "ShopeePay", hex: "EE4D2D", type: .ewallet),
-        ]),
-        ("Cash", [
-            GuestWallet(id: "cash", name: "Dompet tunai", hex: "616161", type: .cash),
-        ]),
-        ("Kartu kredit", [
-            GuestWallet(id: "credit", name: "Kartu kredit", hex: "1A1F71", type: .credit),
-        ]),
-        ("Investasi", [
-            GuestWallet(id: "bibit", name: "Bibit", hex: "00875A", type: .investment),
-            GuestWallet(id: "stockbit", name: "Stockbit", hex: "2E3A46", type: .investment),
-            GuestWallet(id: "emas", name: "Emas", hex: "946200", type: .investment),
+            GuestWallet(id: "bca", name: "BCA", type: .bank),
+            GuestWallet(id: "mandiri", name: "Mandiri", type: .bank),
+            GuestWallet(id: "bri", name: "BRI", type: .bank),
+            GuestWallet(id: "bni", name: "BNI", type: .bank),
+            GuestWallet(id: "jago", name: "Jago", type: .bank),
         ]),
     ]
 

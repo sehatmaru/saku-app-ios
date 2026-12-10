@@ -8,7 +8,7 @@ import SwiftUI
 //   preselects the saved day and shows a note that the change applies right away — the
 //   caller shows the toast.
 // - `PaydayDayPicker` / `PaydayPreview`: the day grid and what it changes, also used by
-//   step 5 of SetupOnboardingView.
+//   the payday step of SetupOnboardingView.
 
 enum PaydayContext {
     /// From the one-time card on Budget.

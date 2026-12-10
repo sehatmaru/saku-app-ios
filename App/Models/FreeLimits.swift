@@ -29,12 +29,12 @@ enum FreeLimits {
     }
 
     static func categoryMessage(_ type: CategoryType) -> String {
-        L("Paket gratis maksimal %lld kategori %@ aktif. Sembunyikan kategori yang tidak kamu pakai untuk memberi ruang. Sakuu Pro menghapus batas ini.",
+        L("Sakuu Gratis maksimal %lld kategori %@ aktif. Sembunyikan kategori yang tidak kamu pakai untuk memberi ruang. Sakuu Pro menghapus batas ini.",
           categories(type), type == .income ? L("pemasukan") : L("pengeluaran"))
     }
 
     static func budgetMessage() -> String {
-        L("Paket gratis maksimal %lld budget. Budget yang sudah ada tetap aman. Sakuu Pro menghapus batas ini.", budgets)
+        L("Sakuu Gratis maksimal %lld budget. Budget yang sudah ada tetap aman. Sakuu Pro menghapus batas ini.", budgets)
     }
 
     /// The server's refusal (`category_limit_*`, `budget_limit`) as a readable error; any other error is returned as is.
@@ -43,8 +43,8 @@ enum FreeLimits {
         if text.contains("category_limit_income") { return LimitError(message: categoryMessage(.income)) }
         if text.contains("category_limit_expense") { return LimitError(message: categoryMessage(.expense)) }
         if text.contains("budget_limit") { return LimitError(message: budgetMessage()) }
-        if text.contains("wallet_limit_investment") { return LimitError(message: L("Paket gratis maksimal %lld Dompet Investasi aktif.", investmentWallets)) }
-        if text.contains("wallet_limit_money") { return LimitError(message: L("Paket gratis maksimal %lld dompet uang aktif.", moneyWallets)) }
+        if text.contains("wallet_limit_investment") { return LimitError(message: L("Sakuu Gratis maksimal %lld Dompet Investasi aktif.", investmentWallets)) }
+        if text.contains("wallet_limit_money") { return LimitError(message: L("Sakuu Gratis maksimal %lld dompet uang aktif.", moneyWallets)) }
         return error
     }
 

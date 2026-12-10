@@ -16,7 +16,7 @@ enum AuthPresentationError: LocalizedError {
 
 /// What the guest tapped that needs an account; the sheet opens with that reason instead of the generic question (TC-01-024).
 enum GuestLinkReason: Equatable {
-    case general, joinWorkspace, createWorkspace, ai
+    case general, joinWorkspace, createWorkspace, ai, plus
 }
 
 /// The account a guest links to.
@@ -61,6 +61,8 @@ final class AuthViewModel: ObservableObject {
     /// Guest upgrade (Enhancement 3): where the "this Google account already exists" question stands.
     @Published var guestLinkStep: GuestLinkStep = .none
     @Published var guestLinkReason: GuestLinkReason = .general
+    /// Counts the "Tautkan akun" taps on the notice: Beranda moves to Profil, where the Apple and Google buttons are.
+    @Published var profileLinkRequests = 0
     /// Which account the open guest-upgrade sheet links to; the sheet's wording follows it.
     @Published private(set) var linkProvider: GuestLinkProvider = .google
     @Published var isLinking = false
@@ -278,7 +280,7 @@ final class AuthViewModel: ObservableObject {
             } else {
                 profile = try await SupabaseSDK.upsertProfile(authUserId: session.user.id, displayName: setup.name)
             }
-            let summary = try await applySetup(setup, profileId: profile.id, isGuest: true)
+            let summary = try await applySetup(setup, profileId: profile.id)
             try await fetchProfileAndSetUser(authUserId: session.user.id, email: "", displayName: setup.name)
             welcome = summary
         } catch is CancellationError {
@@ -298,7 +300,7 @@ final class AuthViewModel: ObservableObject {
         defer { isLoading = false }
         do {
             try await SupabaseSDK.updateProfile(id: profileId, displayName: setup.name)
-            let summary = try await applySetup(setup, profileId: profileId, isGuest: false)
+            let summary = try await applySetup(setup, profileId: profileId)
             currentUser?.displayName = setup.name
             OnboardingProgress.markComplete(authUserId: authUserId)
             welcome = summary
@@ -311,9 +313,9 @@ final class AuthViewModel: ObservableObject {
     }
 
     /// Wallets first (the dashboard opens with them there), then the best-effort extras:
-    /// a failed category, payday, budget, agreement or trial write is not worth blocking sign-up, all of them
+    /// a failed category, payday, agreement or trial write is not worth blocking sign-up, all of them
     /// can be done later in the app. Returns what the welcome screen shows.
-    private func applySetup(_ setup: OnboardingSetup, profileId: UUID, isGuest: Bool) async throws -> SetupWelcome {
+    private func applySetup(_ setup: OnboardingSetup, profileId: UUID) async throws -> SetupWelcome {
         let repo = SupabaseRepository.shared
         // A retry after a partial failure must not duplicate wallets.
         if try await repo.fetchAccounts(userId: profileId.uuidString).isEmpty {
@@ -333,11 +335,6 @@ final class AuthViewModel: ObservableObject {
         if let day = setup.paydayDay {
             try? await SupabaseSDK.updatePayday(day: day)
         }
-        let budgetTotal = await createBudgets(setup.budgets, userId: profileId.uuidString)
-        if setup.smartTrackerConsent {
-            try? await SupabaseSDK.recordSmartTrackerConsent(profileId: profileId)
-        }
-        if !isGuest { SmartTrackerConsent.markPromptSeen(for: profileId.uuidString) }
         var joinedPlus = false
         if setup.joinsPlus {
             if PlusStore.shared.isPlus {
@@ -353,33 +350,11 @@ final class AuthViewModel: ObservableObject {
         }
         return SetupWelcome(name: setup.name, wallets: setup.wallets.count,
                             categories: OnboardingCategory.all.count - setup.hiddenCategoryKeys.count,
-                            paydayDay: setup.paydayDay, budgetTotal: budgetTotal,
+                            paydayDay: setup.paydayDay,
                             joinedPlus: joinedPlus, plusUntil: joinedPlus ? PlusStore.shared.entitlement.until : nil,
                             walletNames: setup.wallets.map(\.name),
                             expenseCategories: OnboardingCategory.expense.filter { !setup.hiddenCategoryKeys.contains($0.key) }.count,
                             incomeCategories: OnboardingCategory.income.filter { !setup.hiddenCategoryKeys.contains($0.key) }.count)
-    }
-
-    /// One monthly budget per category that was given an amount; a retry skips the ones already saved.
-    /// Returns the total of what exists afterwards.
-    private func createBudgets(_ budgets: [String: Double], userId: String) async -> Double {
-        let amounts = budgets.filter { $0.value > 0 }
-        guard !amounts.isEmpty else { return 0 }
-        let repo = SupabaseRepository.shared
-        guard let categories = try? await repo.fetchCategories() else { return 0 }
-        let existing = Set(((try? await repo.fetchBudgets(userId: userId)) ?? []).map(\.categoryId))
-        let start = ISO8601DateFormatter().string(from: PaydayCycle.current.period(containing: Date()).start)
-        var total = 0.0
-        for key in amounts.keys.sorted() {
-            guard let amount = amounts[key], let category = categories.first(where: { $0.systemKey == key }) else { continue }
-            if existing.contains(category.id) { total += amount; continue }
-            if (try? await repo.createBudget(categoryId: category.id, name: category.name, amount: amount, periodUnit: "month",
-                                             periodInterval: 1, startDate: start, endDate: nil, userId: userId)) != nil {
-                total += amount
-            }
-        }
-        NotificationCenter.default.post(name: .dataDidChange, object: nil)
-        return total
     }
 
     // MARK: - Hapus akun
@@ -451,6 +426,13 @@ final class AuthViewModel: ObservableObject {
         guestLinkStep = .beforeLogin
     }
 
+    /// "Tautkan akun" on the notice: closes it and points the guest to the buttons at the top of Profil.
+    func openProfileForLink() {
+        guestLinkStep = .none
+        profileLinkRequests += 1
+    }
+
+    /// Legacy: the sheet used to open the Google screen straight from the notice.
     /// "Lanjut" on the notice: the sheet closes first so the Google or Apple screen has a free window to open over.
     func continueGuestLink() {
         guestLinkStep = .none

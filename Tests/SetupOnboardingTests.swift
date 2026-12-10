@@ -57,10 +57,8 @@ final class SetupOnboardingTests: XCTestCase {
     }
 
     // the setup that is applied
-    func testSetupDefaultsToNoBudgetNoAgreementNoTrial() {
+    func testSetupDefaultsToNoTrial() {
         let setup = OnboardingSetup(name: "Dina", wallets: [], hiddenCategoryKeys: [], paydayDay: nil)
-        XCTAssertTrue(setup.budgets.isEmpty)
-        XCTAssertFalse(setup.smartTrackerConsent)
         XCTAssertFalse(setup.joinsPlus)
     }
 
