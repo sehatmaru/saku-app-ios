@@ -34,7 +34,6 @@ struct DashboardView: View {
     @AppStorage(HomeBalanceSetting.key) private var homeBalanceMode = HomeBalanceMode.cash.rawValue
     @State private var showsSafeInfo = false
     /// What the single attention slot under the hero decides from.
-    @AppStorage("plusBannersClosed") private var plusBannersClosed = ""
     @AppStorage(GuestCardPolicy.countKey) private var guestDismissCount = 0
     @AppStorage(GuestCardPolicy.untilKey) private var guestHiddenUntil = 0.0
     /// Catat tagihan for an overdue card bill, from the banner or a notification.
@@ -536,13 +535,11 @@ struct DashboardView: View {
 
     // MARK: Attention
 
-    private enum Attention { case plus, guest }
+    private enum Attention { case guest }
 
-    /// One card at a time under the hero: Saku Plus or trial, or saving a guest account.
+    /// The card under the hero: saving a guest account.
     /// The card bill alert above the hero is its own thing and does not count.
     private var attention: Attention? {
-        let closed = Set(plusBannersClosed.split(separator: "|").map(String.init))
-        if PlusBanner.pick(for: plusStore.entitlement, dismissed: closed) != nil { return .plus }
         if authViewModel.welcome == nil, GuestCardPolicy.shows(
             isGuest: authViewModel.currentUser?.isGuest == true,
             transactionCount: viewModel.currentMonthTransactionCount,
@@ -553,11 +550,8 @@ struct DashboardView: View {
     }
 
     @ViewBuilder private var attentionSlot: some View {
-        if let kind = homePreview.kind, [.grace, .trial2, .trial1, .guest, .guestClosed].contains(kind) {
-            switch kind {
-            case .guest, .guestClosed: GuestSaveCard(transactionCount: 0, preview: kind)
-            default: PlusBannerView(preview: homePreview.plusBanner)
-            }
+        if let kind = homePreview.kind, [.guest, .guestClosed].contains(kind) {
+            GuestSaveCard(transactionCount: 0, preview: kind)
         } else {
             realAttention
         }
@@ -565,7 +559,6 @@ struct DashboardView: View {
 
     @ViewBuilder private var realAttention: some View {
         switch attention {
-        case .plus: PlusBannerView()
         case .guest: GuestSaveCard(transactionCount: viewModel.currentMonthTransactionCount)
         case nil: EmptyView()
         }

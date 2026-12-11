@@ -78,39 +78,12 @@ final class PlusPhaseTests: XCTestCase {
         XCTAssertEqual(Entitlement(status: .active, until: nil).phase(at: now), .active)
     }
 
-    /// A trial that ends later today is "hari ini", never "besok": the banner counts calendar days, not 24-hour blocks.
-    func testTrialEndingTonightIsToday() {
-        var calendar = Calendar.current
-        calendar.timeZone = .current
-        let morning = calendar.date(bySettingHour: 8, minute: 0, second: 0, of: now)!
-        let tonight = calendar.date(bySettingHour: 20, minute: 56, second: 0, of: morning)!
-        let tomorrowMorning = calendar.date(byAdding: .day, value: 1, to: calendar.date(bySettingHour: 7, minute: 0, second: 0, of: morning)!)!
-        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: tonight), now: morning, dismissed: [])?.kind, .trialEnding(days: 0))
-        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: tomorrowMorning), now: morning, dismissed: [])?.kind, .trialEnding(days: 1))
-    }
-
     func testDaysLeftCountsAStartedDay() {
         XCTAssertEqual(Entitlement(status: .trial, until: day(3)).daysLeft(at: now), 3)
         XCTAssertEqual(Entitlement(status: .trial, until: day(1)).daysLeft(at: now), 1)
         XCTAssertNil(Entitlement(status: .active).daysLeft(at: now))
     }
 
-    func testBannerPriorityAndDays() {
-        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .grace, until: day(5)), now: now, dismissed: [])?.kind, .grace)
-        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: day(2)), now: now, dismissed: [])?.kind, .trialEnding(days: 2))
-        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: day(1)), now: now, dismissed: [])?.kind, .trialEnding(days: 1))
-        XCTAssertNil(PlusBanner.pick(for: Entitlement(status: .trial, until: day(3)), now: now, dismissed: []), "day 4 and earlier: no banner")
-        XCTAssertNil(PlusBanner.pick(for: Entitlement(status: .active, until: day(1)), now: now, dismissed: []), "a paid plan has no trial banner")
-        XCTAssertNil(PlusBanner.pick(for: Entitlement.free, now: now, dismissed: []))
-    }
-
-    func testClosedBannerStaysClosedOnlyForTheSameSituation() {
-        let trial2 = Entitlement(status: .trial, until: day(2))
-        let key = PlusBanner.pick(for: trial2, now: now, dismissed: [])!.key
-        XCTAssertNil(PlusBanner.pick(for: trial2, now: now, dismissed: [key]))
-        let trial1 = Entitlement(status: .trial, until: day(1))
-        XCTAssertNotNil(PlusBanner.pick(for: trial1, now: now, dismissed: [key]), "the next day is a new banner")
-    }
 }
 
 final class PlusBarsTests: XCTestCase {

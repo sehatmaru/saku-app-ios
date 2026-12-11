@@ -7,16 +7,13 @@ final class HomePreview: ObservableObject {
     static let shared = HomePreview()
 
     enum Kind: String, CaseIterable, Identifiable {
-        case overdue, overdueMany, grace, trial2, trial1, guest, guestClosed, noWallet, errorBanner, errorFull
+        case overdue, overdueMany, guest, guestClosed, noWallet, errorBanner, errorFull
         var id: String { rawValue }
 
         var title: String {
             switch self {
             case .overdue: "Tagihan kartu lewat tempo"
             case .overdueMany: "Tagihan kartu, 2 kartu"
-            case .grace: "Pro: pembayaran gagal"
-            case .trial2: "Pro: trial 2 hari lagi"
-            case .trial1: "Pro: trial besok"
             case .guest: "Simpan akun tamu"
             case .guestClosed: "Catatan kartu tamu ditutup"
             case .noWallet: "Tambah dompet pertama"
@@ -46,15 +43,6 @@ final class HomePreview: ObservableObject {
         case .overdue: [Self.bill(id: "preview-1", name: "BCA Visa", amount: 2_450_000, daysOverdue: 3, color: "0060AF")]
         case .overdueMany: [Self.bill(id: "preview-1", name: "BCA Visa", amount: 2_450_000, daysOverdue: 3, color: "0060AF"),
                             Self.bill(id: "preview-2", name: "Mandiri JCB", amount: 870_000, daysOverdue: 1, color: "B8860B")]
-        default: nil
-        }
-    }
-
-    var plusBanner: PlusBanner? {
-        switch kind {
-        case .grace: PlusBanner.make(.grace, until: "3 Nov")
-        case .trial2: PlusBanner.make(.trialEnding(days: 2), until: "3 Nov")
-        case .trial1: PlusBanner.make(.trialEnding(days: 1), until: "3 Nov")
         default: nil
         }
     }
