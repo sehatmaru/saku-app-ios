@@ -1423,6 +1423,16 @@
         }
       }
     },
+    "%lld jam": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld hours"
+          }
+        }
+      }
+    },
     "%lld jt": {
       "localizations": {
         "en": {
@@ -1559,6 +1569,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld subscriptions, %@."
+          }
+        }
+      }
+    },
+    "%lld menit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min"
           }
         }
       }
@@ -5193,6 +5213,16 @@
         }
       }
     },
+    "Berakhir pukul %@ (%@ lagi). Setelah itu Sakuu Pro ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ends at %@ (%@ left). After that Sakuu Pro is billed through the App Store. Cancel anytime before."
+          }
+        }
+      }
+    },
     "Beralih": {
       "localizations": {
         "en": {
@@ -5439,6 +5469,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recurring"
+          }
+        }
+      }
+    },
+    "Besok, %@, %@ ditagih untuk 1 bulan Sakuu Pro.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tomorrow, %@, %@ is billed for 1 month of Sakuu Pro."
           }
         }
       }
@@ -22243,6 +22283,16 @@
         }
       }
     },
+    "Setelah %@, %@ per bulan ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After %@, %@ per month is billed through the App Store. Cancel anytime before."
+          }
+        }
+      }
+    },
     "Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.": {
       "localizations": {
         "en": {
@@ -26881,6 +26931,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trial ends tomorrow"
+          }
+        }
+      }
+    },
+    "Trial berakhir hari ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your trial ends today"
           }
         }
       }

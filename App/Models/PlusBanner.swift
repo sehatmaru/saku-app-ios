@@ -18,9 +18,12 @@ struct PlusBanner: Equatable {
         switch entitlement.phase(at: now) {
         case .grace: banner = make(.grace, until: until)
         case .trial:
-            switch entitlement.daysLeft(at: now) ?? 99 {
-            case 2: banner = make(.trialEnding(days: 2), until: until)
-            case 1: banner = make(.trialEnding(days: 1), until: until)
+            // calendar days, not 24-hour blocks: a trial ending tonight is "today", not "tomorrow"
+            switch calendarDaysLeft(until: entitlement.until, now: now) {
+            case 0: banner = make(.trialEnding(days: 0), until: until, plan: entitlement.plan,
+                                  clock: clockText(entitlement.until), remaining: remainingText(entitlement.until, now: now))
+            case 1: banner = make(.trialEnding(days: 1), until: until, plan: entitlement.plan)
+            case 2: banner = make(.trialEnding(days: 2), until: until, plan: entitlement.plan)
             default: banner = nil
             }
         default: banner = nil
@@ -29,9 +32,32 @@ struct PlusBanner: Equatable {
         return banner
     }
 
+    private static func calendarDaysLeft(until: Date?, now: Date) -> Int {
+        guard let until else { return 99 }
+        let calendar = Calendar.current
+        return calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: until)).day ?? 99
+    }
+
+    private static func clockText(_ date: Date?) -> String {
+        guard let date else { return "" }
+        let formatter = DateFormatter()
+        formatter.locale = AppLanguage.locale
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter.string(from: date)
+    }
+
+    /// "5 jam" or, in the last hour, "40 menit".
+    private static func remainingText(_ date: Date?, now: Date) -> String {
+        guard let date else { return "" }
+        let minutes = max(1, Int(date.timeIntervalSince(now) / 60))
+        return minutes >= 60 ? L("%lld jam", minutes / 60) : L("%lld menit", minutes)
+    }
+
     /// The banner for a situation; also used to preview it in test builds.
-    @MainActor static func make(_ kind: Kind, until: String) -> PlusBanner? {
-        let yearly = PlusPricing.price(.yearly)
+    @MainActor static func make(_ kind: Kind, until: String, plan: PlusPlan = .yearly, clock: String = "", remaining: String = "") -> PlusBanner? {
+        let price = PlusPricing.price(plan)
+        let yearly = plan == .yearly
         return switch kind {
         case .grace:
             PlusBanner(kind: .grace, key: "grace-\(until)", title: L("Pembayaran belum berhasil"),
@@ -39,13 +65,21 @@ struct PlusBanner: Equatable {
                        action: L("Perbarui pembayaran"))
         case .trialEnding(days: 2):
             PlusBanner(kind: kind, key: "trial-2-\(until)", title: L("Trial berakhir 2 hari lagi"),
-                       body: yearly.map { L("Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, $0) }
+                       body: price.map { yearly
+                               ? L("Setelah %@, %@ per tahun ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, $0)
+                               : L("Setelah %@, %@ per bulan ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until, $0) }
                            ?? L("Setelah %@, Sakuu Pro ditagih lewat App Store. Batalkan kapan saja sebelumnya.", until),
                        action: L("Lihat detail"))
         case .trialEnding(days: 1):
             PlusBanner(kind: kind, key: "trial-1-\(until)", title: L("Trial berakhir besok"),
-                       body: yearly.map { L("Besok, %@, %@ ditagih untuk 1 tahun Sakuu Pro.", until, $0) }
+                       body: price.map { yearly
+                               ? L("Besok, %@, %@ ditagih untuk 1 tahun Sakuu Pro.", until, $0)
+                               : L("Besok, %@, %@ ditagih untuk 1 bulan Sakuu Pro.", until, $0) }
                            ?? L("Besok, %@, Sakuu Pro ditagih lewat App Store.", until),
+                       action: L("Kelola di App Store"))
+        case .trialEnding(days: 0):
+            PlusBanner(kind: kind, key: "trial-0-\(until)", title: L("Trial berakhir hari ini"),
+                       body: L("Berakhir pukul %@ (%@ lagi). Setelah itu Sakuu Pro ditagih lewat App Store. Batalkan kapan saja sebelumnya.", clock, remaining),
                        action: L("Kelola di App Store"))
         case .trialEnding: nil
         }

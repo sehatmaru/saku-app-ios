@@ -78,6 +78,17 @@ final class PlusPhaseTests: XCTestCase {
         XCTAssertEqual(Entitlement(status: .active, until: nil).phase(at: now), .active)
     }
 
+    /// A trial that ends later today is "hari ini", never "besok": the banner counts calendar days, not 24-hour blocks.
+    func testTrialEndingTonightIsToday() {
+        var calendar = Calendar.current
+        calendar.timeZone = .current
+        let morning = calendar.date(bySettingHour: 8, minute: 0, second: 0, of: now)!
+        let tonight = calendar.date(bySettingHour: 20, minute: 56, second: 0, of: morning)!
+        let tomorrowMorning = calendar.date(byAdding: .day, value: 1, to: calendar.date(bySettingHour: 7, minute: 0, second: 0, of: morning)!)!
+        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: tonight), now: morning, dismissed: [])?.kind, .trialEnding(days: 0))
+        XCTAssertEqual(PlusBanner.pick(for: Entitlement(status: .trial, until: tomorrowMorning), now: morning, dismissed: [])?.kind, .trialEnding(days: 1))
+    }
+
     func testDaysLeftCountsAStartedDay() {
         XCTAssertEqual(Entitlement(status: .trial, until: day(3)).daysLeft(at: now), 3)
         XCTAssertEqual(Entitlement(status: .trial, until: day(1)).daysLeft(at: now), 1)
