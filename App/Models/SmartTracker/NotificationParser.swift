@@ -78,10 +78,13 @@ enum NotificationParser {
 
     private static func merchantName(in text: String) -> String? {
         let regex = try! NSRegularExpression(pattern: #"(?i)\b(?:ke|kepada|di|to|at|dari|from)\s+([A-Za-z0-9&' ]{2,30}?)(?=\s+(?:rp|idr|senilai|sebesar|berhasil|pada|tgl)|[.,;]|$)"#)
-        guard let m = regex.firstMatch(in: text, range: NSRange(text.startIndex..., in: text)),
-              let r = Range(m.range(at: 1), in: text) else { return nil }
-        let name = text[r].trimmingCharacters(in: .whitespaces)
-        return name.isEmpty ? nil : name
+        // a customer-service number ("Tanya Jago di 1500 746") is not a merchant: a name needs letters
+        for m in regex.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+            guard let r = Range(m.range(at: 1), in: text) else { continue }
+            let name = text[r].trimmingCharacters(in: .whitespaces)
+            if name.contains(where: \.isLetter) { return name }
+        }
+        return nil
     }
 
     private static func has(_ text: String, _ words: [String]) -> Bool { words.contains { text.contains($0) } }

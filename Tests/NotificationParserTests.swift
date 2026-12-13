@@ -21,6 +21,15 @@ final class NotificationParserTests: XCTestCase {
         XCTAssertEqual(drafts[0].accountId, "bca")
     }
 
+    func testCustomerServiceNumberIsNotTheMerchant() {
+        let drafts = NotificationParser.parse(
+            app: "Jago", title: "Jago", subtitle: "",
+            body: "Kamu telah melakukan transaksi sebesar Rp5.000 melalui GoPay. Butuh bantuan? Silakan Tanya Jago di 1500 746.", context: context)
+        XCTAssertEqual(drafts.count, 1)
+        XCTAssertEqual(drafts[0].amount, 5000)
+        XCTAssertFalse(drafts[0].title.contains("1500"))
+    }
+
     func testPaymentUsesTheAppsWallet() {
         let drafts = NotificationParser.parse(app: "GoPay", title: "Pembayaran berhasil", subtitle: "",
                                               body: "Pembayaran Rp25.000 ke Kopi Kenangan berhasil. Saldo GoPay kamu Rp1.234.567", context: context)
