@@ -85,7 +85,9 @@ struct SmartTrackerHomeOverlay: View {
 
     /// Every reading goes straight to Draf with a toast; the quick result sheet no longer opens.
     private func present(_ input: QuickInput) {
-        store.add(input.drafts)
+        // the words stay with the draft so Draf can show them and read them again with AI (a photo has no words)
+        let words = input.sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        store.add(input.drafts.map { var d = $0; if d.rawText == nil, input.source != .photo, !words.isEmpty { d.rawText = words }; return d })
         Haptics.add()
         ToastCenter.shared.show(L("%lld draf masuk ke Draf", input.drafts.count))
     }
