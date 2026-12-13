@@ -14643,12 +14643,12 @@
         }
       }
     },
-    "Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke paket Gratis. Semua datamu tetap ada.": {
+    "Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke Sakuu Gratis. Semua datamu tetap ada.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The subscription on this Apple ID is now used by another Sakuu account. This account goes back to Free. All your data is still here."
+            "value": "The subscription on this Apple ID is now used by another Sakuu account. This account goes back to Sakuu Free. All your data is still here."
           }
         }
       }

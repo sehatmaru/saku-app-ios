@@ -109,9 +109,7 @@ struct DashboardView: View {
             guard ready, authViewModel.currentUser?.isGuest == false else { return }
             Task { if await SupabaseSDK.hasUnseenPlusTransfer() { showsTransferNotice = true } }
         }
-        .confirmDialog(isPresented: $showsTransferNotice, icon: "arrow.left.arrow.right", title: L("Sakuu Pro dipindahkan"),
-                       message: L("Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke paket Gratis. Semua datamu tetap ada."),
-                       confirmTitle: nil, cancelTitle: L("Mengerti")) {}
+        .sheet(isPresented: $showsTransferNotice) { PlusTransferNoticeSheet { showsTransferNotice = false } }
         .onChange(of: showsTransferNotice) { _, shown in if !shown { Task { await SupabaseSDK.markPlusTransferSeen() } } }
         .onReceive(NotificationCenter.default.publisher(for: .openAutoRecord)) { _ in selectedTab = .profile }
         .onReceive(NotificationCenter.default.publisher(for: .openAddWallet)) { _ in

@@ -51,3 +51,29 @@ extension View {
         modifier(PlusRestoreDialog(flow: flow, done: done, say: say))
     }
 }
+
+/// Told once to the account that lost Sakuu Pro because the subscription was moved to another account.
+struct PlusTransferNoticeSheet: View {
+    let done: () -> Void
+
+    private var title: AttributedString {
+        var text = AttributedString(L("Sakuu Pro dipindahkan"))
+        if let range = text.range(of: "Sakuu Pro") { text[range].foregroundColor = Color.appPrimary }
+        return text
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Image(systemName: "crown.fill").font(.system(size: 22)).foregroundStyle(Color.appPrimary)
+                .frame(width: 48, height: 48).background(Color.stSuccessBg, in: Circle())
+            Text(title).font(.app(22, weight: .bold)).tracking(-0.3).fixedSize(horizontal: false, vertical: true)
+            Text(L("Langganan di Apple ID ini sekarang dipakai akun Sakuu lain. Akun ini kembali ke Sakuu Gratis. Semua datamu tetap ada."))
+                .font(.app(17)).lineSpacing(3).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Color.appText)
+        .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 12)
+        .filterSheet { SmartSheetFooter(primary: L("Mengerti"), onPrimary: done) }
+        .background(Color.appBackground)
+    }
+}
