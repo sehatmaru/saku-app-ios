@@ -9813,6 +9813,16 @@
         }
       }
     },
+    "Foto dan tangkapan layar dibaca di perangkat. Hanya teksnya yang dikirim, bukan gambarnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos and screenshots are read on your device. Only the text is sent, not the image."
+          }
+        }
+      }
+    },
     "Foto dihapus": {
       "localizations": {
         "en": {
@@ -24929,6 +24939,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "The notification text from the bank and e-wallet apps you choose: amount, shop name and time."
+          }
+        }
+      }
+    },
+    "Teks yang kamu catat dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat, bersama nama dompet dan kategorimu. Saldo tidak ikut.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The text you record is sent to Anthropic (the provider of the Claude AI) in the United States, with your wallet and category names. Balances are not sent."
           }
         }
       }

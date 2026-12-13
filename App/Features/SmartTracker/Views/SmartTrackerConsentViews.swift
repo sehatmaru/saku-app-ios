@@ -63,37 +63,31 @@ struct SmartTrackerConsentSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     private var promises: [(String, String)] {
-        [("globe", L("Teks yang kamu masukkan dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat.")),
+        [("globe", L("Teks yang kamu catat dikirim ke Anthropic (penyedia AI Claude) di Amerika Serikat, bersama nama dompet dan kategorimu. Saldo tidak ikut.")),
          ("clock", L("Anthropic menyimpan teks itu paling lama 30 hari untuk keamanan, tidak dipakai melatih model.")),
          ("lock", L("Nomor panjang (rekening, kartu) dan kode OTP dibuang di perangkat sebelum dikirim.")),
-         ("camera.fill", L("Hanya teks yang dikirim, bukan gambar mentah."))]
+         ("camera.fill", L("Foto dan tangkapan layar dibaca di perangkat. Hanya teksnya yang dikirim, bukan gambarnya."))]
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Image(systemName: "sparkles").font(.system(size: 28)).foregroundStyle(Color.appPrimary)
-                .frame(width: 56, height: 56).background(Color.appPrimary.opacity(0.12), in: Circle())
             Text(L("Aktifkan AI untuk Smart Tracker")).font(.app(22, weight: .bold))
                 .fixedSize(horizontal: false, vertical: true)
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 18) {
                 ForEach(Array(promises.enumerated()), id: \.offset) { _, promise in
                     HStack(alignment: .top, spacing: 14) {
-                        Image(systemName: promise.0).font(.system(size: 20)).foregroundStyle(Color.appTextSecondary)
-                            .frame(width: 24).padding(.top, 1)
+                        Image(systemName: promise.0).font(.system(size: 16)).foregroundStyle(Color.appPrimary)
+                            .frame(width: 36, height: 36).background(Color.stSuccessBg, in: Circle())
                         Text(promise.1).font(.app(16)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     }
                 }
             }
             Text(L("AI mati. Smart Tracker tetap jalan dengan aturan di perangkat."))
                 .font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
-            Link(destination: LegalLinks.privacy) {
-                Text(L("Kebijakan Privasi")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                    .frame(minHeight: 44)
-            }
         }
         .foregroundStyle(Color.appText)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 24).padding(.top, 8)
+        .padding(.horizontal, 24).padding(.top, 20).padding(.bottom, 8)
         .filterSheet {
             SmartSheetFooter(primary: L("Setuju dan aktifkan AI"), secondary: L("Nanti saja"), onPrimary: agree, onSecondary: decline)
         }
