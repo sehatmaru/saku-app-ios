@@ -32,6 +32,27 @@ struct TransactionFilter: Equatable {
         return count
     }
 
+    /// Whether a transaction passes every filter here (the text search is separate).
+    /// A category filter keeps only expenses in the chosen expense categories and income in the chosen income categories;
+    /// an uncategorized entry or another type does not pass it. Dates count whole days.
+    func matches(_ tx: Transaction, calendar: Calendar = .current) -> Bool {
+        if !transactionTypes.isEmpty, !transactionTypes.contains(tx.type) { return false }
+        if recurringOnly, !tx.isRecurring { return false }
+        if let recorderId, tx.recorderId != recorderId { return false }
+        if !expenseCategoryIds.isEmpty || !incomeCategoryIds.isEmpty {
+            guard let id = tx.categoryId else { return false }
+            switch tx.type {
+            case .expense: if !expenseCategoryIds.contains(id) { return false }
+            case .income: if !incomeCategoryIds.contains(id) { return false }
+            default: return false
+            }
+        }
+        // a date picked with a time of day (the presets use "now") must not cut off the same day's earlier entries
+        if let dateFrom, tx.date < calendar.startOfDay(for: dateFrom) { return false }
+        if let dateTo, let end = calendar.date(byAdding: .day, value: 1, to: calendar.startOfDay(for: dateTo)), tx.date >= end { return false }
+        return true
+    }
+
     mutating func reset() {
         transactionTypes = []
         expenseCategoryIds = []

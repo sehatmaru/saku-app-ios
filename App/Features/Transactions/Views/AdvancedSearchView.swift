@@ -225,6 +225,8 @@ struct AdvancedSearchView: View {
                     get: { draft.dateFrom ?? Date() },
                     set: {
                         draft.dateFrom = $0
+                        // "Sampai" may not end before "Dari"
+                        if let to = draft.dateTo, Calendar.current.startOfDay(for: to) < Calendar.current.startOfDay(for: $0) { draft.dateTo = $0 }
                         showStartPicker = false
                     }
                 )

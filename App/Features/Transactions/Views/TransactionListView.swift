@@ -408,7 +408,8 @@ struct TransactionListView: View {
                     filter.transactionTypes = []
                 }
                 ForEach([Transaction.TransactionType.income, .expense, .transfer], id: \.self) { type in
-                    FilterChip(title: typeLabel(type), isSelected: filter.transactionTypes == [type]) {
+                    // the sheet can pick several types: each picked one shows as selected, a tap leaves just that one (or none)
+                    FilterChip(title: typeLabel(type), isSelected: filter.transactionTypes.contains(type)) {
                         filter.transactionTypes = filter.transactionTypes == [type] ? [] : [type]
                     }
                 }
@@ -507,39 +508,7 @@ struct TransactionListView: View {
     private var filteredTransactions: [Transaction] {
         var result = viewModel.allTransactions.filter { !hiddenIds.contains($0.id) }
 
-        if !filter.transactionTypes.isEmpty {
-            result = result.filter { filter.transactionTypes.contains($0.type) }
-        }
-
-        if filter.recurringOnly {
-            result = result.filter(\.isRecurring)
-        }
-
-        if let recorder = filter.recorderId {
-            result = result.filter { $0.recorderId == recorder }
-        }
-
-        if !filter.expenseCategoryIds.isEmpty {
-            result = result.filter { tx in
-                guard tx.type == .expense, let catId = tx.categoryId else { return true }
-                return filter.expenseCategoryIds.contains(catId)
-            }
-        }
-
-        if !filter.incomeCategoryIds.isEmpty {
-            result = result.filter { tx in
-                guard tx.type == .income, let catId = tx.categoryId else { return true }
-                return filter.incomeCategoryIds.contains(catId)
-            }
-        }
-
-        if let from = filter.dateFrom {
-            result = result.filter { $0.date >= from }
-        }
-        if let to = filter.dateTo {
-            let endOfDay = Calendar.current.date(bySettingHour: 23, minute: 59, second: 59, of: to)!
-            result = result.filter { $0.date <= endOfDay }
-        }
+        result = result.filter { filter.matches($0) }
 
         let trimmedSearchText = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
         if !trimmedSearchText.isEmpty {
