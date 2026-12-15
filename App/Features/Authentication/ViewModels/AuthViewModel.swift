@@ -303,6 +303,8 @@ final class AuthViewModel: ObservableObject {
             let summary = try await applySetup(setup, profileId: profileId)
             currentUser?.displayName = setup.name
             OnboardingProgress.markComplete(authUserId: authUserId)
+            // best effort: the server also sends the welcome email on its own 10 minutes after the first wallet
+            try? await SupabaseSDK.completeSetup()
             welcome = summary
             withAnimation(.easeInOut(duration: 0.4)) { needsSetup = false }
         } catch is CancellationError {

@@ -54,6 +54,11 @@ enum SupabaseSDK {
         try await client.rpc("clear_guest_abandoned").execute()
     }
 
+    /// The first-run setup is finished: the server may send the welcome email now.
+    static func completeSetup() async throws {
+        try await client.rpc("complete_setup").execute()
+    }
+
     /// US8: puts the account in one Plus state (free, trial, active, grace, ended) for testing; the server
     /// only allows it while its test switch is on (`test_plus_off`).
     static func setTestPlusState(_ state: String) async throws {
