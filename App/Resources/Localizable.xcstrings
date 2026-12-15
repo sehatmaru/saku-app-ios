@@ -12863,16 +12863,6 @@
         }
       }
     },
-    "Kamu yang pegang kendali.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You're in control."
-          }
-        }
-      }
-    },
     "Kapan kamu gajian?": {
       "localizations": {
         "en": {
@@ -15343,6 +15333,16 @@
         }
       }
     },
+    "Lihat ke mana uangmu pergi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See where your money goes."
+          }
+        }
+      }
+    },
     "Lihat lebih lama": {
       "localizations": {
         "en": {
@@ -17513,6 +17513,16 @@
         }
       }
     },
+    "Notifikasi bank jadi catatan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bank notifications become entries."
+          }
+        }
+      }
+    },
     "Notifikasi bank jadi draf, tinggal simpan": {
       "localizations": {
         "en": {
@@ -18569,16 +18579,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reminder before payday "
-          }
-        }
-      }
-    },
-    "Pengingat yang datang tepat waktu.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reminders that arrive on time."
           }
         }
       }
@@ -21623,6 +21623,16 @@
         }
       }
     },
+    "Sekali pasang, tiap notifikasi transaksi dari bank atau e-wallet jadi draf. Kamu tinggal cek dan simpan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set it up once, and every transaction notification from your bank or e-wallet becomes a draft. You just check and save."
+          }
+        }
+      }
+    },
     "Sekarang": {
       "localizations": {
         "en": {
@@ -24043,16 +24053,6 @@
         }
       }
     },
-    "Tagihan kartu, langganan yang akan diperpanjang, dan draf yang belum dicek. Kamu tidak perlu mengingat tanggalnya.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Card bills, subscriptions about to renew, and drafts you haven't checked. You don't have to remember the dates."
-          }
-        }
-      }
-    },
     "Tagihan melebihi limit kredit.": {
       "localizations": {
         "en": {
@@ -25643,22 +25643,22 @@
         }
       }
     },
-    "Tiap catatan kamu cek dulu sebelum tersimpan. Datamu bisa kamu hapus kapan saja.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You check every entry before it's saved. You can delete your data any time."
-          }
-        }
-      }
-    },
     "Tiap kali kamu mengoreksi draf, Sakuu ingat pilihanmu. Jadi lain kali kamu tulis “kopi”, kategorinya langsung Jajan & Kopi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Every time you correct a draft, Sakuu remembers your choice. So next time you write “coffee”, the category is filled in right away."
+          }
+        }
+      }
+    },
+    "Tiap periode gajian dibandingkan dengan rata-rata sebelumnya, lengkap dengan temuan singkat yang mudah dibaca.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each payday period is compared with your earlier average, with short findings that are easy to read."
           }
         }
       }

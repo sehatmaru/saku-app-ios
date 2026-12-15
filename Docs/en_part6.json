@@ -1271,8 +1271,6 @@
   "Lepas yang tidak perlu. Dompet lain bisa ditambah nanti di menu Dompet.": "Untick what you don't need. You can add other wallets later in the Wallets menu.",
   "Semua dompet dan budgetmu, satu layar.": "All your wallets and budgets, on one screen.",
   "Bank, e-wallet, tunai, sampai kartu kredit. Sisa budget kelihatan jelas, dari hijau sampai merah.": "Banks, e-wallets, cash, even credit cards. Your remaining budget is easy to see, from green to red.",
-  "Kamu yang pegang kendali.": "You're in control.",
-  "Tiap catatan kamu cek dulu sebelum tersimpan. Datamu bisa kamu hapus kapan saja.": "You check every entry before it's saved. You can delete your data any time.",
   "Yuk, masuk": "Let's sign in",
   "Ketik atau ucapkan…": "Type or speak…",
   "Draf": "Draft",
@@ -2254,11 +2252,13 @@
   "%@ %@ masih menunggu.": "%@ %@ is still waiting.",
   "Smart Tracking, catat tanpa ribet.": "Smart Tracking, tracking without the hassle.",
   "Ketik, ucapkan, foto struk, atau bagikan dari aplikasi lain. Sakuu menyusunnya jadi draf untuk kamu cek.": "Type, speak, photograph a receipt, or share from another app. Sakuu turns it into a draft for you to check.",
-  "Pengingat yang datang tepat waktu.": "Reminders that arrive on time.",
-  "Tagihan kartu, langganan yang akan diperpanjang, dan draf yang belum dicek. Kamu tidak perlu mengingat tanggalnya.": "Card bills, subscriptions about to renew, and drafts you haven't checked. You don't have to remember the dates.",
   "Halaman %lld dari 5": "Page %lld of 5",
   "Ketik": "Type",
   "Pengeluaran bersama": "Shared spending",
   "dicatat %@": "recorded by %@",
-  "Draf muncul di sini": "Your draft appears here"
+  "Draf muncul di sini": "Your draft appears here",
+  "Notifikasi bank jadi catatan.": "Bank notifications become entries.",
+  "Sekali pasang, tiap notifikasi transaksi dari bank atau e-wallet jadi draf. Kamu tinggal cek dan simpan.": "Set it up once, and every transaction notification from your bank or e-wallet becomes a draft. You just check and save.",
+  "Lihat ke mana uangmu pergi.": "See where your money goes.",
+  "Tiap periode gajian dibandingkan dengan rata-rata sebelumnya, lengkap dengan temuan singkat yang mudah dibaca.": "Each payday period is compared with your earlier average, with short findings that are easy to read."
 }

@@ -24,7 +24,7 @@ private extension Animation {
 }
 
 /// Five slides before sign-in: Smart Tracking, all wallets and budgets on one screen, a shared Workspace,
-/// reminders that arrive on time, and you stay in control.
+/// bank notifications that become drafts, and period insights.
 /// Swiping follows the finger with a different parallax for each layer; each slide plays its own little scene
 /// while it is current. Reduce Motion swaps the movement for a short fade.
 struct OnboardingView: View {
@@ -112,19 +112,17 @@ struct OnboardingView: View {
 
     private var footer: some View {
         let t = min(max(pos - Double(slideCount - 2), 0), 1)
-        return VStack(spacing: 28) {
-            HStack(spacing: 26) {
-                ForEach(0..<slideCount, id: \.self) { i in
-                    let near = reduce ? (act == i ? 1.0 : 0) : max(0, 1 - abs(pos - Double(i)))
-                    Capsule()
-                        .fill(Color.appPrimary)
-                        .frame(width: 7, height: 7)
-                        .scaleEffect(x: 1 + 2.4 * near)
-                        .opacity(0.22 + 0.78 * near)
-                        .contentShape(Rectangle().inset(by: -14))
-                        .onTapGesture { go(i) }
-                }
+        return VStack(spacing: 14) {
+            GeometryReader { g in
+                IntroProgress(p: (pos + 1) / Double(slideCount))
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .contentShape(Rectangle())
+                    .gesture(DragGesture(minimumDistance: 0).onEnded { v in
+                        go(min(max(Int(v.location.x / g.size.width * Double(slideCount)), 0), slideCount - 1))
+                    })
             }
+            .frame(height: 44)
             .animation(reduce ? .easeOut(duration: 0.2) : nil, value: act)
             .accessibilityElement()
             .accessibilityLabel(L("Halaman %lld dari 5", act + 1))
@@ -152,7 +150,7 @@ struct OnboardingView: View {
 
 private struct IntroSlide: View {
     let index: Int
-    /// What the slide shows: 0 Smart Tracking, 1 wallets, 2 Workspace, 3 reminders, 4 control.
+    /// What the slide shows: 0 Smart Tracking, 1 wallets, 2 Workspace, 3 bank notifications, 4 period insights.
     let kind: Int
     let pos: Double
     let isActive: Bool
@@ -169,8 +167,8 @@ private struct IntroSlide: View {
         case 0: Copy(title: L("Smart Tracking, catat tanpa ribet."), text: L("Ketik, ucapkan, foto struk, atau bagikan dari aplikasi lain. Sakuu menyusunnya jadi draf untuk kamu cek."))
         case 1: Copy(title: L("Semua dompet dan budgetmu, satu layar."), text: L("Bank, e-wallet, tunai, sampai kartu kredit. Sisa budget kelihatan jelas, dari hijau sampai merah."))
         case 2: Copy(title: L("Catat bersama, tetap rapi."), text: L("Buat Workspace untuk pasangan, keluarga, atau usaha. Setiap catatan menunjukkan siapa yang mencatat."))
-        case 3: Copy(title: L("Pengingat yang datang tepat waktu."), text: L("Tagihan kartu, langganan yang akan diperpanjang, dan draf yang belum dicek. Kamu tidak perlu mengingat tanggalnya."))
-        default: Copy(title: L("Kamu yang pegang kendali."), text: L("Tiap catatan kamu cek dulu sebelum tersimpan. Datamu bisa kamu hapus kapan saja."))
+        case 3: Copy(title: L("Notifikasi bank jadi catatan."), text: L("Sekali pasang, tiap notifikasi transaksi dari bank atau e-wallet jadi draf. Kamu tinggal cek dan simpan."))
+        default: Copy(title: L("Lihat ke mana uangmu pergi."), text: L("Tiap periode gajian dibandingkan dengan rata-rata sebelumnya, lengkap dengan temuan singkat yang mudah dibaca."))
         }
     }
 
@@ -193,8 +191,8 @@ private struct IntroSlide: View {
                     case 0: IntroSmartScene(isActive: isActive, reduce: reduce)
                     case 1: IntroWalletsScene(isActive: isActive, reduce: reduce)
                     case 2: IntroWorkspaceScene(isActive: isActive, reduce: reduce)
-                    case 3: IntroReminderScene(isActive: isActive, reduce: reduce)
-                    default: IntroControlScene(isActive: isActive, reduce: reduce)
+                    case 3: IntroBankScene(isActive: isActive, reduce: reduce)
+                    default: IntroInsightScene(isActive: isActive, reduce: reduce)
                     }
                 }
                 .enters(isActive, y: 26, zoom: true, delay: 0, k: 120, c: 15, reduce: reduce)
@@ -306,6 +304,76 @@ private struct IntroDots: View {
     }
 }
 
+// MARK: - Draft card shared by the Smart Tracking and bank notification slides
+
+private struct IntroDraftCard: View {
+    let sample: IntroSample
+    private let soft = Color(light: 0xF7F7F8, dark: 0x1C1C1E)
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            HStack {
+                Text(L(sample.name)).font(.app(20, weight: .semibold)).tracking(-0.3)
+                Spacer()
+                Text("Draf")
+                    .font(.app(12, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(Color.appPrimary.opacity(0.12), in: Capsule())
+            }
+            Spacer(minLength: 0)
+            HStack(alignment: .top, spacing: 0) {
+                Text(sample.isIncome ? "+" : "−").font(.app(40, weight: .light))
+                Text("Rp").font(.app(16)).foregroundStyle(Color.appTextSecondary).padding(.top, 5).padding(.horizontal, 3)
+                Text(sample.amount.formattedAsDigits()).font(.app(40, weight: .light)).tracking(-1.4)
+            }
+            .monospacedDigit()
+            .foregroundStyle(sample.isIncome ? Color.appPrimary : Color.appText)
+            Spacer(minLength: 0)
+            HStack(spacing: 8) {
+                chip(L(sample.wallet))
+                chip(L(sample.category))
+            }
+        }
+        .padding(.horizontal, 20).padding(.vertical, 16)
+        .frame(width: 342, height: 150)
+        .background(soft, in: RoundedRectangle(cornerRadius: 20))
+        .foregroundStyle(Color.appText)
+    }
+
+    private func chip(_ text: String) -> some View {
+        Text(text).font(.app(13, weight: .medium))
+            .padding(.horizontal, 12).padding(.vertical, 6)
+            .background(Color.appBackground, in: Capsule())
+    }
+}
+
+// MARK: - Progress: a row of budget ticks with a swell that follows the page
+
+private struct IntroProgress: View, @MainActor Animatable {
+    var p: Double
+
+    var animatableData: Double {
+        get { p }
+        set { p = newValue }
+    }
+
+    var body: some View {
+        let count = 30
+        let lead = p * Double(count)
+        HStack(spacing: 3) {
+            ForEach(0..<count, id: \.self) { i in
+                let d = Double(i) + 0.5 - lead
+                let fill = min(max(0.5 - d, 0), 1)
+                let swell = exp(-pow(d / 2.6, 2))
+                RoundedRectangle(cornerRadius: 1.5)
+                    .fill(Color.appPrimary.opacity(0.16 + 0.84 * fill))
+                    .frame(height: 6 + 16 * swell)
+            }
+        }
+        .frame(height: 22)
+    }
+}
+
 // MARK: - Slide 1: Smart Tracking, four ways in and one draft
 
 private struct IntroSmartScene: View {
@@ -366,41 +434,7 @@ private struct IntroSmartScene: View {
         }
     }
 
-    private var draftCard: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(L(sample.name)).font(.app(20, weight: .semibold)).tracking(-0.3)
-                Spacer()
-                Text("Draf")
-                    .font(.app(12, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(Color.appPrimary.opacity(0.12), in: Capsule())
-            }
-            Spacer(minLength: 0)
-            HStack(alignment: .top, spacing: 0) {
-                Text(sample.isIncome ? "+" : "−").font(.app(40, weight: .light))
-                Text("Rp").font(.app(16)).foregroundStyle(Color.appTextSecondary).padding(.top, 5).padding(.horizontal, 3)
-                Text(sample.amount.formattedAsDigits()).font(.app(40, weight: .light)).tracking(-1.4)
-            }
-            .monospacedDigit()
-            .foregroundStyle(sample.isIncome ? Color.appPrimary : Color.appText)
-            Spacer(minLength: 0)
-            HStack(spacing: 8) {
-                pill(L(sample.wallet))
-                pill(L(sample.category))
-            }
-        }
-        .padding(.horizontal, 20).padding(.vertical, 16)
-        .frame(width: 342, height: 150)
-        .background(soft, in: RoundedRectangle(cornerRadius: 20))
-        .foregroundStyle(Color.appText)
-    }
-
-    private func pill(_ text: String) -> some View {
-        Text(text).font(.app(13, weight: .medium))
-            .padding(.horizontal, 12).padding(.vertical, 6)
-            .background(Color.appBackground, in: Capsule())
-    }
+    private var draftCard: some View { IntroDraftCard(sample: sample) }
 
     private var field: some View {
         HStack(spacing: 12) {
@@ -760,67 +794,86 @@ private struct IntroWorkspaceScene: View {
     }
 }
 
-// MARK: - Slide 4: reminders drop in like notifications
+// MARK: - Slide 4: a bank notification becomes a draft
 
-private struct IntroReminderScene: View {
+private struct IntroBankScene: View {
     let isActive: Bool
     let reduce: Bool
 
-    private struct Note { let title: String; let text: String }
-    private var notes: [Note] {
-        [Note(title: L("Tagihan %@", "BCA Visa"), text: L("%@ jatuh tempo besok.", "Rp3.339.832")),
-         Note(title: L("Langganan: %@", "Netflix"), text: L("Diperpanjang 3 hari lagi sebesar %@. Batalkan dulu kalau sudah tidak dipakai.", "Rp54.000")),
-         Note(title: L("%lld draf belum disimpan", 2), text: L("Simpan atau buang yang tidak perlu."))]
-    }
-    @State private var shown = 0
+    private struct Bank { let icon: String; let app: String; let text: String; let amount: String; let draft: IntroSample }
+    private static let banks = [
+        Bank(icon: "bca", app: "BCA", text: "Transaksi debit %@ di KOPI KENANGAN", amount: "Rp25.000",
+             draft: IntroSample(sentence: "", name: "Kopi", isIncome: false, amount: 25_000, wallet: "BCA", category: "Makan & minum")),
+        Bank(icon: "gopay", app: "GoPay", text: "Kamu membayar %@ ke Gojek", amount: "Rp18.000",
+             draft: IntroSample(sentence: "", name: "Gojek", isIncome: false, amount: 18_000, wallet: "GoPay", category: "Transportasi")),
+        Bank(icon: "bca", app: "BCA", text: "Dana masuk %@ dari PT MAJU JAYA", amount: "Rp5.000.000",
+             draft: IntroSample(sentence: "", name: "Gaji", isIncome: true, amount: 5_000_000, wallet: "BCA", category: "Pemasukan")),
+    ]
+
+    @State private var index = 0
+    @State private var bannerIn = false
+    @State private var marked = false
+    @State private var flow = false
+    @State private var cardIn = false
+    @State private var landed = 0
+
+    private var bank: Bank { Self.banks[index] }
 
     var body: some View {
-        VStack(spacing: 10) {
-            ForEach(notes.indices, id: \.self) { i in
-                card(notes[i])
-                    .offset(y: reduce || shown > i ? 0 : -80)
-                    .scaleEffect(reduce || shown > i ? 1 : 0.94, anchor: .top)
-                    .opacity(shown > i ? 1 : 0)
-                    .animation(reduce ? .easeOut(duration: 0.2) : shown > i ? .sp(170, 15) : .sp(380, 34), value: shown)
-            }
+        ZStack(alignment: .topLeading) {
+            banner
+                .opacity(bannerIn ? 1 : 0)
+                .offset(y: reduce || bannerIn ? 0 : -70)
+                .scaleEffect(reduce || bannerIn ? 1 : 0.94, anchor: .top)
+                .animation(reduce ? .easeOut(duration: 0.2) : bannerIn ? .sp(170, 15) : .sp(400, 34), value: bannerIn)
+            connector.offset(x: 342 / 2 - 18, y: 108)
+            IntroDraftCard(sample: bank.draft)
+                .opacity(cardIn ? 1 : 0)
+                .offset(y: reduce || cardIn ? 0 : 50)
+                .scaleEffect(reduce || cardIn ? 1 : 0.92, anchor: .top)
+                .animation(reduce ? .easeOut(duration: 0.2) : cardIn ? .sp(190, 14) : .sp(420, 34), value: cardIn)
+                .offset(y: 170)
         }
-        .frame(width: 342, height: 372, alignment: .top)
-        .sensoryFeedback(.impact(weight: .light), trigger: shown)
+        .frame(width: 342, height: 372, alignment: .topLeading)
+        .sensoryFeedback(.impact(weight: .light), trigger: landed)
         .task(id: isActive) {
             if isActive {
-                if reduce { shown = notes.count; return }
+                if reduce { bannerIn = true; marked = true; flow = true; cardIn = true; return }
                 while !Task.isCancelled {
-                    try? await Task.sleep(for: .milliseconds(500))
-                    for n in 1...notes.count {
-                        guard !Task.isCancelled else { return }
-                        shown = n
-                        try? await Task.sleep(for: .milliseconds(850))
-                    }
-                    try? await Task.sleep(for: .milliseconds(3200))
+                    try? await Task.sleep(for: .milliseconds(450))
+                    bannerIn = true; landed += 1
+                    try? await Task.sleep(for: .milliseconds(900))
                     guard !Task.isCancelled else { return }
-                    shown = 0
-                    try? await Task.sleep(for: .milliseconds(600))
+                    withAnimation(.easeOut(duration: 0.3)) { marked = true }
+                    try? await Task.sleep(for: .milliseconds(500))
+                    guard !Task.isCancelled else { return }
+                    withAnimation(.sp(180, 14)) { flow = true }
+                    try? await Task.sleep(for: .milliseconds(260))
+                    cardIn = true; landed += 1
+                    try? await Task.sleep(for: .milliseconds(2600))
+                    guard !Task.isCancelled else { return }
+                    cardIn = false; bannerIn = false
+                    withAnimation(.easeOut(duration: 0.25)) { marked = false; flow = false }
+                    try? await Task.sleep(for: .milliseconds(500))
+                    index = (index + 1) % Self.banks.count
                 }
             } else {
-                shown = 0
+                bannerIn = false; cardIn = false; marked = false; flow = false; index = 0
             }
         }
     }
 
-    private func card(_ note: Note) -> some View {
+    private var banner: some View {
         HStack(alignment: .top, spacing: 12) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 9).fill(Color.appBrand)
-                SakuLogoIcon(walletColor: .white, dashColor: .appBrand).padding(5)
-            }
-            .frame(width: 38, height: 38)
+            WalletIconView(icon: WalletIcon.resolve(bank.icon), size: 38)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(note.title).font(.app(15, weight: .semibold)).lineLimit(1)
+                    Text(bank.app).font(.app(15, weight: .semibold))
                     Spacer(minLength: 6)
                     Text("sekarang").font(.app(12)).foregroundStyle(Color.appTextSecondary)
                 }
-                Text(note.text).font(.app(14)).foregroundStyle(Color.appText).lineLimit(3)
+                messageText
+                    .font(.app(14)).foregroundStyle(Color.appText).lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -829,163 +882,117 @@ private struct IntroReminderScene: View {
         .frame(width: 342, alignment: .topLeading)
         .background(Color.appFill, in: RoundedRectangle(cornerRadius: 22))
     }
+
+    private var messageText: Text {
+        let parts = bank.text.components(separatedBy: "%@")
+        let amount = Text(bank.amount).fontWeight(.semibold).foregroundColor(marked ? .appPrimary : .appText)
+        return Text(parts[0]) + amount + Text(parts.count > 1 ? parts[1] : "")
+    }
+
+    private var connector: some View {
+        Image(systemName: "arrow.down")
+            .font(.system(size: 15, weight: .bold)).foregroundStyle(.white)
+            .frame(width: 36, height: 36)
+            .background(Color.appPrimary, in: Circle())
+            .scaleEffect(flow ? 1 : 0.01)
+            .offset(y: reduce || flow ? 0 : -16)
+            .opacity(flow ? 1 : 0)
+    }
 }
 
-// MARK: - Slide 5: the draft waits for you
+// MARK: - Slide 5: this period against the average
 
-private struct IntroControlScene: View {
+private struct IntroInsightScene: View {
     let isActive: Bool
     let reduce: Bool
 
-    @State private var saved = false
-    @State private var popped = false
-    @State private var savedCount = 0
-    @State private var barsOn = false
-    @State private var shakes = 0
-    @State private var revert: Task<Void, Never>?
+    /// Spending of three earlier periods and this one, in millions of rupiah.
+    private let values: [Double] = [3.1, 3.4, 3.0, 4.2]
+    private let average = 3.17
+    private let chartHeight: CGFloat = 170
+    @State private var grown = false
+    @State private var amount = 0.0
+    @State private var noteIn = false
+    @State private var landed = 0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            draft.offset(y: 20)
-            stamp.offset(x: 342 - 34, y: 0)
-            budget.offset(y: 296)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Pengeluaran").font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                CountingText(value: amount) { $0.formattedAsCurrency() }
+                    .font(.app(30, weight: .light)).tracking(-0.8).monospacedDigit()
+                    .foregroundStyle(Color.appText)
+            }
+            .frame(width: 342, alignment: .leading)
+            chart.offset(y: 64)
+            note.offset(y: 262)
         }
         .frame(width: 342, height: 372, alignment: .topLeading)
-        .sensoryFeedback(.success, trigger: savedCount)
+        .sensoryFeedback(.impact(weight: .light), trigger: landed)
         .task(id: isActive) {
             if isActive {
-                try? await Task.sleep(for: .milliseconds(reduce ? 0 : 700))
+                if reduce { grown = true; amount = 4_200_000; noteIn = true; return }
+                try? await Task.sleep(for: .milliseconds(350))
+                withAnimation(.easeOut(duration: 0.9)) { amount = 4_200_000 }
+                withAnimation(.sp(150, 15)) { grown = true }
+                try? await Task.sleep(for: .milliseconds(1100))
                 guard !Task.isCancelled else { return }
-                barsOn = true
-                if !reduce {
-                    try? await Task.sleep(for: .milliseconds(1100))
-                    guard !Task.isCancelled else { return }
-                    withAnimation(.settle(0.5)) { shakes += 1 }
-                    try? await Task.sleep(for: .milliseconds(1000))
-                }
-                while !Task.isCancelled {
-                    save()
-                    try? await Task.sleep(for: .milliseconds(4600))
-                }
+                withAnimation(.sp(170, 15)) { noteIn = true }
+                landed += 1
             } else {
-                revert?.cancel()
-                unsave()
-                barsOn = false
+                withAnimation(reduce ? .easeOut(duration: 0.15) : .sp(300, 26)) { grown = false; noteIn = false; amount = 0 }
             }
         }
     }
 
-    private var draft: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Text(saved ? "Tersimpan" : "Draf")
-                    .transaction { $0.animation = nil }
-                    .font(.app(12, weight: .semibold)).foregroundStyle(Color.appPrimary)
-                    .padding(.horizontal, 10).padding(.vertical, 4)
-                    .background(Color.appPrimary.opacity(0.12), in: Capsule())
-                Spacer()
-                Text(saved ? "Sudah masuk catatan" : "Menunggu kamu").font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                    .transaction { $0.animation = nil }
-            }
-            Text("Kopi").font(.app(20, weight: .semibold)).tracking(-0.3).padding(.top, 12)
-            HStack(alignment: .top, spacing: 0) {
-                Text("−").font(.app(44, weight: .light))
-                Text("Rp").font(.app(17)).foregroundStyle(Color.appTextSecondary).padding(.top, 6).padding(.horizontal, 3)
-                Text(25_000.0.formattedAsDigits()).font(.app(44, weight: .light)).tracking(-1.5)
-            }
-            .monospacedDigit()
-            Text("GoPay · Makan & minum").font(.app(13)).foregroundStyle(Color.appTextSecondary).padding(.top, 2).padding(.bottom, 16)
-            HStack(spacing: 10) {
-                Button {} label: {
-                    Text("Batal").font(.app(15, weight: .medium)).foregroundStyle(Color.appText)
-                        .frame(maxWidth: .infinity).frame(height: 44)
-                        .overlay(Capsule().strokeBorder(Color.appBorder, lineWidth: 1))
+    private var chart: some View {
+        let maxValue = 4.6
+        return ZStack(alignment: .bottomLeading) {
+            HStack(alignment: .bottom, spacing: 16) {
+                ForEach(values.indices, id: \.self) { i in
+                    let last = i == values.count - 1
+                    RoundedRectangle(cornerRadius: 8)
+                        .fill(last ? Color.appText : Color(light: 0xE5E5EA, dark: 0x38383A))
+                        .frame(height: grown ? chartHeight * values[i] / maxValue : 6)
+                        .frame(width: 58)
+                        .animation(reduce ? nil : .sp(120, 14).delay(Double(i) * 0.09), value: grown)
+                        .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(PressScaleStyle())
-                ZStack {
-                    halo
-                    Button { save() } label: {
-                        Text(saved ? "Tersimpan" : "Simpan").font(.app(15, weight: .semibold)).foregroundStyle(.white)
-                    .transaction { $0.animation = nil }
-                            .frame(maxWidth: .infinity).frame(height: 44)
-                            .background(Color.appPrimary, in: Capsule())
-                    }
-                    .buttonStyle(PressScaleStyle())
-                }
-                .frame(maxWidth: .infinity)
             }
+            .frame(width: 342, height: chartHeight, alignment: .bottom)
+            Rectangle().fill(Color.clear).frame(width: 342, height: 1)
+                .overlay(DashedLine().stroke(Color.appPrimary, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+                .offset(y: -chartHeight * average / maxValue)
+                .opacity(grown ? 1 : 0)
+                .animation(.easeOut(duration: 0.4).delay(0.5), value: grown)
+            Text("Rata-rata 3 periode").font(.app(12, weight: .medium)).foregroundStyle(Color.appPrimary)
+                .padding(.horizontal, 8).padding(.vertical, 3).background(Color.appBackground, in: Capsule())
+                .offset(x: 8, y: -chartHeight * average / maxValue - 14)
+                .opacity(grown ? 1 : 0)
+                .animation(.easeOut(duration: 0.4).delay(0.6), value: grown)
+        }
+        .frame(width: 342, height: chartHeight + 8, alignment: .bottomLeading)
+    }
+
+    private var note: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "chart.line.uptrend.xyaxis")
+                .font(.system(size: 17, weight: .semibold)).foregroundStyle(Color.appBackground)
+                .frame(width: 36, height: 36).background(Color.appWarning, in: Circle())
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("%@ melonjak", L("Makan & minum"))).font(.app(16, weight: .semibold))
+                Text(L("%@ naik %lld%% dari rata-rata 3 periode.", L("Makan & minum"), 18))
+                    .font(.app(14)).foregroundStyle(Color.appTextSecondary)
+            }
+            Spacer(minLength: 0)
         }
         .foregroundStyle(Color.appText)
-        .padding(20)
-        .frame(width: 342)
-        .background(Color.appBackground, in: RoundedRectangle(cornerRadius: 20))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .strokeBorder(saved ? Color.appPrimary : Color(light: 0xA1A1A6, dark: 0x636366),
-                              style: StrokeStyle(lineWidth: 1.5, dash: saved ? [] : [6, 4]))
-        )
-        .scaleEffect(popped ? 1.03 : 1)
-        .animation(.easeOut(duration: 0.25), value: saved)
-    }
-
-    /// A soft green ring breathing around "Simpan" until it is pressed.
-    private var halo: some View {
-        TimelineView(.animation(paused: reduce || saved)) { context in
-            let ph = (context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 2.2)) / 2.2
-            Capsule().fill(Color.appPrimary)
-                .frame(height: 44)
-                .opacity(saved || reduce ? 0 : (1 - ph) * 0.35)
-                .scaleEffect(x: 1 + ph * 0.14, y: 1 + ph * 0.4)
-        }
-        .allowsHitTesting(false)
-    }
-
-    private var stamp: some View {
-        Image(systemName: "checkmark")
-            .font(.system(size: 18, weight: .heavy)).foregroundStyle(.white)
-            .frame(width: 40, height: 40)
-            .background(Color.appPrimary, in: Circle())
-            .scaleEffect(saved ? 1 : 0.01)
-            .rotationEffect(.degrees(saved || reduce ? 0 : -25))
-            .opacity(saved ? 1 : 0)
-            .animation(reduce ? .easeOut(duration: 0.2) : saved ? .sp(260, 11) : .sp(400, 30), value: saved)
-            .allowsHitTesting(false)
-    }
-
-    private var budget: some View {
-        VStack(spacing: 6) {
-            HStack {
-                Text("Budget Makan").font(.app(15, weight: .medium))
-                Spacer()
-                Text("Sisa Rp1.225.000").font(.app(13)).foregroundStyle(Color.appTextSecondary)
-            }
-            SegmentTrack(count: 30, filled: barsOn ? 19 : 0, color: .appPrimary, track: Color(light: 0xE5E5EA, dark: 0x38383A),
-                         delay: 0, step: reduce ? 0 : 0.016)
-                .frame(height: 8)
-        }
-        .foregroundStyle(Color.appText)
-        .frame(width: 342)
-        .modifier(ShakeEffect(shakes: CGFloat(shakes)))
-    }
-
-    private func save() {
-        guard !saved else { return }
-        revert?.cancel()
-        withAnimation(.easeOut(duration: 0.25)) { saved = true }
-        savedCount += 1
-        if !reduce {
-            withAnimation(.sp(320, 9)) { popped = true }
-            Task { try? await Task.sleep(for: .milliseconds(90)); withAnimation(.sp(320, 12)) { popped = false } }
-        }
-        revert = Task {
-            try? await Task.sleep(for: .seconds(2))
-            guard !Task.isCancelled else { return }
-            unsave()
-        }
-    }
-
-    private func unsave() {
-        withAnimation(.easeOut(duration: 0.25)) { saved = false }
+        .padding(16)
+        .frame(width: 342, alignment: .leading)
+        .background(Color.appWarning.opacity(0.09), in: RoundedRectangle(cornerRadius: 24))
+        .opacity(noteIn ? 1 : 0)
+        .offset(y: reduce || noteIn ? 0 : 24)
+        .scaleEffect(reduce || noteIn ? 1 : 0.96, anchor: .top)
     }
 }
 
