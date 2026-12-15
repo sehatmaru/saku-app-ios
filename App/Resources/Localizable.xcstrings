@@ -4923,6 +4923,26 @@
         }
       }
     },
+    "Belum bisa masuk. Coba lagi sebentar lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't sign in yet. Try again in a moment."
+          }
+        }
+      }
+    },
+    "Belum bisa masuk. Periksa internetmu lalu coba lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't sign in yet. Check your internet and try again."
+          }
+        }
+      }
+    },
     "Belum bisa menautkan akun. Cek koneksimu lalu coba lagi. Datamu tidak berubah.": {
       "localizations": {
         "en": {

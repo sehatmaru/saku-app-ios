@@ -227,7 +227,7 @@ final class AuthViewModel: ObservableObject {
             } catch is CancellationError {
                 return
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = SignInErrorText.message(for: error)
             }
             isGoogleLoading = false
         }
@@ -255,7 +255,7 @@ final class AuthViewModel: ObservableObject {
             } catch is CancellationError {
                 return
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = SignInErrorText.message(for: error)
             }
         }
     }
@@ -286,7 +286,7 @@ final class AuthViewModel: ObservableObject {
         } catch is CancellationError {
             return
         } catch {
-            errorMessage = error.localizedDescription
+            errorMessage = SignInErrorText.message(for: error)
         }
     }
 
