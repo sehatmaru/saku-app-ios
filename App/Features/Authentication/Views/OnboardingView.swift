@@ -23,7 +23,8 @@ private extension Animation {
     }
 }
 
-/// Three slides before sign-in: type one sentence, all wallets and budgets on one screen, you stay in control.
+/// Five slides before sign-in: Smart Tracking, all wallets and budgets on one screen, a shared Workspace,
+/// reminders that arrive on time, and you stay in control.
 /// Swiping follows the finger with a different parallax for each layer; each slide plays its own little scene
 /// while it is current. Reduce Motion swaps the movement for a short fade.
 struct OnboardingView: View {
@@ -36,9 +37,7 @@ struct OnboardingView: View {
     @State private var started = false
     @State private var dragBase: Double?
 
-    /// The Workspace slide shows only while Workspace is open to the person (K37).
-    private var hasWorkspaceSlide: Bool { WorkspaceStore.shared.showsSwitcher }
-    private var slideCount: Int { hasWorkspaceSlide ? 4 : 3 }
+    private let slideCount = 5
 
     var body: some View {
         GeometryReader { geo in
@@ -50,7 +49,7 @@ struct OnboardingView: View {
                 skipBar
                 ZStack {
                     ForEach(0..<slideCount, id: \.self) { i in
-                        IntroSlide(index: i, kind: i == 2 && !hasWorkspaceSlide ? 3 : i, pos: pos, isActive: started && act == i, width: w, column: column, scale: scale, reduce: reduce)
+                        IntroSlide(index: i, kind: i, pos: pos, isActive: started && act == i, width: w, column: column, scale: scale, reduce: reduce)
                     }
                 }
                 .frame(maxHeight: .infinity)
@@ -78,7 +77,8 @@ struct OnboardingView: View {
                 guard !reduce else { return }
                 var p = base - value.translation.width / w
                 if p < 0 { p *= 0.35 }
-                if p > 2 { p = 2 + (p - 2) * 0.35 }
+                let last = Double(slideCount - 1)
+                if p > last { p = last + (p - last) * 0.35 }
                 pos = p
                 act = min(max(Int(p.rounded()), 0), slideCount - 1)
             }
@@ -111,7 +111,7 @@ struct OnboardingView: View {
     }
 
     private var footer: some View {
-        let t = min(max(pos - 1, 0), 1)
+        let t = min(max(pos - Double(slideCount - 2), 0), 1)
         return VStack(spacing: 28) {
             HStack(spacing: 26) {
                 ForEach(0..<slideCount, id: \.self) { i in
@@ -127,7 +127,7 @@ struct OnboardingView: View {
             }
             .animation(reduce ? .easeOut(duration: 0.2) : nil, value: act)
             .accessibilityElement()
-            .accessibilityLabel(L("Halaman %lld dari 3", act + 1))
+            .accessibilityLabel(L("Halaman %lld dari 5", act + 1))
 
             Button { if act < slideCount - 1 { go(act + 1) } else { onFinish() } } label: {
                 ZStack {
@@ -152,7 +152,7 @@ struct OnboardingView: View {
 
 private struct IntroSlide: View {
     let index: Int
-    /// What the slide shows: 0 sentence, 1 wallets, 2 Workspace, 3 control. Differs from `index` when the Workspace slide is off.
+    /// What the slide shows: 0 Smart Tracking, 1 wallets, 2 Workspace, 3 reminders, 4 control.
     let kind: Int
     let pos: Double
     let isActive: Bool
@@ -166,9 +166,10 @@ private struct IntroSlide: View {
     private struct Copy { let title: String; let text: String }
     private var copy: Copy {
         switch kind {
-        case 0: Copy(title: L("Catat cukup satu kalimat."), text: L("Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Sakuu yang rapikan."))
+        case 0: Copy(title: L("Smart Tracking, catat tanpa ribet."), text: L("Ketik, ucapkan, foto struk, atau bagikan dari aplikasi lain. Sakuu menyusunnya jadi draf untuk kamu cek."))
         case 1: Copy(title: L("Semua dompet dan budgetmu, satu layar."), text: L("Bank, e-wallet, tunai, sampai kartu kredit. Sisa budget kelihatan jelas, dari hijau sampai merah."))
         case 2: Copy(title: L("Catat bersama, tetap rapi."), text: L("Buat Workspace untuk pasangan, keluarga, atau usaha. Setiap catatan menunjukkan siapa yang mencatat."))
+        case 3: Copy(title: L("Pengingat yang datang tepat waktu."), text: L("Tagihan kartu, langganan yang akan diperpanjang, dan draf yang belum dicek. Kamu tidak perlu mengingat tanggalnya."))
         default: Copy(title: L("Kamu yang pegang kendali."), text: L("Tiap catatan kamu cek dulu sebelum tersimpan. Datamu bisa kamu hapus kapan saja."))
         }
     }
@@ -189,9 +190,10 @@ private struct IntroSlide: View {
                     .parallax(d, width, 1.7, reduce: reduce)
                 Group {
                     switch kind {
-                    case 0: IntroTypeDemo(isActive: isActive, reduce: reduce)
+                    case 0: IntroSmartScene(isActive: isActive, reduce: reduce)
                     case 1: IntroWalletsScene(isActive: isActive, reduce: reduce)
                     case 2: IntroWorkspaceScene(isActive: isActive, reduce: reduce)
+                    case 3: IntroReminderScene(isActive: isActive, reduce: reduce)
                     default: IntroControlScene(isActive: isActive, reduce: reduce)
                     }
                 }
@@ -282,6 +284,7 @@ private struct IntroDots: View {
         case 0: return [(208, 338, 18, tint), (302, 350, 10, grey), (-20, 70, 14, tint), (346, 196, 12, .appPrimary)]
         case 1: return [(-18, 150, 22, grey), (336, 96, 14, tint), (-14, 60, 10, .appPrimary)]
         case 2: return [(-16, 110, 16, tint), (338, 150, 12, grey), (320, 330, 18, tint)]
+        case 3: return [(-16, 60, 14, tint), (340, 176, 12, grey), (326, 340, 16, tint)]
         default: return []
         }
     }
@@ -303,39 +306,50 @@ private struct IntroDots: View {
     }
 }
 
-// MARK: - Slide 1: tap a sentence, get a draft
+// MARK: - Slide 1: Smart Tracking, four ways in and one draft
 
-private struct IntroTypeDemo: View {
+private struct IntroSmartScene: View {
     let isActive: Bool
     let reduce: Bool
 
-    @State private var selected: Int?
+    private struct Way { let icon: String; let label: String; let sample: Int; let input: String }
+    private static let ways = [
+        Way(icon: "keyboard", label: "Ketik", sample: 0, input: "kopi 25rb gopay"),
+        Way(icon: "mic", label: "Suara", sample: 1, input: "bensin 50rb"),
+        Way(icon: "camera.viewfinder", label: "Foto", sample: 3, input: "Struk Alfamart"),
+        Way(icon: "square.and.arrow.up", label: "Bagikan", sample: 2, input: "Gaji masuk Rp5.000.000"),
+    ]
+    private static let samples = IntroSample.all + [
+        IntroSample(sentence: "Struk Alfamart", name: "Belanja", isIncome: false, amount: 87_500, wallet: "BCA", category: "Belanja"),
+    ]
+
+    @State private var way = 0
     @State private var shown = 0
     @State private var typed = ""
+    @State private var listening = false
+    @State private var scan = 0.0
     @State private var cardIn = false
-    @State private var typedMoved = false
-    @State private var task: Task<Void, Never>?
     @State private var landed = 0
+    @State private var loop: Task<Void, Never>?
 
-    private var sample: IntroSample { IntroSample.all[shown] }
+    private var sample: IntroSample { Self.samples[shown] }
     private let soft = Color(light: 0xF7F7F8, dark: 0x1C1C1E)
 
     var body: some View {
         ZStack(alignment: .topLeading) {
+            RoundedRectangle(cornerRadius: 20)
+                .strokeBorder(Color(light: 0xA1A1A6, dark: 0x636366), style: StrokeStyle(lineWidth: 1.5, dash: [6, 4]))
+                .frame(width: 342, height: 150)
+                .overlay { Text("Draf muncul di sini").font(.app(14)).foregroundStyle(Color.appTextSecondary) }
+                .opacity(cardIn ? 0 : 1)
+                .animation(.easeOut(duration: 0.2), value: cardIn)
             draftCard
                 .opacity(cardIn ? 1 : 0)
-                .offset(y: reduce || cardIn ? 0 : 70)
-                .scaleEffect(reduce || cardIn ? 1 : 0.86, anchor: .bottom)
-                .animation(reduce ? .easeOut(duration: 0.2) : cardIn ? .sp(200, 13) : .sp(420, 34), value: cardIn)
-            field.offset(y: 176)
-            Text("Coba ketuk salah satu:")
-                .font(.app(13)).foregroundStyle(Color.appTextSecondary)
-                .offset(x: 2, y: 248)
-            FlowLayout(spacing: 8) {
-                ForEach(Array(IntroSample.all.enumerated()), id: \.offset) { i, s in chip(i, s) }
-            }
-            .frame(width: 342, alignment: .leading)
-            .offset(y: 272)
+                .offset(y: reduce || cardIn ? 0 : 60)
+                .scaleEffect(reduce || cardIn ? 1 : 0.9, anchor: .bottom)
+                .animation(reduce ? .easeOut(duration: 0.2) : cardIn ? .sp(190, 14) : .sp(420, 34), value: cardIn)
+            field.offset(y: 172)
+            methods.offset(y: 262)
         }
         .frame(width: 342, height: 372, alignment: .topLeading)
         .sensoryFeedback(.impact(weight: .light), trigger: landed)
@@ -343,12 +357,11 @@ private struct IntroTypeDemo: View {
             if isActive {
                 try? await Task.sleep(for: .milliseconds(550))
                 guard !Task.isCancelled else { return }
-                run(0, delay: 0)
+                start(0)
             } else {
-                task?.cancel()
-                withAnimation(.sp(300, 26)) { cardIn = false; typedMoved = false }
-                typed = ""
-                selected = nil
+                loop?.cancel()
+                withAnimation(.sp(300, 26)) { cardIn = false }
+                typed = ""; listening = false; scan = 0; way = 0
             }
         }
     }
@@ -365,9 +378,9 @@ private struct IntroTypeDemo: View {
             }
             Spacer(minLength: 0)
             HStack(alignment: .top, spacing: 0) {
-                Text(sample.isIncome ? "+" : "−").font(.app(44, weight: .light))
-                Text("Rp").font(.app(17)).foregroundStyle(Color.appTextSecondary).padding(.top, 6).padding(.horizontal, 3)
-                Text(sample.amount.formattedAsDigits()).font(.app(44, weight: .light)).tracking(-1.5)
+                Text(sample.isIncome ? "+" : "−").font(.app(40, weight: .light))
+                Text("Rp").font(.app(16)).foregroundStyle(Color.appTextSecondary).padding(.top, 5).padding(.horizontal, 3)
+                Text(sample.amount.formattedAsDigits()).font(.app(40, weight: .light)).tracking(-1.4)
             }
             .monospacedDigit()
             .foregroundStyle(sample.isIncome ? Color.appPrimary : Color.appText)
@@ -377,8 +390,8 @@ private struct IntroTypeDemo: View {
                 pill(L(sample.category))
             }
         }
-        .padding(.horizontal, 20).padding(.vertical, 18)
-        .frame(width: 342, height: 160)
+        .padding(.horizontal, 20).padding(.vertical, 16)
+        .frame(width: 342, height: 150)
         .background(soft, in: RoundedRectangle(cornerRadius: 20))
         .foregroundStyle(Color.appText)
     }
@@ -390,87 +403,115 @@ private struct IntroTypeDemo: View {
     }
 
     private var field: some View {
-        HStack {
+        HStack(spacing: 12) {
+            Image(systemName: Self.ways[way].icon)
+                .font(.system(size: 16, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                .frame(width: 32, height: 32).background(Color.appPrimary.opacity(0.12), in: Circle())
+                .contentTransition(.symbolEffect(.replace))
             ZStack(alignment: .leading) {
-                if typed.isEmpty { Text("Ketik atau ucapkan…").font(.app(17)).foregroundStyle(Color.appTextTertiary) }
+                if typed.isEmpty && !listening && scan == 0 {
+                    Text("Ketik atau ucapkan…").font(.app(17)).foregroundStyle(Color.appTextTertiary)
+                }
+                if listening { waveform }
                 Text(typed).font(.app(17)).foregroundStyle(Color.appText).lineLimit(1)
-                    .opacity(typedMoved ? 0 : 1)
-                    .offset(y: reduce || !typedMoved ? 0 : -58)
-                    .scaleEffect(reduce || !typedMoved ? 1 : 0.65, anchor: .leading)
-                    .animation(reduce ? .easeOut(duration: 0.2) : .sp(260, 26), value: typedMoved)
             }
-            Spacer(minLength: 8)
-            micButton
+            Spacer(minLength: 0)
         }
-        .padding(.leading, 18).padding(.trailing, 14)
+        .padding(.horizontal, 12)
         .frame(width: 342, height: 56)
         .background(Color.appBackground, in: RoundedRectangle(cornerRadius: 18))
         .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.appBorder, lineWidth: 1))
-    }
-
-    private var micButton: some View {
-        TimelineView(.animation(paused: reduce || !typed.isEmpty)) { context in
-            let ph = (context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1.8)) / 1.8
-            ZStack {
-                Circle().stroke(Color.appPrimary, lineWidth: 2)
-                    .opacity(typed.isEmpty && !reduce ? (1 - ph) * 0.55 : 0)
-                    .scaleEffect(1 + ph * 0.5)
-                Circle().fill(Color.appPrimary.opacity(0.12))
-                Image(systemName: "mic").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.appPrimary)
+        .overlay(alignment: .top) {
+            if scan > 0 && typed.isEmpty {
+                Capsule().fill(Color.appPrimary.opacity(0.7)).frame(height: 2)
+                    .padding(.horizontal, 12).offset(y: 6 + scan * 42)
             }
-            .frame(width: 32, height: 32)
         }
-        .accessibilityHidden(true)
     }
 
-    private func chip(_ i: Int, _ s: IntroSample) -> some View {
-        let on = selected == i
-        return Button { run(i, delay: 0.04) } label: {
-            Text(s.sentence)
-                .font(.app(15))
-                .foregroundStyle(on ? Color.appBackground : Color.appText)
-                .padding(.horizontal, 16).frame(height: 44)
-                .background(on ? Color.appText : Color.appBackground, in: Capsule())
-                .overlay(Capsule().strokeBorder(on ? Color.appText : Color.appBorder, lineWidth: 1))
+    private var waveform: some View {
+        TimelineView(.animation(paused: reduce)) { context in
+            let t = context.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 4) {
+                ForEach(0..<22, id: \.self) { i in
+                    Capsule().fill(Color.appPrimary)
+                        .frame(width: 3, height: reduce ? 12 : 6 + 22 * abs(sin(t * 7 + Double(i) * 0.6)))
+                }
+            }
         }
-        .buttonStyle(PressScaleStyle())
-        .animation(.easeOut(duration: 0.2), value: on)
     }
 
-    /// Types the sentence letter by letter, lifts it into a draft, then clears the field.
-    private func run(_ i: Int, delay: Double) {
-        task?.cancel()
-        task = Task { @MainActor in
-            selected = i
-            let sentence = IntroSample.all[i].sentence
-            if cardIn {
-                withAnimation { cardIn = false }
-                try? await Task.sleep(for: .milliseconds(reduce ? 150 : 240))
-                guard !Task.isCancelled else { return }
+    private var methods: some View {
+        HStack(spacing: 0) {
+            ForEach(Self.ways.indices, id: \.self) { i in
+                let on = way == i
+                Button { start(i) } label: {
+                    VStack(spacing: 8) {
+                        Image(systemName: Self.ways[i].icon)
+                            .font(.system(size: 20, weight: .medium))
+                            .foregroundStyle(on ? Color.appBackground : Color.appText)
+                            .frame(width: 56, height: 56)
+                            .background(on ? Color.appText : Color.appFill, in: Circle())
+                        Text(L(Self.ways[i].label)).font(.app(12, weight: .medium))
+                            .foregroundStyle(on ? Color.appText : Color.appTextSecondary)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PressScaleStyle())
             }
-            typedMoved = false
-            typed = ""
-            try? await Task.sleep(for: .milliseconds(Int(delay * 1000) + 80))
-            guard !Task.isCancelled else { return }
-            for n in 1...sentence.count {
-                typed = String(sentence.prefix(n))
-                try? await Task.sleep(for: .milliseconds(reduce ? 12 : Int.random(in: 34...62)))
+        }
+        .frame(width: 342)
+        .animation(.easeOut(duration: 0.2), value: way)
+    }
+
+    /// Plays one way after another; tapping a way restarts the loop from it.
+    private func start(_ first: Int) {
+        loop?.cancel()
+        loop = Task { @MainActor in
+            var i = first
+            while !Task.isCancelled {
+                await play(i)
                 guard !Task.isCancelled else { return }
+                try? await Task.sleep(for: .milliseconds(1800))
+                i = (i + 1) % Self.ways.count
             }
-            try? await Task.sleep(for: .milliseconds(240))
-            guard !Task.isCancelled else { return }
-            shown = i
-            typedMoved = true
-            try? await Task.sleep(for: .milliseconds(reduce ? 0 : 110))
-            guard !Task.isCancelled else { return }
-            withAnimation { cardIn = true }
-            try? await Task.sleep(for: .milliseconds(300))
-            guard !Task.isCancelled else { return }
-            landed += 1
-            try? await Task.sleep(for: .milliseconds(450))
-            guard !Task.isCancelled else { return }
-            typed = ""
-            typedMoved = false
+        }
+    }
+
+    private func play(_ i: Int) async {
+        withAnimation(.easeOut(duration: 0.2)) { way = i; cardIn = false }
+        typed = ""; scan = 0; listening = false
+        try? await Task.sleep(for: .milliseconds(reduce ? 150 : 400))
+        guard !Task.isCancelled else { return }
+        let w = Self.ways[i]
+        switch i {
+        case 0: await type(w.input, ms: 34...62)
+        case 1:
+            listening = true
+            try? await Task.sleep(for: .milliseconds(reduce ? 200 : 1100))
+            listening = false
+            await type(w.input, ms: 14...26)
+        case 2:
+            withAnimation(.easeInOut(duration: reduce ? 0.05 : 0.9)) { scan = 1 }
+            try? await Task.sleep(for: .milliseconds(reduce ? 80 : 950))
+            typed = w.input; scan = 0
+        default:
+            try? await Task.sleep(for: .milliseconds(reduce ? 80 : 350))
+            typed = w.input
+        }
+        guard !Task.isCancelled else { return }
+        try? await Task.sleep(for: .milliseconds(280))
+        shown = w.sample
+        withAnimation { cardIn = true }
+        try? await Task.sleep(for: .milliseconds(300))
+        landed += 1
+    }
+
+    private func type(_ text: String, ms: ClosedRange<Int>) async {
+        for n in 1...text.count {
+            typed = String(text.prefix(n))
+            try? await Task.sleep(for: .milliseconds(reduce ? 8 : Int.random(in: ms)))
+            if Task.isCancelled { return }
         }
     }
 }
@@ -579,56 +620,72 @@ private struct IntroWalletsScene: View {
     }
 }
 
-// MARK: - Slide 3: a Workspace shared by two people
+// MARK: - Slide 3: a Workspace two people fill together
 
 private struct IntroWorkspaceScene: View {
     let isActive: Bool
     let reduce: Bool
 
-    private struct Item { let name: String; let who: Int; let amount: String }
-    private static let people: [(initial: String, color: Color)] = [("D", Color(hex: "16875A")), ("R", Color(hex: "143A73"))]
+    private struct Item { let name: String; let who: Int; let amount: Double }
+    private static let people: [(name: String, initial: String, color: Color)] = [
+        ("Dewi", "D", Color(hex: "16875A")), ("Rizky", "R", Color(hex: "143A73")),
+    ]
     private let items = [
-        Item(name: "Belanja bulanan", who: 0, amount: "−Rp320.000"),
-        Item(name: "Listrik dan air", who: 1, amount: "−Rp450.000"),
-        Item(name: "Makan malam", who: 0, amount: "−Rp85.000"),
-        Item(name: "Bensin", who: 1, amount: "−Rp150.000"),
+        Item(name: "Belanja bulanan", who: 0, amount: 320_000),
+        Item(name: "Listrik dan air", who: 1, amount: 450_000),
+        Item(name: "Makan malam", who: 0, amount: 85_000),
+        Item(name: "Bensin", who: 1, amount: 150_000),
     ]
     @State private var shown = 0
+    @State private var typing: Int?
     @State private var headerOn = false
+    @State private var total = 0.0
+    @State private var landed = 0
 
     var body: some View {
         ZStack(alignment: .topLeading) {
-            header
-            VStack(spacing: 0) {
-                ForEach(items.indices, id: \.self) { i in row(i) }
+            header.offset(y: 6)
+            totalBlock.offset(y: 84)
+            ForEach(items.indices, id: \.self) { i in
+                slot(i).offset(y: 152 + CGFloat(i) * 54)
             }
-            .offset(y: 120)
         }
         .frame(width: 342, height: 372, alignment: .topLeading)
+        .sensoryFeedback(.impact(weight: .light), trigger: landed)
         .task(id: isActive) {
             if isActive {
-                if reduce { headerOn = true; shown = items.count; return }
+                if reduce { headerOn = true; shown = items.count; total = items.reduce(0) { $0 + $1.amount }; return }
                 try? await Task.sleep(for: .milliseconds(250))
                 withAnimation(.sp(150, 15)) { headerOn = true }
-                for _ in items {
-                    try? await Task.sleep(for: .milliseconds(380))
+                var sum = 0.0
+                for (i, item) in items.enumerated() {
+                    try? await Task.sleep(for: .milliseconds(420))
                     guard !Task.isCancelled else { return }
-                    withAnimation(.sp(170, 16)) { shown += 1 }
+                    withAnimation(.sp(200, 18)) { typing = i }
+                    try? await Task.sleep(for: .milliseconds(950))
+                    guard !Task.isCancelled else { return }
+                    sum += item.amount
+                    withAnimation(.sp(170, 16)) { typing = nil; shown = i + 1 }
+                    withAnimation(.easeOut(duration: 0.7)) { total = sum }
+                    landed += 1
                 }
             } else {
-                withAnimation(reduce ? .easeOut(duration: 0.15) : .sp(300, 26)) { headerOn = false; shown = 0 }
+                withAnimation(reduce ? .easeOut(duration: 0.15) : .sp(300, 26)) { headerOn = false; shown = 0; typing = nil; total = 0 }
             }
         }
     }
 
     private var header: some View {
         HStack(spacing: 14) {
-            Image(systemName: "house.fill").font(.system(size: 24)).foregroundStyle(.white)
-                .frame(width: 56, height: 56).background(Color.appPrimary, in: Circle())
-            VStack(alignment: .leading, spacing: 4) {
+            Image(systemName: "house.fill").font(.system(size: 22)).foregroundStyle(.white)
+                .frame(width: 52, height: 52).background(Color.appPrimary, in: Circle())
+            VStack(alignment: .leading, spacing: 5) {
                 Text("Rumah").font(.app(22, weight: .bold)).tracking(-0.3)
-                HStack(spacing: -8) {
-                    ForEach(Self.people.indices, id: \.self) { i in avatar(i, size: 24) }
+                HStack(spacing: -4) {
+                    ForEach(Self.people.indices, id: \.self) { i in
+                        avatar(i, size: 26)
+                            .scaleEffect(typing.map { items[$0].who == i } == true ? 1.2 : 1)
+                    }
                     Text("2 anggota").font(.app(13)).foregroundStyle(Color.appTextSecondary).padding(.leading, 14)
                 }
             }
@@ -638,7 +695,17 @@ private struct IntroWorkspaceScene: View {
         .frame(width: 342, alignment: .leading)
         .opacity(headerOn ? 1 : 0)
         .offset(y: headerOn ? 0 : 18)
-        .offset(y: 20)
+    }
+
+    private var totalBlock: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text("Pengeluaran bersama").font(.app(13)).foregroundStyle(Color.appTextSecondary)
+            CountingText(value: total) { $0.formattedAsCurrency() }
+                .font(.app(32, weight: .light)).tracking(-1).monospacedDigit()
+                .foregroundStyle(Color.appText)
+        }
+        .frame(width: 342, alignment: .leading)
+        .opacity(headerOn ? 1 : 0)
     }
 
     private func avatar(_ i: Int, size: CGFloat) -> some View {
@@ -647,22 +714,124 @@ private struct IntroWorkspaceScene: View {
             .overlay(Circle().stroke(Color.appBackground, lineWidth: 2))
     }
 
-    private func row(_ i: Int) -> some View {
-        let item = items[i], on = i < shown
-        return HStack(spacing: 12) {
-            Text(L(item.name)).font(.app(16)).foregroundStyle(Color.appText)
-            Spacer(minLength: 0)
-            Text(item.amount).font(.app(16)).monospacedDigit().foregroundStyle(Color.appText)
-            avatar(item.who, size: 28)
+    @ViewBuilder private func slot(_ i: Int) -> some View {
+        let item = items[i]
+        let edge: Edge = item.who == 0 ? .leading : .trailing
+        ZStack {
+            if i < shown {
+                row(item)
+                    .transition(.asymmetric(insertion: .move(edge: edge).combined(with: .opacity), removal: .opacity))
+            } else if typing == i {
+                bubble(item.who)
+                    .transition(.scale(scale: 0.6, anchor: item.who == 0 ? .leading : .trailing).combined(with: .opacity))
+            }
         }
-        .frame(width: 342, height: 56)
-        .overlay(alignment: .bottom) { Rectangle().fill(Color.appDivider).frame(height: 1) }
-        .opacity(on ? 1 : 0)
-        .offset(y: on ? 0 : 14)
+        .frame(width: 342, height: 54, alignment: .leading)
+    }
+
+    private func row(_ item: Item) -> some View {
+        HStack(spacing: 12) {
+            avatar(item.who, size: 32)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L(item.name)).font(.app(16)).foregroundStyle(Color.appText)
+                Text(L("dicatat %@", Self.people[item.who].name)).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+            }
+            Spacer(minLength: 0)
+            Text("−" + item.amount.formattedAsCurrency()).font(.app(16)).monospacedDigit().foregroundStyle(Color.appText)
+        }
+        .frame(width: 342, height: 54)
+    }
+
+    private func bubble(_ who: Int) -> some View {
+        HStack(spacing: 10) {
+            avatar(who, size: 32)
+            TimelineView(.animation(paused: reduce)) { context in
+                let t = context.date.timeIntervalSinceReferenceDate
+                HStack(spacing: 5) {
+                    ForEach(0..<3, id: \.self) { d in
+                        Circle().fill(Color.appTextSecondary).frame(width: 7, height: 7)
+                            .offset(y: reduce ? 0 : -4 * max(0, sin(t * 7 - Double(d) * 0.9)))
+                    }
+                }
+                .padding(.horizontal, 14).frame(height: 32)
+                .background(Color.appFill, in: Capsule())
+            }
+        }
     }
 }
 
-// MARK: - Slide 4: the draft waits for you
+// MARK: - Slide 4: reminders drop in like notifications
+
+private struct IntroReminderScene: View {
+    let isActive: Bool
+    let reduce: Bool
+
+    private struct Note { let title: String; let text: String }
+    private var notes: [Note] {
+        [Note(title: L("Tagihan %@", "BCA Visa"), text: L("%@ jatuh tempo besok.", "Rp3.339.832")),
+         Note(title: L("Langganan: %@", "Netflix"), text: L("Diperpanjang 3 hari lagi sebesar %@. Batalkan dulu kalau sudah tidak dipakai.", "Rp54.000")),
+         Note(title: L("%lld draf belum disimpan", 2), text: L("Simpan atau buang yang tidak perlu."))]
+    }
+    @State private var shown = 0
+
+    var body: some View {
+        VStack(spacing: 10) {
+            ForEach(notes.indices, id: \.self) { i in
+                card(notes[i])
+                    .offset(y: reduce || shown > i ? 0 : -80)
+                    .scaleEffect(reduce || shown > i ? 1 : 0.94, anchor: .top)
+                    .opacity(shown > i ? 1 : 0)
+                    .animation(reduce ? .easeOut(duration: 0.2) : shown > i ? .sp(170, 15) : .sp(380, 34), value: shown)
+            }
+        }
+        .frame(width: 342, height: 372, alignment: .top)
+        .sensoryFeedback(.impact(weight: .light), trigger: shown)
+        .task(id: isActive) {
+            if isActive {
+                if reduce { shown = notes.count; return }
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    for n in 1...notes.count {
+                        guard !Task.isCancelled else { return }
+                        shown = n
+                        try? await Task.sleep(for: .milliseconds(850))
+                    }
+                    try? await Task.sleep(for: .milliseconds(3200))
+                    guard !Task.isCancelled else { return }
+                    shown = 0
+                    try? await Task.sleep(for: .milliseconds(600))
+                }
+            } else {
+                shown = 0
+            }
+        }
+    }
+
+    private func card(_ note: Note) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 9).fill(Color.appBrand)
+                SakuLogoIcon(walletColor: .white, dashColor: .appBrand).padding(5)
+            }
+            .frame(width: 38, height: 38)
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(note.title).font(.app(15, weight: .semibold)).lineLimit(1)
+                    Spacer(minLength: 6)
+                    Text("sekarang").font(.app(12)).foregroundStyle(Color.appTextSecondary)
+                }
+                Text(note.text).font(.app(14)).foregroundStyle(Color.appText).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .foregroundStyle(Color.appText)
+        .padding(14)
+        .frame(width: 342, alignment: .topLeading)
+        .background(Color.appFill, in: RoundedRectangle(cornerRadius: 22))
+    }
+}
+
+// MARK: - Slide 5: the draft waits for you
 
 private struct IntroControlScene: View {
     let isActive: Bool

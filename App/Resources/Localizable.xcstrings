@@ -6863,16 +6863,6 @@
         }
       }
     },
-    "Catat cukup satu kalimat.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log it in one sentence."
-          }
-        }
-      }
-    },
     "Catat dari foto struk": {
       "localizations": {
         "en": {
@@ -7459,16 +7449,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try another word like “deposit”, “withdraw”, or a wallet name."
-          }
-        }
-      }
-    },
-    "Coba ketuk salah satu:": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try tapping one:"
           }
         }
       }
@@ -9513,6 +9493,16 @@
         }
       }
     },
+    "Draf muncul di sini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your draft appears here"
+          }
+        }
+      }
+    },
     "Draf yang belum disimpan dan semua pilihan yang diingat dihapus dari perangkat ini.": {
       "localizations": {
         "en": {
@@ -10873,12 +10863,12 @@
         }
       }
     },
-    "Halaman %lld dari 3": {
+    "Halaman %lld dari 5": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Page %lld of 3"
+            "value": "Page %lld of 5"
           }
         }
       }
@@ -13773,6 +13763,16 @@
         }
       }
     },
+    "Ketik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type"
+          }
+        }
+      }
+    },
     "Ketik 6 karakter dari temanmu": {
       "localizations": {
         "en": {
@@ -13789,16 +13789,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type or speak from Home"
-          }
-        }
-      }
-    },
-    "Ketik atau ucapkan, misalnya “kopi 25rb gopay”. Sisanya Sakuu yang rapikan.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Type or say it, for example “kopi 25rb gopay”. Sakuu tidies up the rest."
           }
         }
       }
@@ -13869,6 +13859,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retype your sentence, then send"
+          }
+        }
+      }
+    },
+    "Ketik, ucapkan, foto struk, atau bagikan dari aplikasi lain. Sakuu menyusunnya jadi draf untuk kamu cek.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type, speak, photograph a receipt, or share from another app. Sakuu turns it into a draft for you to check."
           }
         }
       }
@@ -18333,6 +18333,16 @@
         }
       }
     },
+    "Pengeluaran bersama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared spending"
+          }
+        }
+      }
+    },
     "Pengeluaran bulan ini": {
       "localizations": {
         "en": {
@@ -18559,6 +18569,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reminder before payday "
+          }
+        }
+      }
+    },
+    "Pengingat yang datang tepat waktu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminders that arrive on time."
           }
         }
       }
@@ -23433,6 +23453,16 @@
         }
       }
     },
+    "Smart Tracking, catat tanpa ribet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart Tracking, tracking without the hassle."
+          }
+        }
+      }
+    },
     "Smart tracker": {
       "localizations": {
         "en": {
@@ -24009,6 +24039,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your credit card bill is fully paid."
+          }
+        }
+      }
+    },
+    "Tagihan kartu, langganan yang akan diperpanjang, dan draf yang belum dicek. Kamu tidak perlu mengingat tanggalnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card bills, subscriptions about to renew, and drafts you haven't checked. You don't have to remember the dates."
           }
         }
       }
@@ -28321,6 +28361,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "bought %@"
+          }
+        }
+      }
+    },
+    "dicatat %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "recorded by %@"
           }
         }
       }
