@@ -6,22 +6,22 @@ enum DraftNotifier {
     /// userInfo value that makes a tap open Konfirmasi transaksi.
     static let route = "drafts"
 
-    /// "Uang masuk, cek sekarang!" with "BCA sebesar Rp25.000"; several drafts say how many. Still a draft, so the tap opens the queue.
+    /// "Pemasukan baru di draf" with "Rp25.000 di BCA. Ketuk untuk menyimpan."; several drafts say how many. Still a draft, so the tap opens the queue.
     @MainActor static func announce(_ drafts: [Draft]) async {
         guard let first = drafts.first else { return }
         guard drafts.count == 1, let amount = first.amount else {
-            await post(title: L("%lld draf baru, cek sekarang!", drafts.count), body: L("Ketuk untuk memeriksa dan menyimpan."), route: route)
+            await post(title: L("%lld draf baru", drafts.count), body: L("Ketuk untuk memeriksanya."), route: route)
             return
         }
         let title: String
         switch first.kind {
-        case .expense: title = L("Uang keluar, cek sekarang!")
-        case .income: title = L("Uang masuk, cek sekarang!")
-        case .transfer: title = L("Uang pindah, cek sekarang!")
-        case .cardPayment: title = L("Bayar kartu, cek sekarang!")
+        case .expense: title = L("Pengeluaran baru di draf")
+        case .income: title = L("Pemasukan baru di draf")
+        case .transfer: title = L("Transfer baru di draf")
+        case .cardPayment: title = L("Pembayaran kartu baru di draf")
         }
         let wallet = DraftStore.shared.accounts.first { $0.id == first.accountId }?.name ?? first.sourceName
-        let body = wallet.map { L("%@ sebesar %@", $0, amount.formattedAsCurrency()) } ?? amount.formattedAsCurrency()
+        let body = wallet.map { L("%@ di %@. Ketuk untuk menyimpan.", amount.formattedAsCurrency(), $0) } ?? L("%@. Ketuk untuk menyimpan.", amount.formattedAsCurrency())
         await post(title: title, body: body, route: route)
     }
 

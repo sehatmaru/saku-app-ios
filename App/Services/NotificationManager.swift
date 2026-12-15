@@ -32,7 +32,7 @@ final class NotificationManager: @unchecked Sendable {
     /// Three days before a renewal, so there's still time to cancel it.
     func schedule(for sub: CardSubscription) async {
         guard sub.isActive, let billingDate = sub.nextBillingDateAsDate else { return }
-        let body = L("%@ diperpanjang 3 hari lagi sebesar %@. Batalkan sebelum itu kalau sudah tidak dipakai.", sub.name, sub.amount.formattedAsCurrency())
+        let body = L("Diperpanjang 3 hari lagi sebesar %@. Batalkan dulu kalau sudah tidak dipakai.", sub.amount.formattedAsCurrency())
         await add(id: identifier(for: sub), title: L("Langganan: %@", sub.name), body: body, daysBefore: 3, date: billingDate, space: tag(sub.id))
     }
 
@@ -47,18 +47,18 @@ final class NotificationManager: @unchecked Sendable {
             await scheduleLateReminder(card: card, statement: statement, store: store)
             let amount = statement.remaining.formattedAsCurrency()
             await add(id: "card-due-\(card.id)-3", title: L("Tagihan %@", card.name),
-                      body: L("Tagihan %@ jatuh tempo 3 hari lagi.", amount), daysBefore: 3, date: statement.dueDate, space: tag(card.id))
+                      body: L("%@ jatuh tempo 3 hari lagi.", amount), daysBefore: 3, date: statement.dueDate, space: tag(card.id))
             await add(id: "card-due-\(card.id)-1", title: L("Tagihan %@", card.name),
-                      body: L("Tagihan %@ jatuh tempo besok. Bayar penuh supaya tidak kena bunga.", amount), daysBefore: 1, date: statement.dueDate, space: tag(card.id))
+                      body: L("%@ jatuh tempo besok.", amount), daysBefore: 1, date: statement.dueDate, space: tag(card.id))
         }
         // The statement after this one: set now, so a card still gets reminded when the app isn't opened between
         // its cut-off and its due date. The amount isn't known yet, so the text sends the user to the app.
         for (card, statement) in zip(cards, statements) where card.balance >= 1 {
             let day = TransactionDates.dayMonth.string(from: statement.nextDueDate)
             await add(id: "card-due-next-\(card.id)-3", title: L("Tagihan %@", card.name),
-                      body: L("Tagihan berikutnya jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.", day), daysBefore: 3, date: statement.nextDueDate, space: tag(card.id))
+                      body: L("Jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.", day), daysBefore: 3, date: statement.nextDueDate, space: tag(card.id))
             await add(id: "card-due-next-\(card.id)-1", title: L("Tagihan %@", card.name),
-                      body: L("Tagihan berikutnya jatuh tempo besok. Bayar penuh supaya tidak kena bunga."), daysBefore: 1, date: statement.nextDueDate, space: tag(card.id))
+                      body: L("Jatuh tempo besok. Buka Sakuu untuk melihat jumlahnya."), daysBefore: 1, date: statement.nextDueDate, space: tag(card.id))
         }
     }
 
@@ -87,8 +87,9 @@ final class NotificationManager: @unchecked Sendable {
     }
 
     static func lateText(card: Account, statement: CreditStatement) -> (title: String, body: String) {
-        (L("Tagihan %@ jatuh tempo %@", card.name, TransactionDates.dayMonth.string(from: statement.dueDate)),
-         L("%@ belum tercatat lunas. Sudah kamu bayar?", statement.remaining.formattedAsCurrency()))
+        (L("Tagihan %@", card.name),
+         L("%@ jatuh tempo %@ dan belum tercatat lunas. Sudah kamu bayar?", statement.remaining.formattedAsCurrency(),
+           TransactionDates.dayMonth.string(from: statement.dueDate)))
     }
 
     private static func lateInfo(cardId: String, statementDate: Date) -> [String: Any] {
@@ -138,8 +139,8 @@ final class NotificationManager: @unchecked Sendable {
         guard let fire = interval.nextFire(lastUpdated: last) else { return }
         let age = last.map { max(0, Calendar.current.dateComponents([.day], from: Calendar.current.startOfDay(for: $0),
                                                                     to: Calendar.current.startOfDay(for: fire)).day ?? 0) }
-        let body = age.map { L("%@ terakhir diperbarui %lld hari lalu", account.name, $0) } ?? L("Waktunya memperbarui nilai %@", account.name)
-        await add(id: id, title: account.name, body: body, daysBefore: 0, date: fire,
+        let body = age.map { L("Nilai %@ terakhir diperbarui %lld hari lalu.", account.name, $0) } ?? L("Nilai %@ belum pernah kamu perbarui.", account.name)
+        await add(id: id, title: L("Perbarui nilai investasi"), body: body, daysBefore: 0, date: fire,
                   userInfo: ["route": Self.investmentRoute, "accountId": account.id], space: tag(account.id))
     }
 
@@ -164,21 +165,9 @@ final class NotificationManager: @unchecked Sendable {
         InvestmentReminderStore().clearAll()
     }
 
-    // MARK: Saku Plus trial (Epic 11 US5)
-
-    static let plusTrialID = "plus-trial-ending"
-
-    /// Two days before a trial ends (day 5 of 7) at 09:00; gone as soon as it is not a trial any more.
-    func syncPlusTrialReminder(_ entitlement: Entitlement) async {
-        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.plusTrialID])
-        guard entitlement.status == .trial, let until = entitlement.until else { return }
-        let price = await MainActor.run { PlusPricing.price(entitlement.plan) }
-        let per = entitlement.plan == .monthly ? L("bulan") : L("tahun")
-        let body = price.map { L("Setelah itu ditagih %@ per %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.", $0, per) }
-            ?? L("Setelah itu ditagih sesuai harga di App Store. Batalkan kapan saja di Pengaturan iPhone › Apple ID.")
-        await add(id: Self.plusTrialID, title: L("Trial Sakuu Pro berakhir 2 hari lagi"),
-                  body: body,
-                  daysBefore: 2, date: until)
+    // The trial-ending reminder was removed; this clears one that an older build already scheduled.
+    func removePlusTrialReminder() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: ["plus-trial-ending"])
     }
 
     /// A one-off reminder at 09:00, `daysBefore` days before `date`; skipped once that's past.

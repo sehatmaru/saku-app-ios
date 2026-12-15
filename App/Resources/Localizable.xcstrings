@@ -131,12 +131,12 @@
         }
       }
     },
-    "%@ %@ menunggu. Ketuk untuk menyimpan atau membuangnya.": {
+    "%@ %@ masih menunggu.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ %@ is waiting. Tap to save or discard it."
+            "value": "%@ %@ is still waiting."
           }
         }
       }
@@ -197,16 +197,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ will be deleted. The wallets you made and all their transactions move to your Personal Workspace. Other members' wallets stay there."
-          }
-        }
-      }
-    },
-    "%@ belum tercatat lunas. Sudah kamu bayar?": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ isn't recorded as paid. Did you pay it?"
           }
         }
       }
@@ -311,6 +301,16 @@
         }
       }
     },
+    "%@ di %@. Ketuk untuk menyimpan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ at %@. Tap to save."
+          }
+        }
+      }
+    },
     "%@ diarsipkan": {
       "localizations": {
         "en": {
@@ -361,16 +361,6 @@
         }
       }
     },
-    "%@ diperpanjang 3 hari lagi sebesar %@. Batalkan sebelum itu kalau sudah tidak dipakai.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ renews in 3 days for %@. Cancel before then if you no longer use it."
-          }
-        }
-      }
-    },
     "%@ dipindah ke %@": {
       "localizations": {
         "en": {
@@ -417,6 +407,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ is now the Default Workspace"
+          }
+        }
+      }
+    },
+    "%@ jatuh tempo %@ dan belum tercatat lunas. Sudah kamu bayar?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ was due %@ and isn't recorded as paid. Did you pay it?"
+          }
+        }
+      }
+    },
+    "%@ jatuh tempo 3 hari lagi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is due in 3 days."
+          }
+        }
+      }
+    },
+    "%@ jatuh tempo besok.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is due tomorrow."
           }
         }
       }
@@ -591,16 +611,6 @@
         }
       }
     },
-    "%@ sebesar %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ for %@"
-          }
-        }
-      }
-    },
     "%@ sekarang": {
       "localizations": {
         "en": {
@@ -687,16 +697,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ is overdue"
-          }
-        }
-      }
-    },
-    "%@ terakhir diperbarui %lld hari lalu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ was last updated %lld days ago"
           }
         }
       }
@@ -887,6 +887,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, bill %@ overdue"
+          }
+        }
+      }
+    },
+    "%@. Ketuk untuk menyimpan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Tap to save."
           }
         }
       }
@@ -1303,12 +1313,22 @@
         }
       }
     },
-    "%lld draf baru, cek sekarang!": {
+    "%lld draf baru": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld new drafts, check now!"
+            "value": "%lld new drafts"
+          }
+        }
+      }
+    },
+    "%lld draf belum disimpan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld drafts not saved yet"
           }
         }
       }
@@ -2459,16 +2479,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Healthy reference"
-          }
-        }
-      }
-    },
-    "Ada %lld draf belum dicek": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%lld drafts not checked yet"
           }
         }
       }
@@ -4159,16 +4169,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Card payment"
-          }
-        }
-      }
-    },
-    "Bayar kartu, cek sekarang!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Card payment, check now!"
           }
         }
       }
@@ -8793,6 +8793,16 @@
         }
       }
     },
+    "Diperpanjang 3 hari lagi sebesar %@. Batalkan dulu kalau sudah tidak dipakai.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renews in 3 days for %@. Cancel first if you no longer use it."
+          }
+        }
+      }
+    },
     "Dipilih otomatis saat mencatat transaksi": {
       "localizations": {
         "en": {
@@ -12163,6 +12173,16 @@
         }
       }
     },
+    "Jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due %@. Open Sakuu to see the amount."
+          }
+        }
+      }
+    },
     "Jatuh tempo %@. Kalau sudah kamu bayar di luar Sakuu, catat supaya terpakai dan status kartu tetap akurat.": {
       "localizations": {
         "en": {
@@ -12179,6 +12199,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Due %@. Have you paid it?"
+          }
+        }
+      }
+    },
+    "Jatuh tempo besok. Buka Sakuu untuk melihat jumlahnya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Due tomorrow. Open Sakuu to see the amount."
           }
         }
       }
@@ -14093,22 +14123,12 @@
         }
       }
     },
-    "Ketuk untuk memeriksa dan menyimpan.": {
+    "Ketuk untuk memeriksanya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap to check and save."
-          }
-        }
-      }
-    },
-    "Ketuk untuk menyimpan atau membuang.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap to save or discard."
+            "value": "Tap to review them."
           }
         }
       }
@@ -17133,12 +17153,32 @@
         }
       }
     },
+    "Nilai %@ belum pernah kamu perbarui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You haven't updated the value of %@ yet."
+          }
+        }
+      }
+    },
     "Nilai %@ hanya berubah saat kamu memperbaruinya. Kami bisa mengingatkanmu pukul 09.00.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The value of %@ only changes when you update it. We can remind you at 09:00."
+          }
+        }
+      }
+    },
+    "Nilai %@ terakhir diperbarui %lld hari lalu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The value of %@ was last updated %lld days ago."
           }
         }
       }
@@ -17933,6 +17973,16 @@
         }
       }
     },
+    "Pemasukan baru di draf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New income in drafts"
+          }
+        }
+      }
+    },
     "Pemasukan belum tercatat.": {
       "localizations": {
         "en": {
@@ -18049,6 +18099,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payment successful"
+          }
+        }
+      }
+    },
+    "Pembayaran kartu baru di draf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New card payment in drafts"
           }
         }
       }
@@ -18259,6 +18319,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ spending is up %lld%% against the previous 3-period average, from %@ to %@."
+          }
+        }
+      }
+    },
+    "Pengeluaran baru di draf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New expense in drafts"
           }
         }
       }
@@ -18599,6 +18669,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update value"
+          }
+        }
+      }
+    },
+    "Perbarui nilai investasi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update your investment value"
           }
         }
       }
@@ -22353,26 +22433,6 @@
         }
       }
     },
-    "Setelah itu ditagih %@ per %@. Batalkan kapan saja di Pengaturan iPhone › Apple ID.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After that you are charged %@ per %@. Cancel any time in iPhone Settings › Apple ID."
-          }
-        }
-      }
-    },
-    "Setelah itu ditagih sesuai harga di App Store. Batalkan kapan saja di Pengaturan iPhone › Apple ID.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "After that you are billed at the App Store price. Cancel anytime in iPhone Settings › Apple ID."
-          }
-        }
-      }
-    },
     "Setelah itu, %@ kembali normal.": {
       "localizations": {
         "en": {
@@ -22729,6 +22789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep Memory on the server"
+          }
+        }
+      }
+    },
+    "Simpan atau buang yang tidak perlu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save or discard what you don't need."
           }
         }
       }
@@ -23743,36 +23813,6 @@
         }
       }
     },
-    "Tagihan %@ jatuh tempo %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ bill was due %@"
-          }
-        }
-      }
-    },
-    "Tagihan %@ jatuh tempo 3 hari lagi.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your %@ bill is due in 3 days."
-          }
-        }
-      }
-    },
-    "Tagihan %@ jatuh tempo besok. Bayar penuh supaya tidak kena bunga.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your %@ bill is due tomorrow. Pay in full to avoid interest."
-          }
-        }
-      }
-    },
     "Tagihan %@ jatuh tempo hari ini": {
       "localizations": {
         "en": {
@@ -23819,26 +23859,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next bill"
-          }
-        }
-      }
-    },
-    "Tagihan berikutnya jatuh tempo %@. Buka Sakuu untuk melihat jumlahnya.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your next bill is due %@. Open Sakuu to see the amount."
-          }
-        }
-      }
-    },
-    "Tagihan berikutnya jatuh tempo besok. Bayar penuh supaya tidak kena bunga.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your next bill is due tomorrow. Pay in full to avoid interest."
           }
         }
       }
@@ -26845,6 +26865,16 @@
         }
       }
     },
+    "Transfer baru di draf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New transfer in drafts"
+          }
+        }
+      }
+    },
     "Transfer ke Budi": {
       "localizations": {
         "en": {
@@ -26931,16 +26961,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your %@ trial has ended"
-          }
-        }
-      }
-    },
-    "Trial Sakuu Pro berakhir 2 hari lagi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Your Sakuu Pro trial ends in 2 days"
           }
         }
       }
@@ -27165,42 +27185,12 @@
         }
       }
     },
-    "Uang keluar, cek sekarang!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Money out, check now!"
-          }
-        }
-      }
-    },
     "Uang masuk ke dompet": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Money arrives in the wallet"
-          }
-        }
-      }
-    },
-    "Uang masuk, cek sekarang!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Money in, check now!"
-          }
-        }
-      }
-    },
-    "Uang pindah, cek sekarang!": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Money moved, check now!"
           }
         }
       }
@@ -27671,16 +27661,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Verify the email of this Google account first, then try again. Your data is still safe."
-          }
-        }
-      }
-    },
-    "Waktunya memperbarui nilai %@": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Time to update the value of %@"
           }
         }
       }

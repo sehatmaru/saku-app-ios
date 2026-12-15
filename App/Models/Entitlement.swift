@@ -129,7 +129,7 @@ final class PlusStore: ObservableObject {
         } else if new.isPlus() {
             defaults.set(false, forKey: Self.wasTrialKey)
         }
-        Task { await NotificationManager.shared.syncPlusTrialReminder(new) }
+        NotificationManager.shared.removePlusTrialReminder()
     }
 
     /// The "trial was on / summary seen" flags belong to one account. A different account on this device (signed in after a

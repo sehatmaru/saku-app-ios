@@ -32,17 +32,17 @@ enum DraftReminder {
         center.removePendingNotificationRequests(withIdentifiers: ids)
         guard SmartTrackerWays.reminder, let oldest = drafts.map(\.createdAt).min() else { return }
         let count = drafts.count
-        let title = L("Ada %lld draf belum dicek", count)
-        let body = count == 1 ? singleBody(drafts[0]) : L("Ketuk untuk menyimpan atau membuang.")
+        let title = L("%lld draf belum disimpan", count)
+        let body = count == 1 ? singleBody(drafts[0]) : L("Simpan atau buang yang tidak perlu.")
         for (h, date) in fireDates(oldest: oldest) {
             schedule(id: "draft-reminder-\(h)", title: title, body: body, at: date, center: center)
         }
     }
 
     @MainActor private static func singleBody(_ d: Draft) -> String {
-        guard let amount = d.amount else { return L("Ketuk untuk menyimpan atau membuang.") }
+        guard let amount = d.amount else { return L("Simpan atau buang yang tidak perlu.") }
         let kind = d.kind == .income ? L("Pemasukan") : d.kind == .expense ? L("Pengeluaran") : L("Transfer")
-        return L("%@ %@ menunggu. Ketuk untuk menyimpan atau membuangnya.", kind, amount.formattedAsCurrency())
+        return L("%@ %@ masih menunggu.", kind, amount.formattedAsCurrency())
     }
 
     private static func schedule(id: String, title: String, body: String, at date: Date, center: UNUserNotificationCenter) {
@@ -69,8 +69,8 @@ enum DraftReminder {
             return "Izin notifikasi Sakuu mati. Nyalakan di Pengaturan iOS > Notifikasi > Sakuu."
         }
         let content = UNMutableNotificationContent()
-        content.title = L("Ada %lld draf belum dicek", 1)
-        content.body = L("%@ %@ menunggu. Ketuk untuk menyimpan atau membuangnya.", L("Pengeluaran"), 25_000.0.formattedAsCurrency())
+        content.title = L("%lld draf belum disimpan", 1)
+        content.body = L("%@ %@ masih menunggu.", L("Pengeluaran"), 25_000.0.formattedAsCurrency())
         content.sound = .default
         content.userInfo = ["route": DraftNotifier.route]
         do {
