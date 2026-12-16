@@ -25273,6 +25273,16 @@
         }
       }
     },
+    "Tentang Sakuu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About Sakuu"
+          }
+        }
+      }
+    },
     "Terakhir dipakai": {
       "localizations": {
         "en": {

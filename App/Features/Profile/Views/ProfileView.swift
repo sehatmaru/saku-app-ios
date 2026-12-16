@@ -96,7 +96,8 @@ struct ProfileView: View {
                         dataSection.stEnter(3)
                         featureSection.stEnter(4)
                         appearanceSection.stEnter(5)
-                        accountSection.stEnter(6)
+                        aboutSection.stEnter(6)
+                        accountSection.stEnter(7)
                         Text(authViewModel.currentUser?.isGuest == true
                              ? "Sakuu \(appVersion)"
                              : L("Bergabung sejak %@", memberSinceDate) + " · Sakuu \(appVersion)")
@@ -106,7 +107,7 @@ struct ProfileView: View {
                             .frame(maxWidth: .infinity)
                             .padding(.top, 18)
                             .padding(.bottom, 96) // room for the floating ✦
-                            .stEnter(7)
+                            .stEnter(8)
                     }
                     .padding(.horizontal, 24)
                 }
@@ -500,20 +501,9 @@ struct ProfileView: View {
         }
     }
 
-    private var accountSection: some View {
+    private var aboutSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            sectionCaption(L("Akun"))
-
-            // guests take no part in referrals: no menu, no code (K6)
-            if authViewModel.currentUser?.isGuest == false {
-                NavigationLink(destination: ReferralView().detailPage()) {
-                    row(icon: "person.2", title: L("Ajak teman"),
-                        subtitle: plus.isPlus ? L("Bagikan kodemu ke teman") : L("Dapat +10 bantuan AI per teman")) { chevron }
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(RowPressStyle())
-                
-            }
+            sectionCaption(L("Tentang Sakuu"))
 
             NavigationLink(destination: ReleaseHistoryView().detailPage()) {
                 row(icon: "clock.arrow.circlepath", title: L("Change log")) { chevron }
@@ -543,6 +533,23 @@ struct ProfileView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(RowPressStyle())
+        }
+    }
+
+    private var accountSection: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            sectionCaption(L("Akun"))
+
+            // guests take no part in referrals: no menu, no code (K6)
+            if authViewModel.currentUser?.isGuest == false {
+                NavigationLink(destination: ReferralView().detailPage()) {
+                    row(icon: "person.2", title: L("Ajak teman"),
+                        subtitle: plus.isPlus ? L("Bagikan kodemu ke teman") : L("Dapat +10 bantuan AI per teman")) { chevron }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(RowPressStyle())
+                
+            }
 
             #if DEBUG
             do {
