@@ -35,7 +35,13 @@ struct WorkspaceBadge: View {
             if let image {
                 Image(uiImage: image).resizable().scaledToFill()
             } else if let raw = imageUrl, !raw.isEmpty, let url = URL(string: raw) {
-                AsyncImage(url: url) { loaded in loaded.resizable().scaledToFill() } placeholder: { Color.clear }
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let loaded): loaded.resizable().scaledToFill()
+                    case .empty: Color.appFill.shimmer()
+                    default: Color.clear
+                    }
+                }
             }
         }
         .frame(width: size, height: size)

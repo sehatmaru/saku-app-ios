@@ -194,7 +194,7 @@ struct ProfileView: View {
         let isGuest = authViewModel.currentUser?.isGuest == true
         return HStack(spacing: 14) {
             InitialsAvatar(initials: authViewModel.currentUser?.initials ?? "U", size: 56, fontSize: 20,
-                           image: authViewModel.avatarImage)
+                           image: authViewModel.avatarImage, isLoading: authViewModel.isLoadingAvatar)
             VStack(alignment: .leading, spacing: 2) {
                 Text(authViewModel.currentUser?.fullName ?? "User")
                     .font(.app(20, weight: .semibold))
@@ -244,7 +244,7 @@ struct ProfileView: View {
         return VStack(alignment: .leading, spacing: 16) {
             HStack(spacing: 14) {
                 InitialsAvatar(initials: authViewModel.currentUser?.initials ?? "U", size: 56, fontSize: 20,
-                               image: authViewModel.avatarImage)
+                               image: authViewModel.avatarImage, isLoading: authViewModel.isLoadingAvatar)
                     .overlay(Circle().strokeBorder(.white.opacity(0.9), lineWidth: 3))
                     .overlay(alignment: .bottomTrailing) {
                         Image(systemName: "crown.fill").font(.system(size: 12)).foregroundStyle(Color.appInvestment)
@@ -752,7 +752,7 @@ struct ProfileEditView: View {
                 Circle().strokeBorder(Color.appPrimary.opacity(0.25), lineWidth: 2).frame(width: 104, height: 104)
                 // tapping the avatar changes the photo; it saves as soon as one is picked
                 PhotosPicker(selection: $pickerItem, matching: .images) {
-                    InitialsAvatar(initials: initials, size: 92, fontSize: 32, image: photo)
+                    InitialsAvatar(initials: initials, size: 92, fontSize: 32, image: photo, isLoading: authViewModel.isLoadingAvatar)
                         .overlay { if isSavingPhoto { Circle().fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
                 }
                 .buttonStyle(.plain)

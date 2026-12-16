@@ -164,7 +164,13 @@ struct MemberAvatar: View {
             Circle().fill(Color.appFill)
             Text(member.initial).font(.app(size * 0.4, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
             if let raw = member.avatarUrl, let url = URL(string: raw) {
-                AsyncImage(url: url) { image in image.resizable().scaledToFill() } placeholder: { Color.clear }
+                AsyncImage(url: url) { phase in
+                    switch phase {
+                    case .success(let image): image.resizable().scaledToFill()
+                    case .empty: Color.appFill.shimmer()
+                    default: Color.clear
+                    }
+                }
                     .clipShape(Circle())
             }
         }
