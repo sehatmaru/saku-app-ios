@@ -46,7 +46,6 @@ struct AccountListView: View {
     /// Perbarui nilai for an investment wallet.
     @State private var updatingValue: Account?
     /// "Mau diingatkan?", once, after the first investment wallet is made.
-    @State private var reminderOffer: Account?
     @ObservedObject private var notificationRouter = NotificationRouter.shared
     /// Setor ke aset / Tarik dari aset, started from an investment wallet.
     @State private var assetTransfer: AssetTransferRoute?
@@ -66,7 +65,6 @@ struct AccountListView: View {
     @State private var moving: Account?
     @ObservedObject private var workspaceStore = WorkspaceStore.shared
     @State private var makingMain: Account?
-    @State private var reminding: Account?
     /// Rolls the hero's numbers in; replayed when the page opens and when a card closes.
     @State private var odometerOn = false
 
@@ -240,9 +238,6 @@ struct AccountListView: View {
                     makeDefault(account)
                 }
             }
-            .sheet(item: $reminding) { account in
-                InvestmentReminderSheet(account: account, transactions: accountTransactions[account.id] ?? [], offer: false)
-            }
                 .fullScreenCover(item: $payCard) { card in
                 if let statement = viewModel.statement(for: card, transactions: accountTransactions[card.id] ?? []) {
                     PayCardBillSheet(card: card, statement: statement, wallets: viewModel.accounts,
@@ -271,9 +266,6 @@ struct AccountListView: View {
                     return ok
                 }
             }
-            .sheet(item: $reminderOffer) { account in
-                InvestmentReminderSheet(account: account, transactions: accountTransactions[account.id] ?? [], offer: true)
-            }
             .onChange(of: notificationRouter.pendingInvestmentId) { _, _ in openReminderTarget() }
             .onChange(of: viewModel.accounts.count) { _, _ in openReminderTarget(); openRequestedCard() }
             .onAppear { openReminderTarget(); openRequestedCard() }
@@ -300,7 +292,6 @@ struct AccountListView: View {
                 if let userId = authViewModel.currentUser?.id {
                     AddWalletView(isLimited: { FreeLimits.isWalletLimited($0, in: viewModel.accounts, isPlus: plus.isPlus) },
                                   nameTaken: { name, type in viewModel.isNameTaken(name, type: type) }) { wallet in
-                        let firstInvestment = wallet.type == .investment && !viewModel.accounts.contains(where: \.isInvestment)
                         let success = await viewModel.addAccount(
                             name: wallet.name, type: wallet.type, openingBalance: wallet.balance, icon: wallet.icon,
                             userId: userId, creditLimit: wallet.creditLimit, dueDate: wallet.dueDate,
@@ -309,10 +300,6 @@ struct AccountListView: View {
                             makeDefault: wallet.isDefault)
                         if success {
                             await syncAccountTransactions(userId: userId)
-                            if firstInvestment, !InvestmentReminderStore().wasOffered, let created = viewModel.accounts.last(where: \.isInvestment) {
-                                // after the Tambah dompet screen has closed
-                                Task { try? await Task.sleep(for: .milliseconds(700)); reminderOffer = created }
-                            }
                         }
                         return success
                     }
@@ -839,11 +826,6 @@ struct AccountListView: View {
                     listRow("arrow.triangle.2.circlepath", L("Perbarui nilai"), tint: .appPrimary) { updatingValue = account }
                     listRow("arrow.left.arrow.right", L("Transfer")) { transferFrom = account }
                     listRow("clock.arrow.circlepath", L("Riwayat")) { path.append(WalletHistoryRoute(account: account)) }
-                }
-                listSection(L("Pengaturan")) {
-                    let reminder = InvestmentReminderStore().interval(for: account.id)
-                    listRow("bell", L("Pengingat"), detail: reminder == .off ? nil : L("Diingatkan pukul 09.00"),
-                            value: reminder.title) { reminding = account }
                 }
                 listSection(L("Lainnya")) {
                     moveRow(account)

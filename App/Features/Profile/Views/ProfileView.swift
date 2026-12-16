@@ -567,7 +567,7 @@ struct ProfileView: View {
 
     private var appearanceSection: some View {
         VStack(alignment: .leading, spacing: 0) {
-            sectionCaption(L("Tampilan"))
+            sectionCaption(L("Pengaturan"))
 
             Button { showsTheme = true } label: {
                 row(icon: "moon", title: L("Tema")) {
@@ -591,6 +591,11 @@ struct ProfileView: View {
             }
             .buttonStyle(RowPressStyle())
 
+            NavigationLink(destination: NotificationSettingsView().detailPage()) {
+                row(icon: "bell", title: L("Notifikasi")) { chevron }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(RowPressStyle())
         }
     }
 

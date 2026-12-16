@@ -8,7 +8,7 @@ enum DraftNotifier {
 
     /// "Pemasukan baru di draf" with "Rp25.000 di BCA. Ketuk untuk menyimpan."; several drafts say how many. Still a draft, so the tap opens the queue.
     @MainActor static func announce(_ drafts: [Draft]) async {
-        guard let first = drafts.first else { return }
+        guard NotificationPrefs.isOn(.draftNew), let first = drafts.first else { return }
         guard drafts.count == 1, let amount = first.amount else {
             await post(title: L("%lld draf baru", drafts.count), body: L("Ketuk untuk memeriksanya."), route: route)
             return
@@ -30,7 +30,9 @@ enum DraftNotifier {
 
     private static func post(title: String, body: String, route: String?) async {
         let center = UNUserNotificationCenter.current()
-        guard (try? await center.requestAuthorization(options: [.alert, .badge])) == true else { return }
+        await NotificationManager.shared.requestPermissionIfNeeded()
+        let status = await center.notificationSettings().authorizationStatus
+        guard status == .authorized || status == .provisional else { return }
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body

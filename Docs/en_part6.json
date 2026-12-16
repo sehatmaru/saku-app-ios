@@ -2279,5 +2279,20 @@
   "Kirim data pemakaian": "Send usage data",
   "Tidak kirim apa pun": "Send nothing",
   "Data pemakaian tanpa nominal, nama, dan catatan.": "Usage data without amounts, names, and notes.",
-  "Tentang Sakuu": "About Sakuu"
+  "Tentang Sakuu": "About Sakuu",
+  "Kartu lewat jatuh tempo": "Card past due",
+  "Langganan dan tagihan berulang": "Subscriptions and recurring bills",
+  "Draf baru masuk": "New draft",
+  "Draf belum disimpan": "Unsaved drafts",
+  "Nilai investasi": "Investment value",
+  "3 hari dan 1 hari sebelum jatuh tempo": "3 days and 1 day before it is due",
+  "Menanyakan apakah tagihan sudah kamu bayar": "Asks whether you paid the bill",
+  "3 hari sebelum diperpanjang": "3 days before it renews",
+  "Saat Catat otomatis membuat draf": "When Record automatically makes a draft",
+  "5 jam dan 1 hari setelah draf masuk": "5 hours and 1 day after a draft arrives",
+  "Mengingatkan memperbarui nilai": "Reminds you to update the value",
+  "Seberapa sering": "How often",
+  "Notifikasi Sakuu mati": "Sakuu notifications are off",
+  "Nyalakan di Pengaturan iPhone supaya pengingat bisa sampai.": "Turn them on in iPhone Settings so reminders can reach you.",
+  "Buka Pengaturan iPhone": "Open iPhone Settings"
 }

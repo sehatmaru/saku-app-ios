@@ -18,7 +18,16 @@ final class NotificationManager: @unchecked Sendable {
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .notDetermined else { return }
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        NotificationPrefs.setAll(granted)
         Analytics.track(.notificationPermission, ["result": granted ? "granted" : "denied"])
+    }
+
+    /// Switch off: whatever this type still has waiting goes. Switch on: the next Beranda load schedules it again.
+    func removePending(for kind: NotificationKind) async {
+        guard let prefix = kind.pendingPrefix else { return }
+        let center = UNUserNotificationCenter.current()
+        let ids = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        center.removePendingNotificationRequests(withIdentifiers: ids)
     }
 
     /// Drops every reminder still waiting (account reset).
@@ -134,7 +143,7 @@ final class NotificationManager: @unchecked Sendable {
         let center = UNUserNotificationCenter.current()
         let id = Self.investmentPrefix + account.id
         center.removePendingNotificationRequests(withIdentifiers: [id])
-        let interval = InvestmentReminderStore().interval(for: account.id)
+        let interval = NotificationPrefs.investmentInterval
         guard account.isInvestment, account.isActive else { return }
         let last = InvestmentSummary(account: account, transactions: transactions).lastUpdated
         guard let fire = interval.nextFire(lastUpdated: last) else { return }
@@ -163,7 +172,7 @@ final class NotificationManager: @unchecked Sendable {
         let center = UNUserNotificationCenter.current()
         let ids = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(Self.investmentPrefix) }
         center.removePendingNotificationRequests(withIdentifiers: ids)
-        InvestmentReminderStore().clearAll()
+        InvestmentReminderStore.clearAll()
     }
 
     // The trial-ending reminder was removed; this clears one that an older build already scheduled.
@@ -174,6 +183,8 @@ final class NotificationManager: @unchecked Sendable {
     /// A one-off reminder at 09:00, `daysBefore` days before `date`; skipped once that's past.
     private func add(id: String, title: String, body: String, daysBefore: Int, date: Date,
                      category: String? = nil, userInfo: [String: Any] = [:], space: SpaceTag? = nil) async {
+        await NotificationPrefs.migrateIfNeeded()
+        if let kind = NotificationKind.owning(id: id), !NotificationPrefs.isOn(kind) { return }
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional else { return }

@@ -30,7 +30,7 @@ enum DraftReminder {
     @MainActor static func reschedule(_ drafts: [Draft]) {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: ids)
-        guard SmartTrackerWays.reminder, let oldest = drafts.map(\.createdAt).min() else { return }
+        guard NotificationPrefs.isOn(.draftReminder), let oldest = drafts.map(\.createdAt).min() else { return }
         let count = drafts.count
         let title = L("%lld draf belum disimpan", count)
         let body = count == 1 ? singleBody(drafts[0]) : L("Simpan atau buang yang tidak perlu.")

@@ -9,7 +9,6 @@ struct SmartTrackerSettingsView: View {
     @AppStorage(SmartTrackerConsent.key) private var aiOn = false
     @State private var plusReason: PlusReason?
     @State private var siri = SmartTrackerWays.siri
-    @State private var reminder = SmartTrackerWays.reminder
     @State private var showsConsent = false
     @State private var failed = false
 
@@ -35,12 +34,6 @@ struct SmartTrackerSettingsView: View {
                 }
 
                 if !isGuest { autoRecordRow }
-
-                sectionLabel(L("Pengingat"))
-                wayRow(.reminder, L("Diingatkan 5 jam dan 1 hari setelah draf masuk")) {
-                    Toggle(SmartWay.reminder.title, isOn: Binding(get: { reminder }, set: { reminder = $0; SmartTrackerWays.reminder = $0; DraftStore.shared.rescheduleReminder(); Analytics.track(.settingChanged, ["setting": "draft_reminder", "value": $0 ? "on" : "off"]) }))
-                        .labelsHidden().tint(Color.appPrimary)
-                }
 
                 privacyRow.padding(.bottom, 40)
             }

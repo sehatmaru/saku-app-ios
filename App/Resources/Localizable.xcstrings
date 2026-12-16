@@ -2283,12 +2283,32 @@
         }
       }
     },
+    "3 hari dan 1 hari sebelum jatuh tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 days and 1 day before it is due"
+          }
+        }
+      }
+    },
     "3 hari puncak": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Top 3 days"
+          }
+        }
+      }
+    },
+    "3 hari sebelum diperpanjang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3 days before it renews"
           }
         }
       }
@@ -2309,6 +2329,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "30 days"
+          }
+        }
+      }
+    },
+    "5 jam dan 1 hari setelah draf masuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 hours and 1 day after a draft arrives"
           }
         }
       }
@@ -6273,6 +6303,16 @@
         }
       }
     },
+    "Buka Pengaturan iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open iPhone Settings"
+          }
+        }
+      }
+    },
     "Buka Profil, lalu Hapus akun. Datamu dihapus permanen setelah 30 hari.": {
       "localizations": {
         "en": {
@@ -9433,12 +9473,32 @@
         }
       }
     },
+    "Draf baru masuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New draft"
+          }
+        }
+      }
+    },
     "Draf baru muncul di sini saat Smart Tracker membacanya.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "New drafts show up here when Smart Tracker reads them."
+          }
+        }
+      }
+    },
+    "Draf belum disimpan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unsaved drafts"
           }
         }
       }
@@ -12983,6 +13043,16 @@
         }
       }
     },
+    "Kartu lewat jatuh tempo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card past due"
+          }
+        }
+      }
+    },
     "Kas": {
       "localizations": {
         "en": {
@@ -14753,6 +14823,16 @@
         }
       }
     },
+    "Langganan dan tagihan berulang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscriptions and recurring bills"
+          }
+        }
+      }
+    },
     "Langganan di Apple ID ini sedang dipakai akun Sakuu lain. Akun itu kembali ke paket Gratis.": {
       "localizations": {
         "en": {
@@ -16443,6 +16523,16 @@
         }
       }
     },
+    "Menanyakan apakah tagihan sudah kamu bayar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks whether you paid the bill"
+          }
+        }
+      }
+    },
     "Menautkan akun…": {
       "localizations": {
         "en": {
@@ -16559,6 +16649,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Following the 1st"
+          }
+        }
+      }
+    },
+    "Mengingatkan memperbarui nilai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminds you to update the value"
           }
         }
       }
@@ -17333,6 +17433,16 @@
         }
       }
     },
+    "Nilai investasi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investment value"
+          }
+        }
+      }
+    },
     "Nilai saat ini": {
       "localizations": {
         "en": {
@@ -17573,6 +17683,16 @@
         }
       }
     },
+    "Notifikasi Sakuu mati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu notifications are off"
+          }
+        }
+      }
+    },
     "Notifikasi aplikasi": {
       "localizations": {
         "en": {
@@ -17749,6 +17869,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turn on Smart Tracker"
+          }
+        }
+      }
+    },
+    "Nyalakan di Pengaturan iPhone supaya pengingat bisa sampai.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn them on in iPhone Settings so reminders can reach you."
           }
         }
       }
@@ -20813,6 +20943,16 @@
         }
       }
     },
+    "Saat Catat otomatis membuat draf": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When Record automatically makes a draft"
+          }
+        }
+      }
+    },
     "Saat daftar dengan kodemu, setelah transaksi pertamanya.": {
       "localizations": {
         "en": {
@@ -21719,6 +21859,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "How far your spending is through this month's budget."
+          }
+        }
+      }
+    },
+    "Seberapa sering": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How often"
           }
         }
       }
