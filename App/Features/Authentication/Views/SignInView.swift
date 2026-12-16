@@ -58,6 +58,7 @@ struct SignInView: View {
         }
         .background(Color.appBrand.ignoresSafeArea())
         .onAppear {
+            AppUpdateStore.shared.markInstallFresh()
             authViewModel.errorMessage = nil
             playLogo()
         }

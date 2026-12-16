@@ -124,6 +124,7 @@ struct SetupOnboardingView: View {
         }
         .animation(.easeOut(duration: 0.2), value: phase)
         .onAppear {
+            AppUpdateStore.shared.markInstallFresh()
             authViewModel.errorMessage = nil
             restoreDraft()
             if name.isEmpty { name = initialName }

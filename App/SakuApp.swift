@@ -80,6 +80,7 @@ struct RootView: View {
                 // another account (switched from a guest) starts Beranda over
                 DashboardView()
                     .id(dashboardIdentity)
+                    .appUpdateHost()
                     .transition(.opacity)
             } else if !hasSeenOnboarding {
                 // the intro melts away while the sign-in screen rises

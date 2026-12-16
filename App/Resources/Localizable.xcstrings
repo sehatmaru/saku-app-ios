@@ -2493,6 +2493,16 @@
         }
       }
     },
+    "Ada versi baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New version available"
+          }
+        }
+      }
+    },
     "Ajak pasangan, keluarga, atau rekan usaha. Setiap catatan menunjukkan siapa yang mencatat. Workspace Pribadi-mu tetap milikmu sendiri.": {
       "localizations": {
         "en": {
@@ -7179,6 +7189,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Their records stay in this Workspace."
+          }
+        }
+      }
+    },
+    "Catatan tiap versi akan muncul di sini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notes for each version will show up here."
           }
         }
       }
@@ -18703,6 +18723,16 @@
         }
       }
     },
+    "Perbarui Sakuu untuk lanjut": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Sakuu to continue"
+          }
+        }
+      }
+    },
     "Perbarui nilai": {
       "localizations": {
         "en": {
@@ -20569,6 +20599,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transaction history stays saved"
+          }
+        }
+      }
+    },
+    "Riwayat versi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version history"
+          }
+        }
+      }
+    },
+    "Riwayat versi belum bisa dimuat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version history could not be loaded."
           }
         }
       }
@@ -27725,6 +27775,46 @@
         }
       }
     },
+    "Versi %@ (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%lld)"
+          }
+        }
+      }
+    },
+    "Versi %@ (%lld) sudah tersedia.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ (%lld) is available."
+          }
+        }
+      }
+    },
+    "Versi yang kamu pakai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your version"
+          }
+        }
+      }
+    },
+    "Versi yang kamu pakai sudah tidak bisa dipakai lagi. Perbarui ke versi terbaru untuk melanjutkan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The version you have can no longer be used. Update to the latest version to continue."
+          }
+        }
+      }
+    },
     "Warna": {
       "localizations": {
         "en": {
@@ -28061,6 +28151,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What will be rated"
+          }
+        }
+      }
+    },
+    "Yang baru di Sakuu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new in Sakuu"
           }
         }
       }

@@ -63,6 +63,7 @@ struct OnboardingView: View {
         .sensoryFeedback(.selection, trigger: act)
         .onChange(of: act) { _, i in Analytics.track(.onboardingSlideViewed, ["slide": .int(i + 1)]) }
         .task {
+            AppUpdateStore.shared.markInstallFresh()
             Analytics.track(.onboardingSlideViewed, ["slide": 1])
             try? await Task.sleep(for: .milliseconds(150))
             started = true

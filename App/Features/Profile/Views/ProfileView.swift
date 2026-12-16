@@ -508,6 +508,13 @@ struct ProfileView: View {
                 
             }
 
+            NavigationLink(destination: ReleaseHistoryView().detailPage()) {
+                row(icon: "clock.arrow.circlepath", title: L("Riwayat versi"),
+                    subtitle: L("Versi %@ (%lld)", AppUpdateStore.currentVersion, AppUpdateStore.currentBuild)) { chevron }
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(RowPressStyle())
+
             ForEach([("lock.shield", L("Kebijakan Privasi"), LegalLinks.privacy), ("doc.text", L("Syarat dan Ketentuan"), LegalLinks.terms)], id: \.1) { icon, title, url in
                 Link(destination: url) {
                     row(icon: icon, title: title) {
