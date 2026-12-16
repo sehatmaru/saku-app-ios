@@ -35,7 +35,7 @@ struct SmartTrackerSettingsView: View {
 
                 if !isGuest { autoRecordRow }
 
-                privacyRow.padding(.bottom, 40)
+                Color.clear.frame(height: 40)
             }
         }
         .scrollIndicators(.hidden)
@@ -74,23 +74,6 @@ struct SmartTrackerSettingsView: View {
     }
 
     /// One menu row that opens the privacy policy on the Saku site.
-    private var privacyRow: some View {
-        Link(destination: LegalLinks.privacy) {
-            HStack(spacing: 14) {
-                Image(systemName: "lock.shield").font(.system(size: 20)).foregroundStyle(Color.appTextSecondary).frame(width: 24)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Kebijakan Privasi")).font(.app(17)).foregroundStyle(Color.appText)
-                    Text(L("Apa yang dikirim, dibuang, dan disimpan")).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary)
-                }
-                Spacer(minLength: 8)
-                Image(systemName: "arrow.up.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
-                    .frame(minHeight: 44)
-            }
-            .padding(.horizontal, 24).padding(.vertical, 12).frame(minHeight: 64).contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-    }
-
     private static let resetFormat: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "d MMM yyyy"
