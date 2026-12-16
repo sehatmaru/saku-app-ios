@@ -89,15 +89,13 @@ final class PdfReportTests: XCTestCase {
         XCTAssertEqual(report.totalSpent, 2_200); XCTAssertEqual(report.totalBudget, 3_000)
     }
 
-    func testPageTwoOnlyWhenPageOneHadToCutATable() {
-        let few = model([txn("a", .expense, 1)], rows: (1...5).map { line("b\($0)", spent: 1, amount: 10) })
-        XCTAssertFalse(few.needsSecondPage); XCTAssertEqual(few.pageCount, 1)
-        let many = model([txn("a", .expense, 1)], rows: (1...6).map { line("b\($0)", spent: 1, amount: 10) })
-        XCTAssertTrue(many.needsSecondPage); XCTAssertEqual(many.pageCount, 2)
+    func testDetailPagesOnlyWhenThereIsSomethingToList() {
+        XCTAssertFalse(model([]).hasDetails)
+        XCTAssertTrue(model([txn("a", .expense, 1)], rows: (1...6).map { line("b\($0)", spent: 1, amount: 10) }).hasDetails)
         let wallets = (1...7).map { Account(id: "w\($0)", name: "W\($0)", type: .bank, icon: nil, isArchived: false, isDefault: false,
                                            openingBalance: 1, creditLimit: nil, dueDate: nil) }
-        XCTAssertTrue(model([], accounts: wallets).needsSecondPage)
-        XCTAssertFalse(model([], accounts: wallets, isPrivate: true).needsSecondPage, "wallets are not shown in privacy mode")
+        XCTAssertTrue(model([], accounts: wallets).hasDetails)
+        XCTAssertFalse(model([], accounts: wallets, isPrivate: true).hasDetails, "wallets are not shown in privacy mode")
     }
 
     func testCategoriesKeepFourBiggestAndGroupTheRestAsLainnya() {
@@ -110,7 +108,7 @@ final class PdfReportTests: XCTestCase {
         XCTAssertEqual(report.slices.map(\.name), ["K6", "K5", "K4", "K3", "Lainnya"])
         XCTAssertEqual(report.slices.last?.amount, 300)
         XCTAssertEqual(report.allSlices.count, 6)
-        XCTAssertTrue(report.needsSecondPage, "more than 5 categories: the rest are listed on page 2")
+        XCTAssertTrue(report.hasDetails, "categories are listed after the summary")
     }
 
     func testFileNameCarriesThePeriod() {
@@ -128,20 +126,20 @@ final class PdfReportTests: XCTestCase {
     }
 
     @MainActor
-    func testReportIsAnA4PdfOfOnePage() throws {
+    func testReportIsAnA4PdfWithASummaryAndADetailPage() throws {
         let data = PdfReport.data(model([txn("a", .income, 5_000_000), txn("b", .expense, 25_000)], rows: [line("b1", spent: 600_000, amount: 500_000)]))
         XCTAssertTrue(String(decoding: data.prefix(5), as: UTF8.self).hasPrefix("%PDF"))
-        XCTAssertEqual(pageCount(data), 1)
+        XCTAssertEqual(pageCount(data), 2)
         let provider = try XCTUnwrap(CGDataProvider(data: data as CFData))
         let box = try XCTUnwrap(CGPDFDocument(provider)?.page(at: 1)?.getBoxRect(.mediaBox))
         XCTAssertEqual(box.width, 595, accuracy: 1); XCTAssertEqual(box.height, 842, accuracy: 1)
     }
 
     @MainActor
-    func testLongTablesAddASecondPageAndEmptyDataStillMakesAReport() {
-        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .expense, 1)], rows: (1...8).map { line("b\($0)", spent: 1, amount: 10) }))), 2)
+    func testLongTablesFlowOntoMorePagesAndEmptyDataStillMakesAReport() {
+        XCTAssertGreaterThanOrEqual(pageCount(PdfReport.data(model([txn("a", .expense, 1)], rows: (1...40).map { line("b\($0)", spent: 1, amount: 10) }))), 3)
         XCTAssertEqual(pageCount(PdfReport.data(model([], accounts: []))), 1)
-        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .income, 1), txn("b", .expense, 2)], isPrivate: true))), 1)
+        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .income, 1), txn("b", .expense, 2)], isPrivate: true))), 2)
     }
 
     @MainActor

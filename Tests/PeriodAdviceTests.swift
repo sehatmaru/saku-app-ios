@@ -181,9 +181,9 @@ final class PeriodAdviceTests: XCTestCase {
         XCTAssertFalse(model.headline.map(\.text).joined().lowercased().contains("menyisihkan"))
     }
 
-    func testPdfHasOnePageWithTheDisclaimerAndTheAnalysis() throws {
+    func testPdfHasTheDisclaimerAndTheAnalysisOnThePages() throws {
         let pdf = try XCTUnwrap(PDFDocument(data: ReportRenderer.data(report(isPreview: false))))
-        XCTAssertEqual(pdf.pageCount, 1, "analysis and suggestions never run onto a second page")
+        XCTAssertNotNil(pdf.page(at: 0), "the summary is page 1")
         let text = try XCTUnwrap(pdf.string)
         XCTAssertTrue(text.contains("Bukan nasihat keuangan profesional"))
         XCTAssertTrue(text.contains("Rp150.000 di atas Rp3.000.000"), "the over-budget finding is in the file")

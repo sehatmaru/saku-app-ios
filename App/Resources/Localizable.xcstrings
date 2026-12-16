@@ -25413,6 +25413,16 @@
         }
       }
     },
+    "Temuan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Findings"
+          }
+        }
+      }
+    },
     "Tenggang": {
       "localizations": {
         "en": {
@@ -25749,6 +25759,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Used this month"
+          }
+        }
+      }
+    },
+    "Terpakai dari budget": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spent of budget"
           }
         }
       }

@@ -30,6 +30,8 @@ struct ReportModel {
         let name: String
         let balance: Double
         let isInvestment: Bool
+        /// A card's balance is what is owed: listed as a debt and kept out of the total, as Total saldo does on Beranda.
+        var isCreditCard = false
     }
 
     // MARK: Header
@@ -71,21 +73,14 @@ struct ReportModel {
     /// Free preview: the page keeps the headline, the score and the finding titles; the rest is hidden, not drawn.
     var hidesAnalysisDetail: Bool { isPreview }
 
-    static let budgetsOnFirstPage = 5
-    static let walletsOnFirstPage = 6
-
     var hasBudgets: Bool { !budgets.isEmpty }
     var showsWallets: Bool { !isPrivate }
-    /// Page 2 carries the full tables when page 1 had to cut them (design "Halaman kedua").
-    var needsSecondPage: Bool {
-        budgets.count > Self.budgetsOnFirstPage || (showsWallets && wallets.count > Self.walletsOnFirstPage)
-            || allSlices.count > 5
-    }
-    var pageCount: Int { needsSecondPage ? 2 : 1 }
+    /// Page 1 is the summary; categories, budgets and wallets follow on their own pages when there is anything to list.
+    var hasDetails: Bool { !allSlices.isEmpty || hasBudgets || (showsWallets && !wallets.isEmpty) }
 
     var totalBudget: Double { budgets.reduce(0) { $0 + $1.amount } }
     var totalSpent: Double { budgets.reduce(0) { $0 + $1.spent } }
-    var totalWallets: Double { wallets.reduce(0) { $0 + $1.balance } }
+    var totalWallets: Double { wallets.filter { !$0.isCreditCard }.reduce(0) { $0 + $1.balance } }
 
     // MARK: Text
 
@@ -170,7 +165,7 @@ struct ReportModel {
             return order($0.status) == order($1.status) ? $0.amount > $1.amount : order($0.status) < order($1.status)
         }
 
-        let wallets = accounts.filter { $0.isActive }.map { WalletLine(name: $0.name, balance: $0.balance, isInvestment: $0.type == .investment) }
+        let wallets = accounts.filter { $0.isActive }.map { WalletLine(name: $0.name, balance: $0.balance, isInvestment: $0.type == .investment, isCreditCard: $0.isCreditCard) }
 
         let analysis = PeriodAnalysis.make(analysisInput(
             interval: interval, cycle: cycle, transactions: transactions, accounts: accounts, categories: categories,
