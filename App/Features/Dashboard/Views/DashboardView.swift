@@ -206,7 +206,7 @@ struct DashboardView: View {
 
     // MARK: - Tabs
 
-    /// The system Liquid Glass tab bar: tabs with a name, + (icon only) in the middle and the
+    /// The system Liquid Glass tab bar: icon-only tabs with + in the middle and the
     /// initials avatar for Profil.
     private var tabs: some View {
         TabView(selection: Binding(
@@ -243,7 +243,7 @@ struct DashboardView: View {
         } label: { tabLabel(L("Transaksi"), "list.bullet") }
         Tab(value: AppTab.add) {
             Color.clear
-        } label: { tabLabel(L("Tambah transaksi"), "plus", iconOnly: true) }
+        } label: { tabLabel(L("Tambah transaksi"), "plus") }
         Tab(value: AppTab.budget) {
             BudgetListView()
         } label: { tabLabel(L("Budget"), "chart.pie.fill") }
@@ -255,13 +255,12 @@ struct DashboardView: View {
             } icon: {
                 Image(uiImage: avatarImage).renderingMode(.original)
             }
+            .labelStyle(.iconOnly)
         }
     }
 
-    /// Every tab shows its name except the + in the middle.
-    @ViewBuilder
-    private func tabLabel(_ title: String, _ icon: String, iconOnly: Bool = false) -> some View {
-        if iconOnly { Label(title, systemImage: icon).labelStyle(.iconOnly) } else { Label(title, systemImage: icon) }
+    private func tabLabel(_ title: String, _ icon: String) -> some View {
+        Label(title, systemImage: icon).labelStyle(.iconOnly)
     }
 
     /// The initials avatar drawn as a bitmap, since tab items only take images.
