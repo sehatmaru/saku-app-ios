@@ -1,495 +1,594 @@
 import SwiftUI
 import UIKit
 
-/// Draws the PDF report of design "Laporan Keuangan v3" (Fitur 8 US3): A4 portrait, 595 × 842 pt, margins 36 / 34.5 pt,
-/// every size taken from the design's SwiftUI specification (px × 0.75). Page 1 never changes layout; page 2 only
-/// carries the full budget and wallet tables when page 1 had to cut them. The analysis and the three suggestions
-/// (Fitur 7) are always three of each and never run onto page 2; in the free preview their detail is left out of the
-/// file entirely (a same-length replacement is drawn in pale grey), so what can be copied is the replacement.
+/// Draws the PDF report (Fitur 8, redesign "Laporan keuangan"): A4 portrait, 595 × 842 pt, up to five light pages.
+/// Cover with three progress rings, spending donut, budget tiles, asset treemap and the score with its advice.
+/// Pages with nothing to show are left out. One type scale on every page: 12, 13, 15, 17, 24, 30 and 40 for hero figures.
+/// In the free preview the advice detail is left out of the file (a same-length replacement is drawn in pale grey),
+/// so what can be copied is the replacement.
 @MainActor
 enum ReportRenderer {
-    // MARK: Page and palette
+    // MARK: Page, palette and type scale
 
     private static let page = CGSize(width: 595, height: 842)
-    private static let marginX: CGFloat = 48
-    private static let marginY: CGFloat = 34.5
-    private static var width: CGFloat { page.width - marginX * 2 }
+    private static let left: CGFloat = 40, right: CGFloat = 555, span: CGFloat = 515
+
+    private enum Size {
+        static let caption: CGFloat = 12, body: CGFloat = 13, emphasis: CGFloat = 15, heading: CGFloat = 17
+        static let number: CGFloat = 24, title: CGFloat = 30, display: CGFloat = 40
+    }
 
     private static func color(_ hex: UInt32) -> UIColor {
         UIColor(red: CGFloat((hex >> 16) & 0xFF) / 255, green: CGFloat((hex >> 8) & 0xFF) / 255,
                 blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
     }
-    private static let ink = color(0x111111), body = color(0x3A3A3C), secondary = color(0x6E6E73)
-    private static let green = color(0x16875A), rule = color(0xEDEDF0), rowRule = color(0xF2F2F4)
-    private static let warningText = color(0xA8520A), dangerText = color(0xC22F2F)
-    private static let warningBar = color(0xC4610A), dangerBar = color(0xD93636)
-    private static let investment = color(0x946200), tagLine = color(0xD2D2D7)
-    private static let stripFill = color(0xFAFAFB), scoreTint = color(0xBFE3D1), compareBar = color(0xA1A1A6)
-    private static let skeleton = color(0xE5E5EA)
-    private static let palette = [color(0x16875A), color(0x1A1F71), color(0xD9A93A), color(0x472B91), color(0xA1A1A6)]
+    private static let ink = color(0x111111), grey = color(0x6E6E73), mute = color(0x8E8E93)
+    private static let panel = color(0xF4F4F6), divider = color(0xE1E1E5), white = color(0xFFFFFF)
+    private static let green = color(0x16875A), gold = color(0xD4A93C), purple = color(0x8B6FD6)
+    private static let coverBackground = color(0xEAF4EE), coverTrack = color(0xD3E8DC), coverText = color(0x5E7A6C)
+    private static let assetBackground = color(0xFAF8F3), skeleton = color(0xE5E5EA)
+
+    /// Slice colours of the donut: dot, pill background, pill text. The last one is "Lainnya".
+    private static let slicePalette: [(UIColor, UIColor, UIColor)] = [
+        (color(0xD9577F), color(0xFBE6EC), color(0xB03A5E)), (color(0x4A86E8), color(0xE4EDFC), color(0x2F62B8)),
+        (color(0xC98A2B), color(0xF8EEDA), color(0x8F5F12)), (color(0x8B6FD6), color(0xEEE9FA), color(0x5B44A8)),
+        (color(0xD2622E), color(0xFBE9E0), color(0xA4461B)), (color(0x3E9E7A), color(0xE0F3EB), color(0x25735A)),
+        (color(0xB5B5BA), color(0xEDEDF0), color(0x5E5E63)),
+    ]
+
+    /// Tile, track, ring and text colours per budget status.
+    private static func tone(_ status: ReportModel.BudgetStatus) -> (tile: UIColor, track: UIColor, ring: UIColor, text: UIColor) {
+        switch status {
+        case .over: (color(0xFDECEC), color(0xF6CFCF), color(0xE5484D), color(0xB42318))
+        case .near: (color(0xFDF1E3), color(0xF7DDBB), color(0xE58A2B), color(0xA4540A))
+        case .safe: (color(0xE7F4EC), color(0xCBE6D5), green, color(0x0F6B47))
+        }
+    }
 
     // MARK: Entry
 
-    /// Two passes: the first counts the pages so every footer can say "dari N".
+    private enum Kind { case cover, categories, budget, assets, analysis }
+
     static func data(_ model: ReportModel) -> Data {
-        let count = render(model, total: 0).pages
-        return render(model, total: count).data
+        var kinds: [Kind] = [.cover]
+        if !model.allSlices.isEmpty { kinds.append(.categories) }
+        if model.hasBudgets { kinds.append(.budget) }
+        if !assetWallets(model).isEmpty { kinds.append(.assets) }
+        if model.analysis != nil { kinds.append(.analysis) }
+        return UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: page)).pdfData { context in
+            for (index, kind) in kinds.enumerated() {
+                context.beginPage()
+                let number = index + 1, total = kinds.count
+                switch kind {
+                case .cover: drawCover(model, number: number, total: total)
+                case .categories: drawCategories(model, number: number, total: total)
+                case .budget: drawBudget(model, number: number, total: total)
+                case .assets: drawAssets(model, number: number, total: total)
+                case .analysis: drawAnalysis(model, number: number, total: total)
+                }
+            }
+        }
     }
 
-    private static func render(_ model: ReportModel, total: Int) -> (data: Data, pages: Int) {
-        var pages = 0
-        let data = UIGraphicsPDFRenderer(bounds: CGRect(origin: .zero, size: page)).pdfData { context in
-            let flow = Flow(context: context, model: model, total: total)
-            flow.summary()
-            flow.details()
-            flow.finish()
-            pages = flow.pageNumber
-        }
-        return (data, pages)
+    /// Wallets with money in them, biggest first; the assets page needs the wallet list, so private mode has none.
+    private static func assetWallets(_ model: ReportModel) -> [ReportModel.WalletLine] {
+        guard model.showsWallets else { return [] }
+        return model.wallets.filter { !$0.isCreditCard && $0.balance > 0 }.sorted { $0.balance > $1.balance }
     }
 
-    // MARK: Pages
+    private static func rupiah(_ value: Double, _ model: ReportModel, sign: Bool = false) -> String {
+        ReportModel.rupiah(value, sign: sign, hidden: model.isPrivate)
+    }
 
-    /// Page 1 is the summary: the headline, three numbers, the score, the findings and the advice, with room around them.
-    /// What follows (categories, budgets, wallets) flows onto as many pages as it needs.
-    @MainActor private final class Flow {
-        let context: UIGraphicsPDFRendererContext
-        let model: ReportModel
-        let total: Int
-        var y: CGFloat = marginY
-        var pageNumber = 1
-        private let limit = page.height - marginY - 11 - 6.75 - 14
+    /// "Rp58,7 jt", "+Rp58,7 jt", "−Rp1,2 jt"; hidden: "Rp••••••".
+    private static func short(_ value: Double, _ model: ReportModel, sign: Bool = false, unit: Bool = true) -> String {
+        let mark = value < 0 ? "−" : (sign && value > 0 ? "+" : "")
+        if model.isPrivate { return mark + "Rp••••••" }
+        return mark + (unit ? "Rp" : "") + abs(value).abbreviatedRupiah()
+    }
 
-        init(context: UIGraphicsPDFRendererContext, model: ReportModel, total: Int) {
-            self.context = context; self.model = model; self.total = total
-            context.beginPage()
+    // MARK: 1 Cover
+
+    private static func drawCover(_ model: ReportModel, number: Int, total: Int) {
+        fill(coverBackground, CGRect(origin: .zero, size: page))
+        logo(left, 38, 36)
+        put("Sakuu", 84, 65, 24, ink, .semibold, kern: -0.5)
+        tags(model, baseline: 60)
+        put(L("Laporan keuangan"), left, 138, Size.display, ink, .semibold, kern: -1.2)
+        let pillWidth = measure(model.periodTitle, Size.emphasis, .semibold) + 36
+        card(CGRect(x: left, y: 158, width: pillWidth, height: 34), 17, white)
+        put(model.periodTitle, left + pillWidth / 2, 180, Size.emphasis, green, .semibold, align: .center)
+        put("\(model.userName) · \(model.periodKind)", left, 222, Size.body, coverText, maxWidth: span)
+
+        // Rings, outermost first: saved share of income, health score, budget used. A missing one is left out.
+        var rings: [(label: String, value: String, sub: String, progress: Double, tint: UIColor)] = []
+        if let rate = model.savingsRate {
+            rings.append((L("Ditabung"), ReportModel.percent(rate), L("dari pemasukan"), max(0, rate), green))
         }
-
-        func ensure(_ height: CGFloat) {
-            guard y + height > limit else { return }
-            footer(page: pageNumber, of: total)
-            context.beginPage()
-            pageNumber += 1
-            y = header(model, y: marginY, secondPage: true) + 16
+        if let score = model.analysis?.score {
+            rings.append((L("Skor kesehatan"), "\(score.value)", score.label ?? L("Sementara"), Double(score.value) / 100, gold))
         }
-
-        func finish() {
-            let font = UIFont.systemFont(ofSize: 8.5)
-            let note = NSAttributedString(string: model.footnote + "\n" + PeriodAnalysis.disclaimer,
-                                          attributes: [.font: font, .foregroundColor: secondary])
-            let height = ceil(note.boundingRect(with: CGSize(width: width, height: .greatestFiniteMagnitude), options: .usesLineFragmentOrigin, context: nil).height)
-            ensure(height + 24)
-            draw(note, x: marginX, y: y + 18, width: width, lineHeight: 12.5)
-            footer(page: pageNumber, of: total)
+        if model.hasBudgets, model.totalBudget > 0 {
+            let used = model.totalSpent / model.totalBudget
+            rings.append((L("Budget"), ReportModel.percent(used), L("terpakai"), used, purple))
         }
-
-        /// Text whose right end sits on `edge`, whatever the font measures.
-        private func right(_ string: String, _ font: UIFont, _ color: UIColor, edge: CGFloat, y: CGFloat) {
-            text(string, font: font, color: color, x: edge - 320, y: y, width: 320, align: .right)
+        let center = CGPoint(x: 297, y: 432)
+        if rings.isEmpty { ring(center, 144, 24, progress: 0, tint: green, track: coverTrack) }
+        for (index, item) in rings.enumerated() {
+            ring(center, [180, 144, 108][index], 24, progress: item.progress, tint: item.tint, track: coverTrack)
         }
+        put(L("Net periode ini"), center.x, center.y - 18, Size.body, coverText, .medium, align: .center)
+        let net = short(model.net, model, sign: true)
+        put(net, center.x, center.y + 22, measure(net, Size.display, .light, kern: -1) <= 176 ? Size.display : Size.title, ink, .light,
+            align: .center, kern: -1)
+        if !model.isPrivate { put(rupiah(model.net, model, sign: true), center.x, center.y + 44, Size.caption, coverText, align: .center) }
 
-        private func title(_ string: String, caption: String? = nil) {
-            ensure(60)
-            y += 24
-            text(string, font: .systemFont(ofSize: 13, weight: .semibold), color: ink, x: marginX, y: y, width: 300, kern: -0.2)
-            if let caption {
-                let font = UIFont.systemFont(ofSize: 9)
-                text(caption, font: font, color: secondary, x: marginX + width - textWidth(caption, font: font), y: y + 3, width: 300)
+        let gap: CGFloat = 13
+        let width = rings.isEmpty ? 0 : (span - gap * CGFloat(rings.count - 1)) / CGFloat(rings.count)
+        for (index, item) in rings.enumerated() {
+            let x = left + CGFloat(index) * (width + gap)
+            card(CGRect(x: x, y: 664, width: width, height: 98), 20, white)
+            dot(CGPoint(x: x + 20, y: 688), 5, item.tint)
+            put(item.label, x + 32, 692, Size.caption, coverText, .medium, maxWidth: width - 44)
+            put(item.value, x + 16, 732, Size.title, ink, .light, kern: -1)
+            put(item.sub, x + 16, 750, Size.caption, mute, maxWidth: width - 28)
+        }
+        footer(number, total, muted: coverText, line: false)
+    }
+
+    // MARK: 2 Categories
+
+    private static func drawCategories(_ model: ReportModel, number: Int, total: Int) {
+        header(model)
+        titleBlock(L("Ke mana uangmu pergi"), L("Pengeluaran per kategori periode ini"))
+
+        // Slices under 5% would crowd the labels: they share "Lainnya".
+        var slices: [(name: String, share: Double)] = []
+        var rest = 0.0
+        for slice in model.allSlices {
+            if slices.count < 6, slice.share >= 0.05 { slices.append((slice.name, slice.share)) } else { rest += slice.share }
+        }
+        if rest > 0.0005 { slices.append((L("Lainnya"), rest)) }
+
+        let center = CGPoint(x: 297, y: 345), radius: CGFloat = 134, stroke: CGFloat = 30, gap: CGFloat = 7
+        var cumulative = 0.0
+        var placed: [CGRect] = []
+        for (index, slice) in slices.enumerated() {
+            let isRest = index == slices.count - 1 && slice.name == L("Lainnya")
+            let style = slicePalette[isRest ? 6 : min(index, 5)]
+            let pad = Double((stroke + gap) / 2 / radius)
+            let start = -Double.pi / 2 + cumulative * 2 * .pi, end = start + slice.share * 2 * .pi
+            let path = UIBezierPath(arcCenter: center, radius: radius, startAngle: start + pad, endAngle: max(start + pad + 0.001, end - pad), clockwise: true)
+            path.lineWidth = stroke; path.lineCapStyle = .round
+            style.0.setStroke(); path.stroke()
+            // Label pill beside the middle of the slice.
+            let mid = (cumulative + slice.share / 2) * 2 * .pi
+            let s = CGFloat(sin(mid)), c = CGFloat(-cos(mid)), reach = radius + stroke / 2 + 12
+            let label = "\(shortName(slice.name)) \(Int((slice.share * 100).rounded()))%"
+            let width = measure(label, Size.body, .medium) + 26
+            var anchor = CGPoint(x: center.x + reach * s, y: center.y + reach * c)
+            if abs(s) <= 0.35 { anchor.y += 18 * (c > 0 ? 1 : -1) }
+            let x = s > 0.35 ? anchor.x : (s < -0.35 ? anchor.x - width : anchor.x - width / 2)
+            var box = CGRect(x: x, y: anchor.y - 14, width: width, height: 28)
+            while placed.contains(where: { $0.insetBy(dx: -2, dy: -2).intersects(box) }) && box.minY > 80 && box.maxY < 560 {
+                box.origin.y += anchor.y > center.y ? 6 : -6
             }
-            y += 26
+            placed.append(box)
+            card(box, 14, style.1)
+            put(label, box.midX, box.midY + 4.5, Size.body, style.2, .medium, align: .center)
+            cumulative += slice.share
         }
+        put(L("Total keluar"), center.x, center.y - 18, Size.body, grey, align: .center)
+        put(short(model.expense, model), center.x, center.y + 22, Size.title, ink, .semibold, align: .center, kern: -1)
+        if !model.isPrivate { put(rupiah(model.expense, model), center.x, center.y + 44, Size.caption, mute, align: .center) }
 
-        // MARK: Summary
+        card(CGRect(x: left, y: 570, width: span, height: 84), 22, panel)
+        fill(divider, CGRect(x: 296.5, y: 586, width: 1, height: 52))
+        put("↑ " + L("Total keluar"), 168, 598, Size.caption, grey, align: .center)
+        put(rupiah(model.expense, model), 168, 630, Size.number, ink, .semibold, align: .center, kern: -0.4, maxWidth: 235)
+        put("↓ " + L("Total masuk"), 426, 598, Size.caption, grey, align: .center)
+        put(rupiah(model.income, model, sign: true), 426, 630, Size.number, green, .semibold, align: .center, kern: -0.4, maxWidth: 235)
 
-        func summary() {
-            y = header(model, y: y, secondPage: false) + 14
-            y = periodLine(model, y: y) + 8
-            y = headline(model, y: y) + 22
-            figures()
-            guard let analysis = model.analysis else {
-                y = text(PeriodAnalysis.noDataMessage, font: .systemFont(ofSize: 10.5), color: body, x: marginX, y: y + 8, width: width)
-                return
+        card(CGRect(x: left, y: 666, width: span, height: 100), 22, panel)
+        fill(divider, CGRect(x: 211.5, y: 682, width: 1, height: 68))
+        fill(divider, CGRect(x: 382.5, y: 682, width: 1, height: 68))
+        put(L("Net"), 126, 696, Size.caption, grey, align: .center)
+        put(short(model.net, model, sign: true), 126, 730, Size.number, model.net < 0 ? color(0xB42318) : ink, .semibold, align: .center, kern: -0.4, maxWidth: 160)
+        let days = max(1, Calendar.current.dateComponents([.day], from: model.interval.start, to: model.interval.end).day ?? 30)
+        put(L("Rata-rata harian"), 297, 696, Size.caption, grey, align: .center)
+        put(short(model.expense / Double(days), model), 297, 728, Size.number, ink, .semibold, align: .center, kern: -0.4, maxWidth: 160)
+        put(L("selama %lld hari", days), 297, 744, Size.caption, mute, align: .center)
+        put(L("Ditabung"), 469, 696, Size.caption, grey, align: .center)
+        if let rate = model.savingsRate {
+            let negative = rate < 0
+            card(CGRect(x: 437, y: 708, width: 64, height: 30), 15, negative ? color(0xFDECEC) : color(0xDDF2E6))
+            put(ReportModel.percent(rate), 469, 729, Size.emphasis, negative ? color(0xB42318) : color(0x0F6B47), .semibold, align: .center)
+        } else {
+            put("–", 469, 729, Size.emphasis, mute, align: .center)
+        }
+        footer(number, total)
+    }
+
+    /// The pill has little room: long names keep their first word ("Personal Spending" becomes "Personal").
+    private static func shortName(_ name: String) -> String {
+        guard name.count > 12, let first = name.split(separator: " ").first, first.count >= 4 else { return name }
+        return String(first)
+    }
+
+    // MARK: 3 Budget
+
+    private static func drawBudget(_ model: ReportModel, number: Int, total: Int) {
+        header(model)
+        put(L("Budget"), left, 118, Size.title, ink, .semibold, kern: -0.8)
+        put(L("Seberapa jauh tiap pos sudah terpakai periode ini"), left, 142, Size.body, grey)
+        var dy: CGFloat = 0
+        if let note = model.estimateNote {
+            for (index, line) in wrapped(note, Size.body, .regular, width: span, maxLines: 2).enumerated() {
+                put(line, left, 160 + CGFloat(index) * 16, Size.body, grey, maxWidth: span)
             }
-            let hidden = model.hidesAnalysisDetail
-            if let note = analysis.note {
-                y = draw(attributed(note, font: .systemFont(ofSize: 9.5), color: secondary, lineHeight: 14), x: marginX, y: y + 4, width: width) + 4
+            dy = 18
+        }
+
+        let used = model.totalBudget > 0 ? model.totalSpent / model.totalBudget : 0
+        card(CGRect(x: left, y: 164 + dy, width: span, height: 170), 26, panel)
+        ring(CGPoint(x: 125, y: 249 + dy), 54, 15, progress: used, tint: green, track: divider)
+        put(ReportModel.percent(used), 125, 259 + dy, Size.title, ink, .light, align: .center, kern: -0.8)
+        put(L("Terpakai periode ini"), 215, 208 + dy, Size.caption, grey)
+        put(short(model.totalSpent, model), 215, 254 + dy, Size.display, ink, .light, kern: -1.4)
+        put(L("dari %@", short(model.totalBudget, model)), 215, 278 + dy, Size.body, grey)
+        var pillX: CGFloat = 215
+        let counts: [(ReportModel.BudgetStatus, String)] = [
+            (.over, L("%lld lewat", model.budgets.filter { $0.status == .over }.count)),
+            (.near, L("%lld mendekati", model.budgets.filter { $0.status == .near }.count)),
+            (.safe, L("%lld aman", model.budgets.filter { $0.status == .safe }.count)),
+        ]
+        for (status, text) in counts where !text.hasPrefix("0 ") {
+            let width = measure(text, Size.caption, .semibold) + 22
+            card(CGRect(x: pillX, y: 294 + dy, width: width, height: 24), 12, tone(status).tile)
+            put(text, pillX + width / 2, 310 + dy, Size.caption, tone(status).text, .semibold, align: .center)
+            pillX += width + 8
+        }
+
+        let columns: [CGFloat] = [40, 215, 390], top = 352 + dy
+        let shown = Array(model.budgets.prefix(11))
+        for (index, budget) in shown.enumerated() {
+            let x = columns[index % 3], y = top + CGFloat(index / 3) * 106
+            let style = tone(budget.status)
+            card(CGRect(x: x, y: y, width: 165, height: 96), 18, style.tile)
+            ring(CGPoint(x: x + 33, y: y + 48), 21, 6, progress: budget.progress, tint: style.ring, track: style.track)
+            put(ReportModel.percent(budget.progress), x + 33, y + 52, Size.caption, style.text, .semibold, align: .center)
+            let lines = wrapped(budget.name, Size.body, .semibold, width: 94, maxLines: 2)
+            for (row, line) in lines.enumerated() {
+                put(line, x + 62, y + 36 + CGFloat(row) * 15, Size.body, ink, .semibold, maxWidth: 94)
             }
-            if let score = analysis.score { scoreRow(score) }
-            title(L("Temuan"))
-            for finding in analysis.findings { findingRow(finding, hidden: hidden) }
-            title(L("Saran"), caption: L("Perkiraan dampak untuk periode berikutnya"))
-            for (index, suggestion) in analysis.suggestions.enumerated() { adviceRow(index, suggestion, hidden: hidden) }
-        }
-
-        private func figures() {
-            let column = width / 3
-            let netTone = model.net < 0 ? dangerText : green
-            let items: [(String, String, UIColor)] = [
-                (L("Masuk"), ReportModel.rupiah(model.income, hidden: model.isPrivate), green),
-                (L("Keluar"), ReportModel.rupiah(model.expense, hidden: model.isPrivate), ink),
-                (L("Net"), ReportModel.rupiah(model.net, sign: true, hidden: model.isPrivate), netTone),
-            ]
-            for (index, item) in items.enumerated() {
-                let x = marginX + CGFloat(index) * column
-                text(item.0, font: .systemFont(ofSize: 9.5), color: secondary, x: x, y: y, width: column - 12)
-                text(item.1, font: .systemFont(ofSize: 17, weight: .medium), color: item.2, x: x, y: y + 15, width: column - 12, kern: -0.4)
+            if !model.isPrivate {
+                put("\(short(budget.spent, model, unit: false)) / \(short(budget.amount, model, unit: false))",
+                    x + 62, y + 36 + CGFloat(lines.count) * 15 + 4, Size.caption, grey, maxWidth: 94)
             }
-            y += 52
+        }
+        let legendCell = min(shown.count, 11)
+        let lx = columns[legendCell % 3], ly = top + CGFloat(legendCell / 3) * 106
+        let legend: [(ReportModel.BudgetStatus, String)] = [(.over, L("Lewat · mulai 100%")), (.near, L("Mendekati · 80–99%")), (.safe, L("Aman · di bawah 80%"))]
+        for (row, item) in legend.enumerated() {
+            dot(CGPoint(x: lx + 10, y: ly + 26 + CGFloat(row) * 22), 5, tone(item.0).ring)
+            put(item.1, lx + 24, ly + 30 + CGFloat(row) * 22, Size.caption, grey)
+        }
+        if model.budgets.count > shown.count {
+            put(L("+%lld budget lainnya", model.budgets.count - shown.count), lx + 24, ly + 30 + 66, Size.caption, mute)
+        }
+        footer(number, total)
+    }
+
+    // MARK: 4 Assets
+
+    private static func drawAssets(_ model: ReportModel, number: Int, total: Int) {
+        fill(assetBackground, CGRect(origin: .zero, size: page))
+        header(model)
+        titleBlock(L("Aset"), L("Total uang di semua dompetmu, per %@", shortDate(model.createdAt)))
+        put(short(model.totalWallets, model), left, 196, Size.display, ink, .light, kern: -1.4)
+        put(rupiah(model.totalWallets, model), left, 222, Size.body, mute)
+
+        // Six tiles at most: the five biggest wallets and the rest together.
+        let wallets = assetWallets(model)
+        var items: [(name: String, value: Double, isInvestment: Bool?)] = wallets.prefix(wallets.count > 6 ? 5 : 6).map { ($0.name, $0.balance, $0.isInvestment) }
+        if wallets.count > 6 { items.append((L("Lainnya"), wallets.dropFirst(5).reduce(0) { $0 + $1.balance }, nil)) }
+        let grandTotal = wallets.reduce(0) { $0 + $1.balance }
+        let rects = treemap(items.map(\.value), in: CGRect(x: 40, y: 252, width: 515, height: 368).insetBy(dx: -3, dy: -3))
+        let golds: [(UIColor, UIColor, UIColor)] = [(color(0xE3B94A), color(0x4A3600), color(0x2A1E00)), (color(0xEBCB78), color(0x4A3600), color(0x2A1E00)),
+                                                    (color(0xD4A93C), color(0x4A3600), color(0x2A1E00)), (color(0xF2DC9E), color(0x4A3600), color(0x2A1E00))]
+        let greens: [(UIColor, UIColor, UIColor)] = [(green, color(0xCFEBDD), white), (color(0x3E9E7A), color(0xE6F4EC), white),
+                                                     (color(0x7CC3A0), color(0x0F4D36), color(0x0F4D36))]
+        var goldIndex = 0, greenIndex = 0
+        for (index, item) in items.enumerated() {
+            let box = rects[index].insetBy(dx: 3, dy: 3)
+            let style: (UIColor, UIColor, UIColor)
+            switch item.isInvestment {
+            case .some(true): style = golds[goldIndex % golds.count]; goldIndex += 1
+            case .some(false): style = greens[greenIndex % greens.count]; greenIndex += 1
+            case .none: style = (color(0xA8D5BF), color(0x0F4D36), color(0x0F4D36))
+            }
+            card(box, 18, style.0)
+            put(item.name, box.minX + 14, box.minY + 26, Size.body, style.1, .medium, maxWidth: box.width - 28)
+            let value = short(item.value, model, unit: false)
+            if box.width >= 140 && box.height >= 120 {
+                put(value, box.minX + 14, box.maxY - 34, Size.title, style.2, .light, kern: -1, maxWidth: box.width - 28)
+                let percent = "\(Int((item.value / grandTotal * 100).rounded()))%"
+                put(index == 0 ? L("%@ dari total", percent) : percent, box.minX + 14, box.maxY - 14, Size.caption, style.1, maxWidth: box.width - 28)
+            } else if box.height >= 50 {
+                put(value, box.maxX - 14, box.maxY - 14, Size.heading, style.2, .medium, align: .right, kern: -0.3, maxWidth: box.width - 28)
+            }
         }
 
-        private func scoreRow(_ score: PeriodAnalysis.Analysis.Score) {
-            let toneColor: (UIColor, UIColor) = score.value >= 60 ? (green, green) : score.value >= 40 ? (warningText, warningBar) : (dangerText, dangerBar)
-            y += 6
-            text(L("Skor kesehatan"), font: .systemFont(ofSize: 9.5), color: secondary, x: marginX, y: y, width: 160)
-            text("\(score.value)", font: .systemFont(ofSize: 28, weight: .light), color: ink, x: marginX, y: y + 12, width: 80, kern: -1)
-            let barX = marginX + 120, barWidth = width - 120
-            rule.setFill()
-            UIBezierPath(roundedRect: CGRect(x: barX, y: y + 28, width: barWidth, height: 4), cornerRadius: 2).fill()
-            toneColor.1.setFill()
-            UIBezierPath(roundedRect: CGRect(x: barX, y: y + 28, width: barWidth * CGFloat(min(score.value, 100)) / 100, height: 4), cornerRadius: 2).fill()
-            text(score.label ?? L("Sementara"), font: .systemFont(ofSize: 9.5, weight: .semibold), color: toneColor.0, x: barX, y: y + 38, width: 200)
-            y += 62
+        let investment = wallets.filter(\.isInvestment), cash = wallets.filter { !$0.isInvestment }
+        let invTotal = investment.reduce(0) { $0 + $1.balance }, cashTotal = cash.reduce(0) { $0 + $1.balance }
+        let debt = model.wallets.filter(\.isCreditCard).reduce(0) { $0 + max($1.balance, 0) }
+        var rows: [(UIColor, String, String)] = []
+        if !investment.isEmpty {
+            rows.append((color(0xE3B94A), L("Investasi · %lld dompet · %lld%%", investment.count, Int((invTotal / grandTotal * 100).rounded())), rupiah(invTotal, model)))
+        }
+        if !cash.isEmpty {
+            rows.append((green, L("Kas dan bank · %lld dompet · %lld%%", cash.count, Int((cashTotal / grandTotal * 100).rounded())), rupiah(cashTotal, model)))
+        }
+        if debt > 0 { rows.append((color(0xE5484D), L("Tagihan kartu · di luar total"), rupiah(-debt, model))) }
+        let cardHeight = CGFloat(46 + 24 * rows.count)
+        card(CGRect(x: left, y: 640, width: span, height: cardHeight), 22, white)
+        // The bar: investment and cash share what is left after the card strip, which is only a marker.
+        let barWidth: CGFloat = 475, strip: CGFloat = debt > 0 ? 61 : 0, gaps = CGFloat(rows.count - 1) * 3
+        let money = barWidth - strip - gaps
+        var x: CGFloat = 60
+        for (index, row) in rows.enumerated() {
+            let share = index == rows.count - 1 && debt > 0 ? strip : money * CGFloat((index == 0 && !investment.isEmpty ? invTotal : cashTotal) / grandTotal)
+            card(CGRect(x: x, y: 660, width: share, height: 12), 6, row.0)
+            x += share + 3
+        }
+        for (index, row) in rows.enumerated() {
+            let baseline = 698 + CGFloat(index) * 24
+            dot(CGPoint(x: 66, y: baseline - 4), 5, row.0)
+            put(row.1, 80, baseline, Size.body, ink, .medium, maxWidth: 330)
+            put(row.2, 535, baseline, Size.body, grey, align: .right)
+        }
+        footer(number, total)
+    }
+
+    /// Squarified treemap: `values` biggest first, filling `rect`.
+    private static func treemap(_ values: [Double], in rect: CGRect) -> [CGRect] {
+        let sum = values.reduce(0, +)
+        guard sum > 0 else { return values.map { _ in .zero } }
+        let areas = values.map { CGFloat($0 / sum) * rect.width * rect.height }
+        var result: [CGRect] = [], free = rect, row: [CGFloat] = [], index = 0
+        func worst(_ row: [CGFloat], _ side: CGFloat) -> CGFloat {
+            let s = row.reduce(0, +)
+            guard let big = row.max(), let small = row.min(), s > 0 else { return .infinity }
+            return max(side * side * big / (s * s), s * s / (side * side * small))
+        }
+        func lay() {
+            let s = row.reduce(0, +)
+            if free.width >= free.height {
+                let w = s / free.height
+                var y = free.minY
+                for area in row { let h = area / w; result.append(CGRect(x: free.minX, y: y, width: w, height: h)); y += h }
+                free = CGRect(x: free.minX + w, y: free.minY, width: free.width - w, height: free.height)
+            } else {
+                let h = s / free.width
+                var x = free.minX
+                for area in row { let w = area / h; result.append(CGRect(x: x, y: free.minY, width: w, height: h)); x += w }
+                free = CGRect(x: free.minX, y: free.minY + h, width: free.width, height: free.height - h)
+            }
+            row = []
+        }
+        while index < areas.count {
+            let side = min(free.width, free.height)
+            if row.isEmpty || worst(row + [areas[index]], side) <= worst(row, side) { row.append(areas[index]); index += 1 } else { lay() }
+        }
+        if !row.isEmpty { lay() }
+        return result
+    }
+
+    // MARK: 5 Score, advice, findings
+
+    private static func drawAnalysis(_ model: ReportModel, number: Int, total: Int) {
+        guard let analysis = model.analysis else { return }
+        let hidden = model.hidesAnalysisDetail
+        header(model)
+        titleBlock(L("Langkah berikutnya"), L("Skor dan tiga saran untuk periode berikutnya"))
+
+        let sentence = model.headline.map(\.text).joined()
+        var tint = green, soft = coverBackground, track = coverTrack
+        if let score = analysis.score {
+            if score.value < 40 { (tint, soft, track) = (color(0xE5484D), color(0xFDECEC), color(0xF6CFCF)) }
+            else if score.value < 60 { (tint, soft, track) = (color(0xE58A2B), color(0xFDF1E3), color(0xF7DDBB)) }
+        }
+        card(CGRect(x: left, y: 164, width: span, height: 112), 24, soft)
+        if let score = analysis.score {
+            ring(CGPoint(x: 112, y: 220), 34, 10, progress: Double(score.value) / 100, tint: tint, track: track)
+            put("\(score.value)", 112, 229, Size.number, ink, .light, align: .center, kern: -0.6)
+            put(L("Skor kesehatan"), 172, 196, Size.caption, coverText)
+            put(score.label ?? L("Sementara"), 172, 226, Size.number, ink, .semibold, kern: -0.6)
+            for (row, line) in wrapped(sentence, Size.body, .regular, width: 359, maxLines: 2).enumerated() {
+                put(line, 172, 248 + CGFloat(row) * 16, Size.body, color(0x2F5A47), maxWidth: 359)
+            }
+        } else {
+            for (row, line) in wrapped(sentence, Size.body, .regular, width: 459, maxLines: 3).enumerated() {
+                put(line, 64, 214 + CGFloat(row) * 18, Size.body, color(0x2F5A47), maxWidth: 459)
+            }
         }
 
-        private func findingRow(_ finding: PeriodAnalysis.Finding, hidden: Bool) {
-            ensure(70)
-            let heading = fitted(finding.title, finding.title, font: .systemFont(ofSize: 11.5, weight: .semibold), color: ink, lineHeight: 15,
-                                 width: width, maxLines: 2)
-            y = block(heading, x: marginX, y: y, width: width, lineHeight: 15, maxLines: 2, hidden: false) + 3
-            let detail = fitted(finding.body, finding.shortBody, font: .systemFont(ofSize: 10), color: secondary, lineHeight: 14.5, width: width,
-                                maxLines: 2, highlights: finding.highlights, highlight: .systemFont(ofSize: 10, weight: .semibold))
-            y = block(detail, x: marginX, y: y, width: width, lineHeight: 14.5, maxLines: 2, hidden: hidden) + 16
-        }
-
-        private func adviceRow(_ index: Int, _ suggestion: PeriodAnalysis.Suggestion, hidden: Bool) {
-            ensure(70)
-            let impactWidth: CGFloat = 110, numberWidth: CGFloat = 24
-            let textX = marginX + numberWidth, available = width - numberWidth - impactWidth - 12
-            text("\(index + 1)", font: .systemFont(ofSize: 15, weight: .light), color: green, x: marginX, y: y, width: numberWidth)
-            let action = fitted(suggestion.action, suggestion.shortAction, font: .systemFont(ofSize: 11.5, weight: .semibold), color: ink,
-                                lineHeight: 15, width: available, maxLines: 2)
-            var bottom = block(action, x: textX, y: y, width: available, lineHeight: 15, maxLines: 2, hidden: hidden) + 3
-            let reason = fitted(suggestion.reason, suggestion.shortReason, font: .systemFont(ofSize: 10), color: secondary, lineHeight: 14.5,
-                                width: available, maxLines: 2)
-            bottom = block(reason, x: textX, y: bottom, width: available, lineHeight: 14.5, maxLines: 2, hidden: hidden)
+        put(L("Saran"), left, 312, Size.heading, ink, .semibold)
+        let suggestions = Array(analysis.suggestions.prefix(3))
+        card(CGRect(x: left, y: 326, width: span, height: CGFloat(80 * suggestions.count)), 24, panel)
+        let marks: [(UIColor, UIColor)] = [(green, white), (gold, color(0x2A1E00)), (purple, white)]
+        for (index, suggestion) in suggestions.enumerated() {
+            let y = 326 + CGFloat(index) * 80
+            if index > 0 { fill(divider, CGRect(x: 64, y: y, width: 467, height: 1)) }
+            dot(CGPoint(x: 74, y: y + 40), 16, marks[index].0)
+            put("\(index + 1)", 74, y + 45, Size.emphasis, marks[index].1, .semibold, align: .center)
+            let action = measure(suggestion.action, Size.emphasis, .semibold) <= 296 ? suggestion.action : suggestion.shortAction
+            put(hidden ? masked(action) : action, 104, y + 32, Size.emphasis, hidden ? skeleton : ink, .semibold, maxWidth: 296)
+            let long = wrapped(suggestion.reason, Size.body, .regular, width: 325, maxLines: 9)
+            let lines = long.count <= 2 ? long : wrapped(suggestion.shortReason, Size.body, .regular, width: 325, maxLines: 2)
+            for (row, line) in lines.prefix(2).enumerated() {
+                put(hidden ? masked(line) : line, 104, y + 52 + CGFloat(row) * 16, Size.body, hidden ? skeleton : grey, maxWidth: 325)
+            }
             if !suggestion.impact.isEmpty {
-                line(suggestion.impact, font: .systemFont(ofSize: 10.5, weight: .semibold), color: green, x: marginX + width - impactWidth, y: y + 1,
-                     width: impactWidth, hidden: hidden, align: .right)
-            }
-            y = bottom + 16
-        }
-
-        // MARK: Details
-
-        func details() {
-            let slices = model.allSlices
-            let showsWallets = model.showsWallets && !model.wallets.isEmpty
-            guard !slices.isEmpty || model.hasBudgets || showsWallets else { return }
-            footer(page: pageNumber, of: total)
-            context.beginPage()
-            pageNumber += 1
-            y = header(model, y: marginY, secondPage: true) + 16
-            y = periodLine(model, y: y) - 8
-
-            if !slices.isEmpty {
-                title(L("Pengeluaran per kategori"))
-                for slice in slices.prefix(10) { categoryRow(slice) }
-            }
-            if model.hasBudgets {
-                title(L("Budget"), caption: L("Terpakai dari budget"))
-                for budget in model.budgets { budgetRow(budget) }
-                totalRow(L("Total"), "\(ReportModel.rupiah(model.totalSpent, hidden: model.isPrivate)) / \(ReportModel.rupiah(model.totalBudget, hidden: model.isPrivate))")
-            } else if !slices.isEmpty {
-                ensure(40)
-                let invite = NSMutableAttributedString(string: L("Buat budget di Sakuu"),
-                                                       attributes: [.font: UIFont.systemFont(ofSize: 10, weight: .semibold), .foregroundColor: green])
-                invite.append(NSAttributedString(string: " " + L("agar laporan berikutnya menampilkan status Aman, Mendekati, atau Lewat per kategori."),
-                                                 attributes: [.font: UIFont.systemFont(ofSize: 10), .foregroundColor: secondary]))
-                y = draw(invite, x: marginX, y: y + 6, width: width, lineHeight: 14.5) + 8
-            }
-            if showsWallets {
-                title(L("Saldo dompet"), caption: L("Saldo per %@", shortDate(model.createdAt)))
-                for wallet in model.wallets { walletRow(wallet) }
-                totalRow(L("Total saldo"), ReportModel.rupiah(model.totalWallets))
+                put(hidden ? masked(suggestion.impact) : suggestion.impact, 531, y + 38, Size.heading, hidden ? skeleton : ink, .semibold,
+                    align: .right, kern: -0.3, maxWidth: 110)
+                put(L("perkiraan dampak"), 531, y + 56, Size.caption, mute, align: .right)
             }
         }
 
-        private func categoryRow(_ slice: ReportModel.Slice) {
-            ensure(30)
-            let font = UIFont.systemFont(ofSize: 10.5)
-            let amount = ReportModel.rupiah(slice.amount, hidden: model.isPrivate)
-            let percent = ReportModel.percent(slice.share)
-            text(slice.name, font: font, color: body, x: marginX, y: y, width: width - 160)
-            text(percent, font: font, color: secondary, x: marginX + width - 34, y: y, width: 34, align: .right)
-            right(amount, font, body, edge: marginX + width - 44, y: y)
-            rule.setFill()
-            UIBezierPath(roundedRect: CGRect(x: marginX, y: y + 18, width: width, height: 2.5), cornerRadius: 1.25).fill()
-            green.setFill()
-            UIBezierPath(roundedRect: CGRect(x: marginX, y: y + 18, width: max(2, width * CGFloat(slice.share)), height: 2.5), cornerRadius: 1.25).fill()
-            y += 30
-        }
-
-        private func budgetRow(_ line: ReportModel.BudgetLine) {
-            ensure(30)
-            let font = UIFont.systemFont(ofSize: 10.5)
-            let (label, barColor, textColor) = style(line.status)
-            let amounts = "\(ReportModel.rupiah(line.spent, hidden: model.isPrivate)) / \(ReportModel.rupiah(line.amount, hidden: model.isPrivate))"
-            let statusX = marginX + width - 56, percentX = statusX - 38
-            text(line.name, font: font, color: body, x: marginX, y: y, width: width - 260)
-            if line.isProvisional {
-                let tag = L("Sementara"), tagFont = UIFont.systemFont(ofSize: 8)
-                text(tag, font: tagFont, color: secondary, x: marginX + min(textWidth(line.name, font: font), width - 300) + 6, y: y + 2, width: 60)
+        let findings = Array(analysis.findings.prefix(4))
+        let findingsTop = 326 + CGFloat(80 * suggestions.count) + 42
+        put(L("Temuan"), left, findingsTop - 14, Size.heading, ink, .semibold)
+        card(CGRect(x: left, y: findingsTop, width: span, height: CGFloat(18 + 24 * findings.count)), 24, panel)
+        for (index, finding) in findings.enumerated() {
+            let baseline = findingsTop + 29 + CGFloat(index) * 24
+            let dotColor: UIColor = switch finding.tone {
+            case .danger: color(0xD93636)
+            case .warning: color(0xC4610A)
+            case .positive: green
+            case .neutral: purple
             }
-            right(amounts, font, secondary, edge: percentX - 8, y: y)
-            text(ReportModel.percent(line.progress), font: .systemFont(ofSize: 10.5, weight: .medium), color: body, x: percentX, y: y, width: 34, align: .right)
-            text(label, font: .systemFont(ofSize: 10.5, weight: .semibold), color: textColor, x: statusX, y: y, width: 56, align: .right)
-            rule.setFill()
-            UIBezierPath(roundedRect: CGRect(x: marginX, y: y + 18, width: width, height: 2.5), cornerRadius: 1.25).fill()
-            barColor.setFill()
-            UIBezierPath(roundedRect: CGRect(x: marginX, y: y + 18, width: max(2, width * CGFloat(min(line.progress, 1))), height: 2.5), cornerRadius: 1.25).fill()
-            y += 30
+            dot(CGPoint(x: 64, y: baseline - 4), 4, dotColor)
+            put(finding.title, 78, baseline, Size.body, ink, .medium, maxWidth: 330)
+            put(hidden ? masked(finding.evidence) : finding.evidence, 531, baseline, Size.caption, hidden ? skeleton : grey, align: .right, maxWidth: 130)
         }
 
-        private func walletRow(_ wallet: ReportModel.WalletLine) {
-            ensure(24)
-            let font = UIFont.systemFont(ofSize: 10.5)
-            let amount = ReportModel.rupiah(wallet.isCreditCard ? -wallet.balance : wallet.balance, hidden: false)
-            text(wallet.name, font: font, color: body, x: marginX, y: y, width: width - 160)
-            if wallet.isInvestment || wallet.isCreditCard {
-                text(wallet.isCreditCard ? L("Tagihan") : L("Investasi"), font: .systemFont(ofSize: 8.5), color: investment,
-                     x: marginX + min(textWidth(wallet.name, font: font), width - 220) + 6, y: y + 1.5, width: 70)
-            }
-            right(amount, font, body, edge: marginX + width, y: y)
-            y += 24
+        var notes = [model.footnote, PeriodAnalysis.disclaimer]
+        if let note = analysis.note { notes.append(note) }
+        var baseline = findingsTop + CGFloat(18 + 24 * findings.count) + 28
+        for line in notes.flatMap({ wrapped($0, Size.caption, .regular, width: span, maxLines: 3) }).prefix(5) {
+            put(line, left, baseline, Size.caption, mute, maxWidth: span)
+            baseline += 15
         }
-
-        private func totalRow(_ label: String, _ value: String) {
-            ensure(30)
-            fill(rule, CGRect(x: marginX, y: y, width: width, height: 0.75))
-            let bold = UIFont.systemFont(ofSize: 10.5, weight: .semibold)
-            text(label, font: bold, color: ink, x: marginX, y: y + 9, width: 160)
-            right(value, bold, ink, edge: marginX + width, y: y + 9)
-            y += 30
-        }
+        footer(number, total)
     }
 
-    // MARK: Header and headline
-
-    private static func header(_ model: ReportModel, y: CGFloat, secondPage: Bool) -> CGFloat {
-        let logoSize: CGFloat = 21
-        if let logo = logoImage() { logo.draw(in: CGRect(x: marginX, y: y - 1, width: logoSize, height: logoSize)) }
-        let wordmark = UIFont(name: "PlusJakartaSans-Regular_ExtraBold", size: 14.25) ?? .systemFont(ofSize: 14.25, weight: .heavy)
-        text("Sakuu", font: wordmark, color: ink, x: marginX + logoSize + 5.25, y: y + 1, width: 100, kern: -0.3)
-
-        let right = marginX + width
-        let title = secondPage ? L("Lanjutan") : L("Laporan Keuangan")
-        let titleFont = UIFont.systemFont(ofSize: 9, weight: .semibold)
-        var x = right - textWidth(title, font: titleFont)
-        text(title, font: titleFont, color: ink, x: x, y: y, width: 200)
-        let tags = (model.isPrivate ? [L("Mode privasi")] : []) + (model.isPreview ? [L("Pratinjau")] : [])
-        for tag in tags {
-            let tagFont = UIFont.systemFont(ofSize: 7.5)
-            let w = textWidth(tag, font: tagFont) + 7.5
-            x -= w + 4.5
-            let box = CGRect(x: x, y: y - 0.5, width: w, height: 12)
-            let path = UIBezierPath(roundedRect: box, cornerRadius: 3)
-            path.lineWidth = 0.75
-            tagLine.setStroke(); path.stroke()
-            text(tag, font: tagFont, color: body, x: x + 3.75, y: y + 1.5, width: w)
-        }
-        let line = secondPage ? model.periodTitle : "\(model.userName) · \(L("Dibuat %@", stamp(model.createdAt)))"
-        let small = UIFont.systemFont(ofSize: 8.25)
-        text(line, font: small, color: secondary, x: right - textWidth(line, font: small), y: y + 14, width: 300)
-        return y + 30
-    }
-
-    private static func periodLine(_ model: ReportModel, y: CGFloat) -> CGFloat {
-        let font = UIFont.systemFont(ofSize: 9)
-        let bold = UIFont.systemFont(ofSize: 9, weight: .semibold)
-        let string = NSMutableAttributedString(string: model.periodTitle, attributes: [.font: bold, .foregroundColor: ink])
-        string.append(NSAttributedString(string: " · \(model.periodKind)", attributes: [.font: font, .foregroundColor: secondary]))
-        return draw(string, x: marginX, y: y, width: width)
-    }
-
-    private static func headline(_ model: ReportModel, y: CGFloat) -> CGFloat {
-        let font = UIFont.systemFont(ofSize: 20, weight: .semibold)
-        let string = NSMutableAttributedString()
-        for run in model.headline {
-            let tone: UIColor
-            switch run.tone {
-            case .neutral: tone = ink
-            case .positive: tone = green
-            case .warning: tone = warningText
-            case .danger: tone = dangerText
-            }
-            string.append(NSAttributedString(string: run.text, attributes: [.font: font, .foregroundColor: tone, .kern: -0.5]))
-        }
-        return draw(string, x: marginX, y: y, width: 495, lineHeight: 24)
-    }
-
-    private static func style(_ status: ReportModel.BudgetStatus) -> (String, UIColor, UIColor) {
-        switch status {
-        case .safe: (L("Aman"), green, green)
-        case .near: (L("Mendekati"), warningBar, warningText)
-        case .over: (L("Lewat"), dangerBar, dangerText)
-        }
-    }
-
-    // MARK: Analysis and suggestions (Fitur 7)
-
-    private static func tone(_ tone: ReportModel.Tone) -> UIColor {
-        switch tone {
-        case .neutral: ink
-        case .positive: green
-        case .warning: warningText
-        case .danger: dangerText
-        }
-    }
-
-    private static func barTone(_ tone: ReportModel.Tone) -> UIColor {
-        switch tone {
-        case .neutral, .positive: green
-        case .warning: warningBar
-        case .danger: dangerBar
-        }
-    }
-
-    /// Same length and layout, nothing readable: letters become "x" and digits "0". The free preview draws this in pale
-    /// grey instead of the real text, so what can be copied out of the file is the replacement.
+    /// Same length and layout, nothing readable: letters become "x" and digits "0".
     private static func masked(_ string: String) -> String {
         String(string.map { $0.isLetter ? "x" : ($0.isNumber ? "0" : $0) })
     }
 
-    private static func attributed(_ string: String, font: UIFont, color: UIColor, lineHeight: CGFloat, highlights: [String] = [],
-                                   highlight: UIFont? = nil) -> NSAttributedString {
-        let style = NSMutableParagraphStyle()
-        style.minimumLineHeight = lineHeight; style.maximumLineHeight = lineHeight
-        let result = NSMutableAttributedString(string: string, attributes: [.font: font, .foregroundColor: color, .paragraphStyle: style])
-        for token in highlights where !token.isEmpty {
-            var range = NSRange(location: 0, length: result.length)
-            while true {
-                let found = (result.string as NSString).range(of: token, options: [], range: range)
-                if found.location == NSNotFound { break }
-                result.addAttribute(.font, value: highlight ?? font, range: found)
-                let next = found.location + found.length
-                range = NSRange(location: next, length: result.length - next)
-            }
+    // MARK: Header, title, footer
+
+    private static func header(_ model: ReportModel) {
+        logo(left, 32, 30)
+        put("Sakuu", 78, 56, Size.heading, ink, .semibold, kern: -0.4)
+        let period = model.periodTitle
+        put(period, right, 55, Size.caption, grey, align: .right)
+        tags(model, baseline: 55, trailing: measure(period, Size.caption, .regular) + 12)
+    }
+
+    /// "Mode privasi" and "Pratinjau" pills, right-aligned, left of `trailing` points from the right margin.
+    private static func tags(_ model: ReportModel, baseline: CGFloat, trailing: CGFloat = 0) {
+        var x = right - trailing
+        for tag in (model.isPrivate ? [L("Mode privasi")] : []) + (model.isPreview ? [L("Pratinjau")] : []) {
+            let width = measure(tag, Size.caption, .medium) + 18
+            x -= width
+            card(CGRect(x: x, y: baseline - 14, width: width, height: 20), 10, color(0xEDEDF0))
+            put(tag, x + width / 2, baseline, Size.caption, color(0x3A3A3C), .medium, align: .center)
+            x -= 6
         }
-        return result
     }
 
-    private static func lineCount(_ string: NSAttributedString, width w: CGFloat) -> Int {
-        let storage = NSTextStorage(attributedString: string)
-        let container = NSTextContainer(size: CGSize(width: w, height: .greatestFiniteMagnitude))
-        container.lineFragmentPadding = 0
-        let layout = NSLayoutManager()
-        layout.addTextContainer(container)
-        storage.addLayoutManager(layout)
-        var count = 0
-        layout.enumerateLineFragments(forGlyphRange: layout.glyphRange(for: container)) { _, _, _, _, _ in count += 1 }
-        return count
+    private static func titleBlock(_ title: String, _ subtitle: String) {
+        put(title, left, 118, Size.title, ink, .semibold, kern: -0.8)
+        put(subtitle, left, 142, Size.body, grey, maxWidth: span)
     }
 
-    /// Draws `string` in at most `maxLines` lines. Hidden (free preview): the masked text in pale grey.
-    @discardableResult
-    private static func block(_ string: NSAttributedString, x: CGFloat, y: CGFloat, width w: CGFloat, lineHeight: CGFloat,
-                              maxLines: Int, hidden: Bool) -> CGFloat {
-        let drawn: NSAttributedString
-        if hidden {
-            let copy = NSMutableAttributedString(attributedString: string)
-            copy.mutableString.setString(masked(string.string))
-            copy.addAttribute(.foregroundColor, value: skeleton, range: NSRange(location: 0, length: copy.length))
-            drawn = copy
-        } else {
-            drawn = string
-        }
-        let shown = min(lineCount(drawn, width: w), maxLines)
-        drawn.draw(with: CGRect(x: x, y: y, width: w, height: lineHeight * CGFloat(shown)),
-                   options: [.usesLineFragmentOrigin, .truncatesLastVisibleLine], context: nil)
-        return y + lineHeight * CGFloat(shown)
-    }
-
-    /// One line of text, masked in pale grey when hidden.
-    @discardableResult
-    private static func line(_ string: String, font: UIFont, color: UIColor, x: CGFloat, y: CGFloat, width w: CGFloat, hidden: Bool,
-                             align: NSTextAlignment = .left, kern: CGFloat = 0) -> CGFloat {
-        text(hidden ? masked(string) : string, font: font, color: hidden ? skeleton : color, x: x, y: y, width: w, align: align, kern: kern)
-    }
-
-    /// The long text, or the short one when the long one runs past `maxLines`: the font is never made smaller.
-    private static func fitted(_ long: String, _ short: String, font: UIFont, color: UIColor, lineHeight: CGFloat, width w: CGFloat,
-                               maxLines: Int, highlights: [String] = [], highlight: UIFont? = nil) -> NSAttributedString {
-        let first = attributed(long, font: font, color: color, lineHeight: lineHeight, highlights: highlights, highlight: highlight)
-        if lineCount(first, width: w) <= maxLines { return first }
-        return attributed(short, font: font, color: color, lineHeight: lineHeight, highlights: highlights, highlight: highlight)
-    }
-
-    // MARK: Footnote and footer
-
-    private static func footer(page number: Int, of count: Int) {
-        let top = page.height - marginY - 11
-        fill(rule, CGRect(x: marginX, y: top - 6.75, width: width, height: 0.75))
-        let font = UIFont.systemFont(ofSize: 7.5)
-        text(L("Dibuat dengan Sakuu"), font: font, color: secondary, x: marginX, y: top, width: 200)
-        let label = L("Halaman %lld dari %lld", number, count)
-        text(label, font: font, color: secondary, x: marginX + width - textWidth(label, font: font), y: top, width: 200)
+    private static func footer(_ number: Int, _ total: Int, muted: UIColor = mute, line: Bool = true) {
+        if line { fill(color(0xEDEDF0), CGRect(x: left, y: 800, width: span, height: 1)) }
+        logo(left, 808, 17)
+        put("Sakuu", 63, 821, Size.body, ink, .semibold, kern: -0.2)
+        let after = 63 + measure("Sakuu", Size.body, .semibold, kern: -0.2) + 8
+        put("·", after, 821, Size.caption, muted)
+        put("Money, made simple", after + 11, 821, Size.caption, muted)
+        put("\(number) / \(total)", right, 821, Size.caption, muted, align: .right)
     }
 
     // MARK: Drawing helpers
 
-    @discardableResult
-    private static func text(_ string: String, font: UIFont, color: UIColor, x: CGFloat, y: CGFloat, width: CGFloat,
-                             align: NSTextAlignment = .left, kern: CGFloat = 0) -> CGFloat {
-        let style = NSMutableParagraphStyle()
-        style.alignment = align
-        style.lineBreakMode = .byTruncatingTail
-        let attributed = NSAttributedString(string: string, attributes: [.font: font, .foregroundColor: color, .paragraphStyle: style, .kern: kern])
-        attributed.draw(with: CGRect(x: x, y: y, width: width, height: ceil(font.lineHeight)), options: .usesLineFragmentOrigin, context: nil)
-        return y + ceil(font.lineHeight)
+    private static func font(_ size: CGFloat, _ weight: UIFont.Weight) -> UIFont { .systemFont(ofSize: size, weight: weight) }
+
+    private static func measure(_ string: String, _ size: CGFloat, _ weight: UIFont.Weight, kern: CGFloat = 0) -> CGFloat {
+        ceil((string as NSString).size(withAttributes: [.font: font(size, weight), .kern: kern]).width)
     }
 
-    @discardableResult
-    private static func draw(_ string: NSAttributedString, x: CGFloat, y: CGFloat, width: CGFloat, lineHeight: CGFloat? = nil) -> CGFloat {
-        let mutable = NSMutableAttributedString(attributedString: string)
-        if let lineHeight {
-            let style = NSMutableParagraphStyle()
-            style.minimumLineHeight = lineHeight; style.maximumLineHeight = lineHeight
-            mutable.addAttribute(.paragraphStyle, value: style, range: NSRange(location: 0, length: mutable.length))
+    /// One line of text whose baseline sits on `baseline`; too long for `maxWidth`, it ends in an ellipsis.
+    private static func put(_ string: String, _ x: CGFloat, _ baseline: CGFloat, _ size: CGFloat, _ tint: UIColor,
+                            _ weight: UIFont.Weight = .regular, align: NSTextAlignment = .left, kern: CGFloat = 0, maxWidth: CGFloat? = nil) {
+        let face = font(size, weight)
+        var text = string
+        if let maxWidth, measure(text, size, weight, kern: kern) > maxWidth {
+            var cut = text
+            while cut.count > 1, measure(cut + "…", size, weight, kern: kern) > maxWidth { cut.removeLast() }
+            text = cut + "…"
         }
-        let height = ceil(mutable.boundingRect(with: CGSize(width: width, height: .greatestFiniteMagnitude),
-                                               options: .usesLineFragmentOrigin, context: nil).height)
-        mutable.draw(with: CGRect(x: x, y: y, width: width, height: height), options: .usesLineFragmentOrigin, context: nil)
-        return y + height
+        let attributes: [NSAttributedString.Key: Any] = [.font: face, .foregroundColor: tint, .kern: kern]
+        let width = (text as NSString).size(withAttributes: attributes).width
+        let origin = align == .center ? x - width / 2 : (align == .right ? x - width : x)
+        (text as NSString).draw(at: CGPoint(x: origin, y: baseline - face.ascender), withAttributes: attributes)
     }
 
-    private static func textWidth(_ string: String, font: UIFont) -> CGFloat {
-        ceil((string as NSString).size(withAttributes: [.font: font]).width)
+    /// Greedy word wrap by measured width; what does not fit in `maxLines` stays on the last line, which `put` cuts.
+    private static func wrapped(_ string: String, _ size: CGFloat, _ weight: UIFont.Weight, width: CGFloat, maxLines: Int) -> [String] {
+        var lines: [String] = [], current = ""
+        for word in string.split(separator: " ") {
+            let candidate = current.isEmpty ? String(word) : current + " " + word
+            if measure(candidate, size, weight) <= width || current.isEmpty {
+                current = candidate
+            } else if lines.count < maxLines - 1 {
+                lines.append(current); current = String(word)
+            } else {
+                current = candidate
+            }
+        }
+        if !current.isEmpty { lines.append(current) }
+        return lines
     }
 
-    private static func fill(_ color: UIColor, _ rect: CGRect) {
-        color.setFill()
+    private static func fill(_ tint: UIColor, _ rect: CGRect) {
+        tint.setFill()
         UIRectFill(rect)
+    }
+
+    private static func card(_ rect: CGRect, _ radius: CGFloat, _ tint: UIColor) {
+        tint.setFill()
+        UIBezierPath(roundedRect: rect, cornerRadius: radius).fill()
+    }
+
+    private static func dot(_ center: CGPoint, _ radius: CGFloat, _ tint: UIColor) {
+        tint.setFill()
+        UIBezierPath(ovalIn: CGRect(x: center.x - radius, y: center.y - radius, width: radius * 2, height: radius * 2)).fill()
+    }
+
+    /// Track plus a round-capped arc from 12 o'clock; zero progress is a dot so the ring still shows where it starts.
+    private static func ring(_ center: CGPoint, _ radius: CGFloat, _ width: CGFloat, progress: Double, tint: UIColor, track: UIColor) {
+        let base = UIBezierPath(arcCenter: center, radius: radius, startAngle: 0, endAngle: .pi * 2, clockwise: true)
+        base.lineWidth = width
+        track.setStroke(); base.stroke()
+        let value = max(0, min(progress, 1))
+        if value < 0.001 { return dot(CGPoint(x: center.x, y: center.y - radius), width / 2, tint) }
+        let arc = UIBezierPath(arcCenter: center, radius: radius, startAngle: -.pi / 2, endAngle: -.pi / 2 + 2 * .pi * value, clockwise: true)
+        arc.lineWidth = width; arc.lineCapStyle = .round
+        tint.setStroke(); arc.stroke()
     }
 
     private static func shortDate(_ date: Date) -> String {
         let formatter = DateFormatter()
         formatter.locale = AppLanguage.locale
-        formatter.dateFormat = "d MMM"
+        formatter.dateFormat = "d MMM yyyy"
         return formatter.string(from: date)
     }
 
-    private static func stamp(_ date: Date) -> String {
-        let formatter = DateFormatter()
-        formatter.locale = AppLanguage.locale
-        formatter.dateFormat = "d MMM yyyy, HH.mm"
-        return formatter.string(from: date)
-    }
-
-    /// The app's own logo (cards in a green pocket), drawn once as an image.
-    private static func logoImage() -> UIImage? {
+    /// The app's own logo (cards in a green pocket), drawn once as an image and scaled.
+    private static let logoImage: UIImage? = {
         let renderer = ImageRenderer(content: PocketLogo(isOpen: true, pocketColor: Color(hex: "16875A"), isPlain: true)
-            .frame(width: 21, height: 21))
-        renderer.scale = 6
+            .frame(width: 36, height: 36))
+        renderer.scale = 8
         return renderer.uiImage
+    }()
+
+    private static func logo(_ x: CGFloat, _ y: CGFloat, _ size: CGFloat) {
+        logoImage?.draw(in: CGRect(x: x, y: y, width: size, height: size))
     }
 }

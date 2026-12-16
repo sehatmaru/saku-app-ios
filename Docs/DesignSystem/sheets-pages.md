@@ -53,3 +53,7 @@ Yang berhenti di sheet: pilihan dan tugas pendek. Tugas dengan beberapa langkah 
 | Kosong | `EmptyMessage`: ikon, judul yang menamai ruang, satu kalimat, aksi kata kerja |
 | Gagal | `ErrorStateView` atau `EmptyMessage` + "Coba lagi" |
 | Hanya lihat (anggota non-Pemilik) | Kartu abu bergembok di atas daftar: "Kategori diatur Pemilik Workspace. Kamu bisa melihat dan memakainya."; baris di daftar menu tidak diberi subjudul |
+
+## Laporan PDF (pengecualian)
+
+Laporan PDF (`ReportRenderer`) adalah satu-satunya permukaan yang boleh melanggar "satu warna aksen, tanpa banyak warna": ia memakai palet kategori berwarna (donut, cincin, tile budget, treemap), tetap flat tanpa bayangan atau gradasi, tema terang saja. Skala huruf tetap satu untuk semua halaman: 12, 13, 15, 17, 24, 30, dan 40 hanya untuk angka utama. Logo diambil dari `PocketLogo` (versi polos). Halaman tanpa isi dilewati (Budget tanpa budget, Aset tanpa dompet atau saat mode privasi, Saran tanpa analisis).

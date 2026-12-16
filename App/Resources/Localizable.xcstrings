@@ -993,6 +993,16 @@
         }
       }
     },
+    "%lld aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld safe"
+          }
+        }
+      }
+    },
     "%lld aplikasi": {
       "localizations": {
         "en": {
@@ -1593,6 +1603,26 @@
         }
       }
     },
+    "%lld lewat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld over"
+          }
+        }
+      }
+    },
+    "%lld mendekati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld close"
+          }
+        }
+      }
+    },
     "%lld menit": {
       "localizations": {
         "en": {
@@ -1919,6 +1949,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "+ Compare"
+          }
+        }
+      }
+    },
+    "+%lld budget lainnya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld more budgets"
           }
         }
       }
@@ -2949,6 +2989,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Safe to spend"
+          }
+        }
+      }
+    },
+    "Aman · di bawah 80%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe · under 80%"
           }
         }
       }
@@ -8963,6 +9013,16 @@
         }
       }
     },
+    "Ditabung": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        }
+      }
+    },
     "Ditagih %@": {
       "localizations": {
         "en": {
@@ -11943,6 +12003,16 @@
         }
       }
     },
+    "Investasi · %lld dompet · %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Investments · %lld wallets · %lld%%"
+          }
+        }
+      }
+    },
     "Isi 0 jika belum ada tagihan bulan ini.": {
       "localizations": {
         "en": {
@@ -13103,6 +13173,16 @@
         }
       }
     },
+    "Kas dan bank · %lld dompet · %lld%%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cash and bank · %lld wallets · %lld%%"
+          }
+        }
+      }
+    },
     "Kas dan investasi": {
       "localizations": {
         "en": {
@@ -13459,6 +13539,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "To wallet"
+          }
+        }
+      }
+    },
+    "Ke mana uangmu pergi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where your money went"
           }
         }
       }
@@ -14933,6 +15023,16 @@
         }
       }
     },
+    "Langkah berikutnya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next steps"
+          }
+        }
+      }
+    },
     "Langkah pertama yang disarankan": {
       "localizations": {
         "en": {
@@ -15193,6 +15293,16 @@
         }
       }
     },
+    "Laporan keuangan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Financial report"
+          }
+        }
+      }
+    },
     "Laporan memakai periode terbaru yang dipilih: %@": {
       "localizations": {
         "en": {
@@ -15389,6 +15499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which wallet pays?"
+          }
+        }
+      }
+    },
+    "Lewat · mulai 100%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Over · from 100%"
           }
         }
       }
@@ -16579,6 +16699,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        }
+      }
+    },
+    "Mendekati · 80–99%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close · 80–99%"
           }
         }
       }
@@ -18673,6 +18803,16 @@
         }
       }
     },
+    "Pengeluaran per kategori periode ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spending by category this period"
+          }
+        }
+      }
+    },
     "Pengeluaran tersimpan": {
       "localizations": {
         "en": {
@@ -20533,6 +20673,16 @@
         }
       }
     },
+    "Rata-rata harian": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily average"
+          }
+        }
+      }
+    },
     "Rata-rata per hari": {
       "localizations": {
         "en": {
@@ -21859,6 +22009,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "How far your spending is through this month's budget."
+          }
+        }
+      }
+    },
+    "Seberapa jauh tiap pos sudah terpakai periode ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How much of each budget is used this period"
           }
         }
       }
@@ -23613,6 +23773,16 @@
         }
       }
     },
+    "Skor dan tiga saran untuk periode berikutnya": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your score and three tips for the next period"
+          }
+        }
+      }
+    },
     "Skor jadi bisa menilai kendali kategori.": {
       "localizations": {
         "en": {
@@ -24329,6 +24499,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your credit card bill is fully paid."
+          }
+        }
+      }
+    },
+    "Tagihan kartu · di luar total": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Card bill · not in the total"
           }
         }
       }
@@ -25783,6 +25963,16 @@
         }
       }
     },
+    "Terpakai periode ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used this period"
+          }
+        }
+      }
+    },
     "Terpakai · %lld kartu": {
       "localizations": {
         "en": {
@@ -26733,12 +26923,32 @@
         }
       }
     },
+    "Total keluar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total out"
+          }
+        }
+      }
+    },
     "Total kurang yakin. Cek lagi.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Not sure about the total. Please check."
+          }
+        }
+      }
+    },
+    "Total masuk": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Total in"
           }
         }
       }
@@ -26851,6 +27061,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total balance · 3 accounts"
+          }
+        }
+      }
+    },
+    "Total uang di semua dompetmu, per %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All the money in your wallets, as of %@"
           }
         }
       }
@@ -28705,6 +28925,16 @@
         }
       }
     },
+    "dari pemasukan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "of income"
+          }
+        }
+      }
+    },
     "diabaikan": {
       "localizations": {
         "en": {
@@ -29105,6 +29335,16 @@
         }
       }
     },
+    "perkiraan dampak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "estimated impact"
+          }
+        }
+      }
+    },
     "rata-rata %@.": {
       "localizations": {
         "en": {
@@ -29171,6 +29411,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "about Rp%@ per month"
+          }
+        }
+      }
+    },
+    "selama %lld hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "over %lld days"
           }
         }
       }
@@ -29311,6 +29561,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "recorded this period."
+          }
+        }
+      }
+    },
+    "terpakai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "used"
           }
         }
       }

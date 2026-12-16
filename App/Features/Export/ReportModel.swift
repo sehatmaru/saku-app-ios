@@ -93,12 +93,15 @@ struct ReportModel {
         return PeriodAnalysis.headlineRuns(income: income, expense: expense, isPrivate: isPrivate)
     }
 
-    /// What the footnote says: the Net formula, and that some numbers are estimates when they are.
+    /// What the footnote says: the Net formula.
     var footnote: String {
-        var text = L(isPrivate ? "Net = pemasukan − pengeluaran. Transfer antar akun dan pembayaran kartu tidak dihitung."
-                               : "Net = pemasukan − pengeluaran. Transfer antar dompet dan pembayaran kartu tidak dihitung.")
-        if hasEstimate { text += " " + L("Sebagian angka pada periode ini merupakan perkiraan karena riwayat nominal budget belum lengkap.") }
-        return text
+        L(isPrivate ? "Net = pemasukan − pengeluaran. Transfer antar akun dan pembayaran kartu tidak dihitung."
+                    : "Net = pemasukan − pengeluaran. Transfer antar dompet dan pembayaran kartu tidak dihitung.")
+    }
+
+    /// Shown on the budget page when some amounts are estimates.
+    var estimateNote: String? {
+        hasEstimate ? L("Sebagian angka pada periode ini merupakan perkiraan karena riwayat nominal budget belum lengkap.") : nil
     }
 
     /// File name with the period in it: saku-laporan-2026-09-25_2026-10-24.pdf

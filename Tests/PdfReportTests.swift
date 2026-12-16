@@ -126,20 +126,20 @@ final class PdfReportTests: XCTestCase {
     }
 
     @MainActor
-    func testReportIsAnA4PdfWithASummaryAndADetailPage() throws {
+    func testReportIsAnA4PdfWithACoverAndFourPages() throws {
         let data = PdfReport.data(model([txn("a", .income, 5_000_000), txn("b", .expense, 25_000)], rows: [line("b1", spent: 600_000, amount: 500_000)]))
         XCTAssertTrue(String(decoding: data.prefix(5), as: UTF8.self).hasPrefix("%PDF"))
-        XCTAssertEqual(pageCount(data), 2)
+        XCTAssertEqual(pageCount(data), 5, "cover, categories, budget, assets, score and advice")
         let provider = try XCTUnwrap(CGDataProvider(data: data as CFData))
         let box = try XCTUnwrap(CGPDFDocument(provider)?.page(at: 1)?.getBoxRect(.mediaBox))
         XCTAssertEqual(box.width, 595, accuracy: 1); XCTAssertEqual(box.height, 842, accuracy: 1)
     }
 
     @MainActor
-    func testLongTablesFlowOntoMorePagesAndEmptyDataStillMakesAReport() {
-        XCTAssertGreaterThanOrEqual(pageCount(PdfReport.data(model([txn("a", .expense, 1)], rows: (1...40).map { line("b\($0)", spent: 1, amount: 10) }))), 3)
+    func testLongBudgetListsStayOnOnePageAndEmptyDataStillMakesAReport() {
+        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .expense, 1)], rows: (1...40).map { line("b\($0)", spent: 1, amount: 10) }))), 5, "the budget page shows 11 tiles, never a second page")
         XCTAssertEqual(pageCount(PdfReport.data(model([], accounts: []))), 1)
-        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .income, 1), txn("b", .expense, 2)], isPrivate: true))), 2)
+        XCTAssertEqual(pageCount(PdfReport.data(model([txn("a", .income, 1), txn("b", .expense, 2)], isPrivate: true))), 3, "private mode has no wallets page and no budgets here")
     }
 
     @MainActor

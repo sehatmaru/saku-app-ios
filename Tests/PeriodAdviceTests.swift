@@ -186,7 +186,9 @@ final class PeriodAdviceTests: XCTestCase {
         XCTAssertNotNil(pdf.page(at: 0), "the summary is page 1")
         let text = try XCTUnwrap(pdf.string)
         XCTAssertTrue(text.contains("Bukan nasihat keuangan profesional"))
-        XCTAssertTrue(text.contains("Rp150.000 di atas Rp3.000.000"), "the over-budget finding is in the file")
+        let analysis = try XCTUnwrap(report(isPreview: false).analysis)
+        let flat = text.replacingOccurrences(of: "\n", with: " ")
+        for finding in analysis.findings { XCTAssertTrue(flat.contains(finding.title), "finding title is in the file: \(finding.title)") }
     }
 
     func testFreePreviewKeepsHeadlineScoreAndTitlesButNotTheDetail() throws {
