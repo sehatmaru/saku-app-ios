@@ -7363,16 +7363,6 @@
         }
       }
     },
-    "Change log": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Change log"
-          }
-        }
-      }
-    },
     "Cicilan": {
       "localizations": {
         "en": {
@@ -28331,6 +28321,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Card color · type the name on the card"
+          }
+        }
+      }
+    },
+    "What's new": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new"
           }
         }
       }

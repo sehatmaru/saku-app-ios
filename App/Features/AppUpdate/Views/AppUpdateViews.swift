@@ -135,14 +135,14 @@ struct ReleaseDetailSheet: View {
     let release: AppRelease
 
     var body: some View {
-        SmartSheet(tone: .neutral, icon: "clock.arrow.circlepath", title: L("Versi %@ (%lld)", release.version, release.build),
+        SmartSheet(tone: .neutral, icon: "party.popper", title: L("Versi %@ (%lld)", release.version, release.build),
                    message: release.date.map { $0.formatted(.dateTime.day().month(.wide).year()) },
                    extra: { ReleaseNotes(release: release) },
                    footer: { SmartSheetFooter(primary: L("Tutup"), onPrimary: { dismiss() }) })
     }
 }
 
-/// Profil › Change log: one row per build, newest first; a row opens its notes.
+/// Profil › What's new: one row per build, newest first; a row opens its notes.
 struct ReleaseHistoryView: View {
     @ObservedObject private var store = AppUpdateStore.shared
     @State private var selected: AppRelease?
@@ -157,7 +157,7 @@ struct ReleaseHistoryView: View {
                 } else if store.historyFailed {
                     ErrorStateView(message: L("Riwayat versi belum bisa dimuat.")) { Task { await store.loadHistory() } }.padding(.top, 40)
                 } else if store.historyLoaded {
-                    EmptyMessage(icon: "clock.arrow.circlepath", title: L("Belum ada riwayat"), message: L("Catatan tiap versi akan muncul di sini."))
+                    EmptyMessage(icon: "party.popper", title: L("Belum ada riwayat"), message: L("Catatan tiap versi akan muncul di sini."))
                         .frame(maxWidth: .infinity).padding(.top, 60)
                 } else {
                     loading
@@ -167,7 +167,7 @@ struct ReleaseHistoryView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
-        .navigationTitle(L("Change log"))
+        .navigationTitle(L("What's new"))
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .task { await store.loadHistory() }
