@@ -537,22 +537,19 @@ struct ExportSheet: View {
 
     private var segment: some View {
         HStack(spacing: 4) {
-            segmentItem("CSV", plusBadge: false, isOn: format == .csv) { format = .csv }
-            segmentItem("PDF", plusBadge: true, isOn: format == .pdf) { format = .pdf }
+            segmentItem("CSV", isOn: format == .csv) { format = .csv }
+            segmentItem("PDF", isOn: format == .pdf) { format = .pdf }
         }
         .padding(4)
         .background(Self.fill, in: Capsule())
     }
 
-    private func segmentItem(_ title: String, plusBadge: Bool, isOn: Bool, action: @escaping () -> Void) -> some View {
+    private func segmentItem(_ title: String, isOn: Bool, action: @escaping () -> Void) -> some View {
         Button {
             UISelectionFeedbackGenerator().selectionChanged()
             withAnimation(.easeOut(duration: 0.18)) { action() }
         } label: {
-            HStack(spacing: 6) {
-                Text(title).font(.app(15, weight: .semibold))
-                if plusBadge { plusPill }
-            }
+            Text(title).font(.app(15, weight: .semibold))
             .foregroundStyle(isOn ? Color.appText : Color.appTextSecondary)
             .frame(maxWidth: .infinity, minHeight: 44)
             .background(isOn ? Color.appBackground : Color.clear, in: Capsule())
