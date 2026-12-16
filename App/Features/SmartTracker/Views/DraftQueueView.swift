@@ -344,15 +344,18 @@ struct DraftQueueView: View {
 
     /// Room measured for the list (below the title bar); 0 until the first layout.
     @State private var listHeight: CGFloat = 0
+    /// Room left above the keyboard while a field is focused, so the card can shrink to it and keep Simpan reachable.
+    @State private var roomAboveKeyboard: CGFloat = 0
     /// The card shrinks to what is left under the notes and above the page marks, so Simpan stays on a small screen
     /// (the rows inside still scroll). Big phones keep the full height.
     private var cardHeight: CGFloat {
         // phones with room (about 700 pt below the title bar or more) keep the designed height untouched
-        guard listHeight > 0, listHeight < 700 else { return Self.baseCardHeight }
+        let room = focusedId != nil && roomAboveKeyboard > 0 ? roomAboveKeyboard : listHeight
+        guard room > 0, room < 700 else { return Self.baseCardHeight }
         let notes: CGFloat = (store.expiringSoon > 0 ? 36 : 0)
         let stackTop: CGFloat = items.count > 2 ? 46 : items.count > 1 ? 28 : 12
         let footer: CGFloat = store.drafts.count > 1 && focusedId == nil ? 80 : 0
-        return min(Self.baseCardHeight, max(320, listHeight - notes - stackTop - footer - 44 - 12))
+        return min(Self.baseCardHeight, max(focusedId != nil ? 240 : 320, room - notes - stackTop - footer - 44 - 12))
     }
     private var tight: Bool { cardHeight < 480 }
 
@@ -369,7 +372,10 @@ struct DraftQueueView: View {
                     GeometryReader { geo in
                         list.frame(width: geo.size.width, height: geo.size.height, alignment: .top)
                             .onAppear { listHeight = geo.size.height }
-                            .onChange(of: geo.size.height) { _, h in if focusedId == nil { listHeight = h } }
+                            .onChange(of: geo.size.height) { _, h in
+                                roomAboveKeyboard = h
+                                if focusedId == nil { listHeight = h }
+                            }
                             .animation(.easeInOut(duration: 0.25), value: focusedId)
                     }
                 } else if saved + ignored == 0 {
