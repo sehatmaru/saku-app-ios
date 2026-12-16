@@ -160,7 +160,7 @@ struct ReleaseHistoryView: View {
                     EmptyMessage(icon: "clock.arrow.circlepath", title: L("Belum ada riwayat"), message: L("Catatan tiap versi akan muncul di sini."))
                         .frame(maxWidth: .infinity).padding(.top, 60)
                 } else {
-                    ProgressView().frame(maxWidth: .infinity).padding(.top, 60)
+                    loading
                 }
             }
             .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
@@ -172,6 +172,22 @@ struct ReleaseHistoryView: View {
         .hidesSmartButton()
         .task { await store.loadHistory() }
         .sheet(item: $selected) { ReleaseDetailSheet(release: $0) }
+    }
+
+    /// Same rows as the list, so nothing jumps when the data arrives.
+    private var loading: some View {
+        VStack(spacing: 0) {
+            ForEach(0..<5, id: \.self) { _ in
+                VStack(alignment: .leading, spacing: 6) {
+                    SkeletonBlock(width: 110, height: 17)
+                    SkeletonBlock(width: 80, height: 13)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 14)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("Memuat"))
     }
 
     private func row(_ release: AppRelease) -> some View {
