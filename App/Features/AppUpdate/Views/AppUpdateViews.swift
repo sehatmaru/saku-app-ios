@@ -142,7 +142,7 @@ struct ReleaseDetailSheet: View {
     }
 }
 
-/// Profil › What's new: one row per build, newest first; a row opens its notes.
+/// Profil › Yang baru: one row per build, newest first; a row opens its notes.
 struct ReleaseHistoryView: View {
     @ObservedObject private var store = AppUpdateStore.shared
     @State private var selected: AppRelease?
@@ -167,7 +167,7 @@ struct ReleaseHistoryView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
-        .navigationTitle(L("What's new"))
+        .navigationTitle(L("Yang baru"))
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .task { await store.loadHistory() }

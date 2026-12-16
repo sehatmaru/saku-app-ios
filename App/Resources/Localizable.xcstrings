@@ -28325,16 +28325,6 @@
         }
       }
     },
-    "What's new": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's new"
-          }
-        }
-      }
-    },
     "Workspace": {
       "localizations": {
         "en": {
@@ -28621,6 +28611,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "What will be rated"
+          }
+        }
+      }
+    },
+    "Yang baru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What's new"
           }
         }
       }

@@ -506,7 +506,7 @@ struct ProfileView: View {
             sectionCaption(L("Tentang Sakuu"))
 
             NavigationLink(destination: ReleaseHistoryView().detailPage()) {
-                row(icon: "party.popper", title: L("What's new")) { chevron }
+                row(icon: "party.popper", title: L("Yang baru")) { chevron }
                     .contentShape(Rectangle())
             }
             .buttonStyle(RowPressStyle())
