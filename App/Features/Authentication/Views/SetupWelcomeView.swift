@@ -27,6 +27,9 @@ struct SetupWelcomeView: View {
                              income: welcome.incomeCategories, paydayDay: welcome.paydayDay)
     }
 
+    /// iPhone SE and mini: the hero gives up height so Mulai keeps its margin.
+    private static var shortScreen: Bool { UIScreen.main.bounds.height < 700 }
+
     var body: some View {
         ZStack {
             Color.appBackground.ignoresSafeArea()
@@ -139,7 +142,7 @@ struct SetupWelcomeView: View {
                 .popIn(duration: 0.7, delay: 0)
                 .drifting(delay: 0.8)
         }
-        .frame(height: 230)
+        .frame(height: Self.shortScreen ? 170 : 230)
         .frame(maxWidth: .infinity)
     }
 
@@ -189,7 +192,7 @@ struct PlusTrialHero: View {
                     .twinkling(delay: spot.2)
             }
         }
-        .frame(height: 236)
+        .frame(height: UIScreen.main.bounds.height < 700 ? 176 : 236)
         .frame(maxWidth: .infinity)
     }
 }

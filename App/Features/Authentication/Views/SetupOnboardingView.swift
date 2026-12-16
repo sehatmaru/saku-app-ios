@@ -366,6 +366,9 @@ struct SetupOnboardingView: View {
 
     // MARK: - 2 · Wallets
 
+    /// iPhone SE and mini: smaller illustration so the wallet list shows.
+    private static var shortScreen: Bool { UIScreen.main.bounds.height < 700 }
+
     private var walletStep: some View {
         ScrollView {
             VStack(spacing: 0) {
@@ -373,7 +376,9 @@ struct SetupOnboardingView: View {
                     .padding(.top, 20)
 
                 pocketPreview
-                    .padding(.top, 22)
+                    .scaleEffect(Self.shortScreen ? 0.6 : 1)
+                    .frame(width: Self.shortScreen ? 138 : 230, height: Self.shortScreen ? 138 : 230)
+                    .padding(.top, Self.shortScreen ? 10 : 22)
 
                 Text(picked.isEmpty ? L("Belum ada dompet dipilih") : L("%lld dompet dipilih", picked.count))
                     .font(.app(14))

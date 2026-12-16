@@ -315,19 +315,21 @@ struct ShakeEffect: GeometryEffect {
 /// "Kapan kamu gajian?": the day grid that exists elsewhere, with a card that shows the running period filling up.
 struct SetupPaydayStep: View {
     @Binding var payday: Int?
+    /// iPhone SE and mini: tighter spacing so the period card comes into view.
+    private var short: Bool { UIScreen.main.bounds.height < 700 }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SetupHeading(title: L("Kapan kamu gajian?"),
                              subtitle: L("Budget dan ringkasanmu dimulai saat gaji masuk, bukan tanggal 1. Boleh dilewati."))
-                    .padding(.top, 20)
-                    .padding(.bottom, 18)
+                    .padding(.top, short ? 8 : 20)
+                    .padding(.bottom, short ? 10 : 18)
                 PaydayDayPicker(selection: $payday)
                 SetupPeriodCard(day: payday ?? 1)
                     .opacity(payday == nil ? 0.5 : 1)
                     .animation(.easeInOut(duration: 0.26), value: payday == nil)
-                    .padding(.top, 14)
+                    .padding(.top, short ? 8 : 14)
             }
             .padding(.bottom, 28)
         }
