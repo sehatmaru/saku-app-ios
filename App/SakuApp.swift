@@ -7,6 +7,8 @@ struct SakuApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        // A static let is created on first use; touch it now so cold_start measures from launch, not from the first Beranda.
+        _ = Analytics.launchedAt
     }
 
     var body: some Scene {
