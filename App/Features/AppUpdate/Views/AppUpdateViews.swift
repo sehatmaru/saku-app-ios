@@ -39,6 +39,7 @@ private struct ReleaseNotes: View {
 struct AppUpdateSheet: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
+    @State private var tapped = false
     let release: AppRelease
 
     var body: some View {
@@ -47,8 +48,15 @@ struct AppUpdateSheet: View {
                    extra: { ReleaseNotes(release: release) },
                    footer: {
             SmartSheetFooter(primary: L("Perbarui"), secondary: L("Nanti saja"),
-                             onPrimary: { openURL(AppUpdateStore.updateURL); dismiss() }, onSecondary: { dismiss() })
+                             onPrimary: {
+                                 tapped = true
+                                 Analytics.track(.updateTapped, ["kind": "soft", "to_build": .int(release.build)])
+                                 openURL(AppUpdateStore.updateURL); dismiss()
+                             }, onSecondary: { dismiss() })
         })
+        .onAppear { Analytics.track(.updatePromptShown, ["kind": "soft", "to_build": .int(release.build)]) }
+        // Nanti saja and a swipe down both end here; Perbarui does not count as putting it off.
+        .onDisappear { if !tapped { Analytics.track(.updateDismissed, ["kind": "soft", "to_build": .int(release.build)]) } }
     }
 }
 
@@ -62,9 +70,13 @@ struct AppUpdateRequiredSheet: View {
                    message: L("Versi yang kamu pakai sudah tidak bisa dipakai lagi. Perbarui ke versi terbaru untuk melanjutkan."),
                    extra: { ReleaseNotes(release: release) },
                    footer: {
-            SmartSheetFooter(primary: L("Perbarui"), onPrimary: { openURL(AppUpdateStore.updateURL) })
+            SmartSheetFooter(primary: L("Perbarui"), onPrimary: {
+                Analytics.track(.updateTapped, ["kind": "forced", "to_build": .int(release.build)])
+                openURL(AppUpdateStore.updateURL)
+            })
         })
         .interactiveDismissDisabled()
+        .onAppear { Analytics.track(.updatePromptShown, ["kind": "forced", "to_build": .int(release.build)]) }
     }
 }
 
@@ -77,6 +89,7 @@ struct WhatsNewSheet: View {
         SmartSheet(tone: .neutral, icon: "sparkles", title: L("Diperbarui ke Sakuu v%@ (%lld)", release.version, release.build),
                    extra: { ReleaseNotes(release: release) },
                    footer: { SmartSheetFooter(primary: L("Mengerti"), onPrimary: { dismiss() }) })
+            .onAppear { Analytics.track(.whatsNewShown) }
     }
 }
 

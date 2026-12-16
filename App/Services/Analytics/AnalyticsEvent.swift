@@ -38,5 +38,9 @@ enum AnalyticsEvent: String, CaseIterable {
     case purchaseFailed = "purchase_failed"
     case purchaseRestored = "purchase_restored"
     case errorShown = "error_shown"
+    case updatePromptShown = "update_prompt_shown"
+    case updateTapped = "update_tapped"
+    case updateDismissed = "update_dismissed"
+    case whatsNewShown = "whats_new_shown"
     case perfMetric = "perf_metric"
 }
