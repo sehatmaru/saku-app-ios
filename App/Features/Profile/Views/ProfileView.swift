@@ -34,6 +34,7 @@ struct ProfileView: View {
     @State private var showsHomeBalance = false
     @State private var showsTheme = false
     @State private var showsLanguage = false
+    @State private var showsUsageData = false
     @State private var showsExport = false
     @State private var homeBalanceFailed = false
     @AppStorage(HomeBalanceSetting.key) private var homeBalanceMode = HomeBalanceMode.cash.rawValue
@@ -56,7 +57,7 @@ struct ProfileView: View {
     @State private var floating = false
 
     private var appVersion: String {
-        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
+        "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0") (\(AppUpdateStore.currentBuild))"
     }
 
     private var memberSinceDate: String {
@@ -133,6 +134,12 @@ struct ProfileView: View {
                         appTheme = option
                         Analytics.track(.settingChanged, ["setting": "theme", "value": option == .light ? "light" : option == .dark ? "dark" : "system"])
                     }
+                }
+            }
+            .sheet(isPresented: $showsUsageData) {
+                UsageDataSheet(isOn: analyticsOn) { on in
+                    analyticsOn = on
+                    if on { Analytics.turnOn() } else { Analytics.turnOff() }
                 }
             }
             .sheet(isPresented: $showsLanguage) {
@@ -509,8 +516,7 @@ struct ProfileView: View {
             }
 
             NavigationLink(destination: ReleaseHistoryView().detailPage()) {
-                row(icon: "clock.arrow.circlepath", title: L("Change log"),
-                    subtitle: L("Versi %@ (%lld)", AppUpdateStore.currentVersion, AppUpdateStore.currentBuild)) { chevron }
+                row(icon: "clock.arrow.circlepath", title: L("Change log")) { chevron }
                     .contentShape(Rectangle())
             }
             .buttonStyle(RowPressStyle())
@@ -527,12 +533,16 @@ struct ProfileView: View {
                 .buttonStyle(RowPressStyle())
             }
 
-            row(icon: "chart.bar", title: L("Bantu perbaiki Sakuu"), subtitle: L("Kirim data pemakaian tanpa nominal, nama, dan catatan")) {
-                Toggle(L("Bantu perbaiki Sakuu"), isOn: Binding(get: { analyticsOn }, set: { on in
-                    analyticsOn = on
-                    if on { Analytics.turnOn() } else { Analytics.turnOff() }
-                })).labelsHidden().tint(Color.appPrimary)
+            Button { showsUsageData = true } label: {
+                row(icon: "chart.bar", title: L("Bantu perbaiki Sakuu")) {
+                    Text(analyticsOn ? L("Nyala") : L("Mati"))
+                        .font(.app(15))
+                        .foregroundStyle(Color.appTextSecondary)
+                    chevron
+                }
+                .contentShape(Rectangle())
             }
+            .buttonStyle(RowPressStyle())
 
             #if DEBUG
             do {

@@ -137,13 +137,10 @@ struct ReleaseHistoryView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Change log").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
-
                 if !store.history.isEmpty {
                     VStack(spacing: 0) {
                         ForEach(store.history) { release in row(release) }
                     }
-                    .padding(.top, 16)
                 } else if store.historyFailed {
                     ErrorStateView(message: L("Riwayat versi belum bisa dimuat.")) { Task { await store.loadHistory() } }.padding(.top, 40)
                 } else if store.historyLoaded {
@@ -157,6 +154,8 @@ struct ReleaseHistoryView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
+        .navigationTitle(L("Change log"))
+        .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .task { await store.loadHistory() }
         .sheet(item: $selected) { ReleaseDetailSheet(release: $0) }
@@ -167,7 +166,7 @@ struct ReleaseHistoryView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        Text(L("Versi %@ (%lld)", release.version, release.build)).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
+                        Text(verbatim: "\(release.version) (\(release.build))").font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
                         if release.build == AppUpdateStore.currentBuild {
                             Text("Versi yang kamu pakai").font(.app(13, weight: .medium)).foregroundStyle(Color.appPrimaryText)
                         }

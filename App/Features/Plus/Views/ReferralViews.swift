@@ -18,10 +18,9 @@ struct ReferralView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Ajak teman").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
                 if plus.isPlus {
                     Text(L("Bagikan kodemu ke temanmu.")).font(.app(15)).foregroundStyle(Color.appTextSecondary)
-                        .fixedSize(horizontal: false, vertical: true).padding(.top, 8)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
                 if let summary {
@@ -36,6 +35,8 @@ struct ReferralView: View {
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
+        .navigationTitle(L("Ajak teman"))
+        .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .task { await load() }
         .sheet(isPresented: $showsHow) { ReferralHowSheet() }

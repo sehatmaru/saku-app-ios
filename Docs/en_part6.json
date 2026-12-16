@@ -2274,5 +2274,9 @@
   "Peningkatan": "Improved",
   "Perbaikan": "Fixed",
   "Diperbarui ke Sakuu v%@ (%lld)": "Updated to Sakuu v%@ (%lld)",
-  "Change log": "Change log"
+  "Change log": "Change log",
+  "Nyala": "On",
+  "Kirim data pemakaian": "Send usage data",
+  "Tidak kirim apa pun": "Send nothing",
+  "Data pemakaian tanpa nominal, nama, dan catatan.": "Usage data without amounts, names, and notes."
 }

@@ -217,6 +217,80 @@ struct LanguageSheet: View {
     }
 }
 
+/// Profil › Bantu perbaiki Sakuu: two cards like the language sheet, On or Off.
+struct UsageDataSheet: View {
+    let isOn: Bool
+    let onPick: (Bool) -> Void
+
+    private struct Option {
+        let on: Bool
+        let tile: String
+        let title: String
+        let sub: String
+    }
+
+    private var options: [Option] {
+        [Option(on: true, tile: "ON", title: L("Nyala"), sub: L("Kirim data pemakaian")),
+         Option(on: false, tile: "OFF", title: L("Mati"), sub: L("Tidak kirim apa pun"))]
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Color.clear.frame(height: 24)
+
+            HStack(alignment: .top, spacing: 12) {
+                ForEach(options, id: \.on) { option in
+                    let picked = option.on == isOn
+                    Button {
+                        UISelectionFeedbackGenerator().selectionChanged()
+                        withAnimation(.spring(duration: 0.35, bounce: 0.3)) { onPick(option.on) }
+                    } label: {
+                        VStack(alignment: .leading, spacing: 14) {
+                            Text(option.tile)
+                                .font(.app(44, weight: .ultraLight))
+                                .tracking(-1)
+                                .foregroundStyle(picked ? Color.appPrimary : Color.appText)
+                            Spacer(minLength: 0)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(option.title).font(.app(16, weight: picked ? .semibold : .regular))
+                                    .foregroundStyle(Color.appText)
+                                Text(option.sub).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                            }
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity, minHeight: 156, alignment: .topLeading)
+                        .background(picked ? Color.appPrimary.opacity(0.10) : Color.appSheetField, in: RoundedRectangle(cornerRadius: 20))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 20)
+                                .strokeBorder(picked ? Color.appPrimary : .clear, lineWidth: 2)
+                        }
+                        .overlay(alignment: .topTrailing) {
+                            if picked { PickedBadge().padding(12) }
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressScaleStyle())
+                    .accessibilityAddTraits(picked ? .isSelected : [])
+                }
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 18)
+
+            Text(L("Data pemakaian tanpa nominal, nama, dan catatan."))
+                .font(.app(13))
+                .foregroundStyle(Color.appTextSecondary)
+                .frame(maxWidth: .infinity, alignment: .center)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+                .padding(.top, 18)
+
+            Spacer(minLength: 0)
+        }
+        .filterSheet()
+        .background(Color.appBackground)
+    }
+}
+
 // MARK: - Total saldo
 
 /// The Beranda number previews the choice, live; tapping a card saves it.
