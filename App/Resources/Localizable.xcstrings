@@ -18623,6 +18623,16 @@
         }
       }
     },
+    "Peningkatan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Improved"
+          }
+        }
+      }
+    },
     "Penyesuaian": {
       "localizations": {
         "en": {
@@ -18679,6 +18689,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Per category"
+          }
+        }
+      }
+    },
+    "Perbaikan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed"
           }
         }
       }

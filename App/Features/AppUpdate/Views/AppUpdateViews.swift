@@ -1,17 +1,33 @@
 import SwiftUI
 
-/// The notes of one build as a short list of ticks.
+/// The notes of one build, in groups (Baru, Peningkatan, Perbaikan); an empty group is left out.
 private struct ReleaseNotes: View {
-    let notes: [String]
+    let release: AppRelease
+
+    private func title(_ kind: AppRelease.Kind) -> String {
+        switch kind {
+        case .new: L("Baru")
+        case .improved: L("Peningkatan")
+        case .fixed: L("Perbaikan")
+        }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
-                HStack(alignment: .top, spacing: 10) {
-                    Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.appPrimaryText)
-                        .frame(width: 18, height: 22)
-                    Text(verbatim: note).font(.app(15)).lineSpacing(2).foregroundStyle(Color.appText)
-                        .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 16) {
+            ForEach(AppRelease.Kind.allCases, id: \.self) { kind in
+                let notes = release.notes(kind)
+                if !notes.isEmpty {
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(title(kind)).font(.app(13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
+                        ForEach(Array(notes.enumerated()), id: \.offset) { _, note in
+                            HStack(alignment: .top, spacing: 10) {
+                                Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.appPrimaryText)
+                                    .frame(width: 18, height: 22)
+                                Text(verbatim: note).font(.app(15)).lineSpacing(2).foregroundStyle(Color.appText)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                        }
+                    }
                 }
             }
         }
@@ -28,7 +44,7 @@ struct AppUpdateSheet: View {
     var body: some View {
         SmartSheet(tone: .neutral, icon: "arrow.down.circle.fill", title: L("Ada versi baru"),
                    message: L("Versi %@ (%lld) sudah tersedia.", release.version, release.build),
-                   extra: { ReleaseNotes(notes: release.notes) },
+                   extra: { ReleaseNotes(release: release) },
                    footer: {
             SmartSheetFooter(primary: L("Perbarui"), secondary: L("Nanti saja"),
                              onPrimary: { openURL(AppUpdateStore.updateURL); dismiss() }, onSecondary: { dismiss() })
@@ -44,7 +60,7 @@ struct AppUpdateRequiredSheet: View {
     var body: some View {
         SmartSheet(tone: .neutral, icon: "arrow.down.circle.fill", title: L("Perbarui Sakuu untuk lanjut"),
                    message: L("Versi yang kamu pakai sudah tidak bisa dipakai lagi. Perbarui ke versi terbaru untuk melanjutkan."),
-                   extra: { ReleaseNotes(notes: release.notes) },
+                   extra: { ReleaseNotes(release: release) },
                    footer: {
             SmartSheetFooter(primary: L("Perbarui"), onPrimary: { openURL(AppUpdateStore.updateURL) })
         })
@@ -60,7 +76,7 @@ struct WhatsNewSheet: View {
     var body: some View {
         SmartSheet(tone: .neutral, icon: "sparkles", title: L("Yang baru di Sakuu"),
                    message: L("Versi %@ (%lld)", release.version, release.build),
-                   extra: { ReleaseNotes(notes: release.notes) },
+                   extra: { ReleaseNotes(release: release) },
                    footer: { SmartSheetFooter(primary: L("Mengerti"), onPrimary: { dismiss() }) })
     }
 }
@@ -143,7 +159,7 @@ struct ReleaseHistoryView: View {
             if let date = release.date {
                 Text(date, format: .dateTime.day().month(.wide).year()).font(.app(13)).foregroundStyle(Color.appTextSecondary).padding(.top, 2)
             }
-            ReleaseNotes(notes: release.notes)
+            ReleaseNotes(release: release)
         }
     }
 }

@@ -48,7 +48,21 @@ final class AppUpdateTests: XCTestCase {
         XCTAssertEqual(release.requiredBuild, 0)
         XCTAssertNotNil(release.date)
         XCTAssertEqual(release.notesEn, ["b"])
+        XCTAssertEqual(release.notes(.fixed), [])
+        XCTAssertTrue(release.hasNotes)
         let nullRelease = try JSONDecoder().decode(AppRelease?.self, from: Data("null".utf8))
         XCTAssertNil(nullRelease)
+    }
+
+    func testGroupsDecodeAndFallBackToIndonesian() throws {
+        let json = """
+        {"build": 8, "version": "1.0.0", "released_at": "2026-12-17T01:00:00+00:00",
+         "notes_id": ["baru"], "notes_en": [], "improved_id": ["lebih baik"], "improved_en": ["better"],
+         "fixed_id": [], "fixed_en": [], "required_build": 0}
+        """
+        let release = try JSONDecoder().decode(AppRelease.self, from: Data(json.utf8))
+        XCTAssertEqual(release.notes(.improved).count, 1)
+        XCTAssertEqual(release.notes(.new), ["baru"])
+        XCTAssertEqual(release.notes(.fixed), [])
     }
 }

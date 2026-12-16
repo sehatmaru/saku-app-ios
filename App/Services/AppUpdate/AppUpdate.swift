@@ -9,13 +9,30 @@ struct AppRelease: Codable, Identifiable, Equatable, Sendable {
     let releasedAt: String?
     let notesId: [String]
     let notesEn: [String]
+    /// Improved and fixed notes. Missing until the categories migration has run, so they decode as empty.
+    let improvedId: [String]?
+    let improvedEn: [String]?
+    let fixedId: [String]?
+    let fixedEn: [String]?
     /// Only on `latest_release`: the highest build marked required, 0 when none.
     let requiredBuild: Int?
 
     var id: Int { build }
 
-    /// Notes in the app language; Indonesian when the English ones are empty.
-    var notes: [String] { AppLanguage.code == "en" && !notesEn.isEmpty ? notesEn : notesId }
+    enum Kind: CaseIterable { case new, improved, fixed }
+
+    /// The notes of one group in the app language; Indonesian when the English ones are empty.
+    func notes(_ kind: Kind) -> [String] {
+        let (id, en): ([String]?, [String]?) = switch kind {
+        case .new: (notesId, notesEn)
+        case .improved: (improvedId, improvedEn)
+        case .fixed: (fixedId, fixedEn)
+        }
+        if AppLanguage.code == "en", let en, !en.isEmpty { return en }
+        return id ?? []
+    }
+
+    var hasNotes: Bool { Kind.allCases.contains { !notes($0).isEmpty } }
 
     var date: Date? { releasedAt.flatMap(Self.parse) }
 
@@ -24,6 +41,10 @@ struct AppRelease: Codable, Identifiable, Equatable, Sendable {
         case releasedAt = "released_at"
         case notesId = "notes_id"
         case notesEn = "notes_en"
+        case improvedId = "improved_id"
+        case improvedEn = "improved_en"
+        case fixedId = "fixed_id"
+        case fixedEn = "fixed_en"
         case requiredBuild = "required_build"
     }
 
@@ -157,7 +178,7 @@ final class AppUpdateStore: ObservableObject {
         // offline: try again the next time the app opens
         guard let list = await fetchHistory(channel) else { return }
         defaults.set(current, forKey: Key.lastSeenBuild)
-        if available == nil, blocking == nil, let mine = list.first(where: { $0.build == current }), !mine.notes.isEmpty { whatsNew = mine }
+        if available == nil, blocking == nil, let mine = list.first(where: { $0.build == current }), mine.hasNotes { whatsNew = mine }
     }
 
     // MARK: - History

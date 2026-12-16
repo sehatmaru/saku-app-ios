@@ -2272,5 +2272,7 @@
   "Riwayat versi": "Version history",
   "Riwayat versi belum bisa dimuat.": "Version history could not be loaded.",
   "Catatan tiap versi akan muncul di sini.": "The notes for each version will show up here.",
-  "Versi yang kamu pakai": "Your version"
+  "Versi yang kamu pakai": "Your version",
+  "Peningkatan": "Improved",
+  "Perbaikan": "Fixed"
 }
