@@ -81,6 +81,7 @@ struct SmartTrackerHomeOverlay: View {
             await NotificationManager.shared.requestPermissionIfNeeded()
             await store.refreshReferenceData(userId: userId)
         }
+        .trackScreen("smart_tracker")
     }
 
     /// Every reading goes straight to Draf with a toast; the quick result sheet no longer opens.
@@ -374,6 +375,7 @@ struct SmartTrackerHomeOverlay: View {
     }
 
     private func startVoice() {
+        Analytics.track(.smartInputStarted, ["way": "voice"])
         tipSeen = true
         focused = false
         showsVoice = true
@@ -389,6 +391,7 @@ struct SmartTrackerHomeOverlay: View {
             return
         }
         focused = false
+        Analytics.track(.smartInputStarted, ["way": "photo"])
         if camera { showsCamera = true } else { showsLibrary = true }
     }
 
@@ -452,6 +455,7 @@ struct SmartTrackerHomeOverlay: View {
     private func submit(_ raw: String, source: Draft.Source) {
         let sentence = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !sentence.isEmpty else { return }
+        if source == .typed { Analytics.track(.smartInputStarted, ["way": "type"]) }
         text = sentence
         retryHint = false
         focused = false

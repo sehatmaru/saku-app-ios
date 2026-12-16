@@ -3773,6 +3773,16 @@
         }
       }
     },
+    "Bantu perbaiki Sakuu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help improve Sakuu"
+          }
+        }
+      }
+    },
     "Bantuan AI bulan ini": {
       "localizations": {
         "en": {
@@ -14179,6 +14189,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "A rough guess is fine; you can adjust it later."
+          }
+        }
+      }
+    },
+    "Kirim data pemakaian tanpa nominal, nama, dan catatan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send usage data, never amounts, names, or notes"
           }
         }
       }

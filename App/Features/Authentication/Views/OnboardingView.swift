@@ -61,7 +61,9 @@ struct OnboardingView: View {
         }
         .background(Color.appBackground)
         .sensoryFeedback(.selection, trigger: act)
+        .onChange(of: act) { _, i in Analytics.track(.onboardingSlideViewed, ["slide": .int(i + 1)]) }
         .task {
+            Analytics.track(.onboardingSlideViewed, ["slide": 1])
             try? await Task.sleep(for: .milliseconds(150))
             started = true
         }
@@ -102,7 +104,7 @@ struct OnboardingView: View {
     private var skipBar: some View {
         HStack {
             Spacer()
-            Button("Lewati") { onFinish() }
+            Button("Lewati") { Analytics.track(.onboardingSkipped, ["slide": .int(act + 1)]); onFinish() }
                 .font(.app(16, weight: .medium))
                 .foregroundStyle(Color.appPrimary)
                 .frame(minWidth: 64, minHeight: 44)
@@ -127,7 +129,7 @@ struct OnboardingView: View {
             .accessibilityElement()
             .accessibilityLabel(L("Halaman %lld dari 5", act + 1))
 
-            Button { if act < slideCount - 1 { go(act + 1) } else { onFinish() } } label: {
+            Button { if act < slideCount - 1 { go(act + 1) } else { Analytics.track(.onboardingFinished); onFinish() } } label: {
                 ZStack {
                     Text("Lanjut").opacity(1 - t).offset(y: reduce ? 0 : -12 * t)
                     Text("Yuk, masuk").opacity(t).offset(y: reduce ? 0 : 12 * (1 - t))

@@ -126,6 +126,7 @@ struct BudgetListView: View {
                 }
             }
         }
+        .trackScreen("budgets")
     }
 
     private func errorStateView(message: String) -> some View {

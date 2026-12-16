@@ -226,6 +226,7 @@ final class WorkspaceStore: ObservableObject {
                 p_name: name, p_icon: icon, p_color: color,
                 p_category_source: copyCategories ? "copy_personal" : "default", p_payday_day: paydayDay)).execute().value
             await load()
+            Analytics.track(.workspaceAction, ["action": "created"])
             guard let made = spaces.first(where: { $0.id == id }) else { throw WorkspaceError.other }
             return made
         } catch let error as WorkspaceError {
@@ -243,6 +244,7 @@ final class WorkspaceStore: ObservableObject {
             let id: UUID = try await SupabaseSDK.client.rpc("convert_personal_space", params: Params(p_name: name, p_icon: icon, p_color: color)).execute().value
             await load()
             reloadApp()
+            Analytics.track(.workspaceAction, ["action": "converted"])
             guard let made = spaces.first(where: { $0.id == id }) else { throw WorkspaceError.other }
             return made
         } catch { throw WorkspaceError(error) }
@@ -287,6 +289,7 @@ final class WorkspaceStore: ObservableObject {
         do {
             let _: UUID = try await SupabaseSDK.client.rpc("move_account_to_space", params: Params(p_account: accountId, p_target: target.id)).execute().value
             AppDataCache.shared.clearAll()
+            Analytics.track(.workspaceAction, ["action": "wallet_moved"])
         } catch { throw WorkspaceError(error) }
     }
 
@@ -324,6 +327,7 @@ final class WorkspaceStore: ObservableObject {
         do {
             let rows: [WorkspaceInvite] = try await SupabaseSDK.client.rpc("create_invite", params: Params(p_space: workspace.id, p_renew: renew)).execute().value
             guard let invite = rows.first else { throw WorkspaceError.other }
+            if !renew { Analytics.track(.workspaceAction, ["action": "invite_sent"]) }
             return invite
         } catch { throw WorkspaceError(error) }
     }
@@ -347,6 +351,7 @@ final class WorkspaceStore: ObservableObject {
             let rows: [JoinOutcome] = try await SupabaseSDK.client.rpc("join_space", params: ["p_code": InviteCode.normalized(code)]).execute().value
             guard let row = rows.first else { throw WorkspaceError.other }
             if row.status == .joined || row.status == .alreadyMember { await load() }
+            if row.status == .joined { Analytics.track(.workspaceAction, ["action": "joined"]) }
             return row
         } catch { throw WorkspaceError(error) }
     }
@@ -378,6 +383,7 @@ final class WorkspaceStore: ObservableObject {
             try await SupabaseSDK.client.rpc("leave_space", params: ["p_space": workspace.id]).execute()
             quietLoss = true
             await load()
+            Analytics.track(.workspaceAction, ["action": "left"])
         } catch { throw WorkspaceError(error) }
     }
 

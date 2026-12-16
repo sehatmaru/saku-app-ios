@@ -422,6 +422,7 @@ struct DraftQueueView: View {
             if idle { withAnimation(.default) { pulse = false } }
             else { withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { pulse = true } }
         }
+        .trackScreen("draft_queue")
     }
 
     // MARK: List

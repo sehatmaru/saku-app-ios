@@ -75,12 +75,15 @@ enum RemoteSmartParser {
             reply = try await SupabaseSDK.client.functions.invoke("smart-parse", options: FunctionInvokeOptions(body: payload))
         } catch FunctionsError.httpError(let code, _) where code == 402 {
             Task { @MainActor in await AIQuotaStore.shared.refresh() }
+            Analytics.track(.aiQuotaExhausted)
             return .outOfQuota
         } catch let error as URLError where error.code == .notConnectedToInternet || error.code == .networkConnectionLost {
+            Analytics.track(.aiFailed, ["stage": "network"])
             return .unavailable(.offline)
         } catch is CancellationError {
             return .unavailable(.slow)
         } catch {
+            Analytics.track(.aiFailed, ["stage": "parse"])
             return .unavailable(.failed)
         }
         // the allowance refreshes after the answer is on screen, not inside the 4 s wait

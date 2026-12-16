@@ -37,13 +37,15 @@ final class SupabaseRepository: @unchecked Sendable {
         if let color { payload["color"] = AnyJSON.string(color) }
         if let cardNetwork { payload["card_network"] = AnyJSON.string(cardNetwork) }
         if let openingUnbilledUntil { payload["opening_unbilled_until"] = AnyJSON.string(openingUnbilledUntil) }
-        return try await client
+        let created: Account = try await client
             .from("accounts")
             .insert(payload)
             .select()
             .single()
             .execute()
             .value
+        Analytics.track(.walletCreated, ["kind": Analytics.walletKind(type), "source": Analytics.way == "setup" ? "setup" : "app"])
+        return created
     }
 
     func updateAccount(id: String, name: String, type: Account.AccountType, openingBalance: Double, currentBalance: Double?, icon: String?, isArchived: Bool, isDefault: Bool? = nil, creditLimit: Double? = nil, dueDate: String? = nil, statementDay: Int? = nil, color: String? = nil, cardNetwork: String? = nil, openingUnbilledUntil: String? = nil, clearOpeningUnbilled: Bool = false) async throws -> Account {
@@ -261,6 +263,10 @@ final class SupabaseRepository: @unchecked Sendable {
             await MainActor.run { EarlySalary.remember(date) }
         }
 
+        if type == .income || type == .expense {
+            Analytics.track(.transactionSaved, ["type": .string(type.rawValue), "way": .string(Analytics.way ?? "manual"),
+                                                "has_category": .bool(categoryId != nil)])
+        }
         var transaction: Transaction = try await client
             .from("transactions")
             .select()
@@ -368,6 +374,7 @@ final class SupabaseRepository: @unchecked Sendable {
         if let atomicId { transactionId = atomicId } else {
             transactionId = try await client.rpc("create_transfer", params: params).execute().value
         }
+        Analytics.track(.transactionSaved, ["type": "transfer", "way": .string(Analytics.way ?? "manual"), "has_category": false])
 
         let transaction: Transaction = try await client
             .from("transactions")
@@ -632,13 +639,15 @@ final class SupabaseRepository: @unchecked Sendable {
             "note": note.map { AnyJSON.string($0) } ?? AnyJSON.null,
         ]
         if let sourceTransactionId { values["source_transaction_id"] = AnyJSON.string(sourceTransactionId) }
-        return try await client
+        let made: CardSubscription = try await client
             .from("card_subscriptions")
             .insert(values)
             .select()
             .single()
             .execute()
             .value
+        Analytics.track(.featureUsed, ["feature": "subscription", "action": "created"])
+        return made
     }
 
     /// `previousAmount` is the price before this edit; it's kept only when the price changed,
@@ -697,6 +706,7 @@ final class SupabaseRepository: @unchecked Sendable {
         ]
         if let startsFrom { values["starts_from"] = AnyJSON.string(startsFrom) }
         try await client.from("card_installments").insert(values).execute()
+        Analytics.track(.featureUsed, ["feature": "installment", "action": "created"])
     }
 
     /// A new tenor for a running plan; the purchase itself is untouched.
@@ -743,7 +753,11 @@ final class SupabaseRepository: @unchecked Sendable {
     }
 
     func createCategory(name: String, type: CategoryType, icon: String?, color: String?, userId: String) async throws -> Category {
-        do { return try await insertCategory(name: name, type: type, icon: icon, color: color, userId: userId) }
+        do {
+            let made = try await insertCategory(name: name, type: type, icon: icon, color: color, userId: userId)
+            Analytics.track(.featureUsed, ["feature": "category", "action": "created"])
+            return made
+        }
         catch { throw FreeLimits.friendly(error) }
     }
 
@@ -894,8 +908,10 @@ final class SupabaseRepository: @unchecked Sendable {
 
     func createBudget(categoryId: String, name: String, amount: Double, periodUnit: String, periodInterval: Int, startDate: String, endDate: String?, userId: String) async throws -> Budget {
         do {
-            return try await insertBudget(categoryId: categoryId, name: name, amount: amount, periodUnit: periodUnit,
+            let made = try await insertBudget(categoryId: categoryId, name: name, amount: amount, periodUnit: periodUnit,
                                           periodInterval: periodInterval, startDate: startDate, endDate: endDate, userId: userId)
+            Analytics.track(.featureUsed, ["feature": "budget", "action": "created"])
+            return made
         } catch {
             throw FreeLimits.friendly(error)
         }

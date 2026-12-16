@@ -40,6 +40,7 @@ final class NotificationRouter: NSObject, ObservableObject, UNUserNotificationCe
         let statementTime = content.userInfo["statementDate"] as? Double ?? 0
         let spaceId = content.userInfo["spaceId"] as? String
         let action = response.actionIdentifier
+        let requestId = response.notification.request.identifier
         let title = content.title
         let body = content.body
         nonisolated(unsafe) let finish = completionHandler
@@ -47,13 +48,24 @@ final class NotificationRouter: NSObject, ObservableObject, UNUserNotificationCe
         Task { @MainActor in
             defer { finish() }
             if route == DraftNotifier.route {
+                Analytics.track(.notificationOpened, ["kind": "draft_new"])
                 NotificationRouter.shared.opensDrafts = true
                 return
             }
             if route == NotificationManager.investmentRoute, let investmentId {
+                Analytics.track(.notificationOpened, ["kind": "investment"])
                 NotificationRouter.openSpace(spaceId)
                 NotificationRouter.shared.pendingInvestmentId = investmentId
                 return
+            }
+            if category == NotificationManager.lateCategory {
+                Analytics.track(.notificationOpened, ["kind": "card_late"])
+            } else if requestId.hasPrefix("subscription-") {
+                Analytics.track(.notificationOpened, ["kind": "subscription"])
+            } else if requestId.hasPrefix("draft") {
+                Analytics.track(.notificationOpened, ["kind": "draft_reminder"])
+            } else {
+                Analytics.track(.notificationOpened, ["kind": "card_due"])
             }
             guard category == NotificationManager.lateCategory, let cardId else { return }
             if action == NotificationManager.notYetAction {

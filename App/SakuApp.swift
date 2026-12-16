@@ -17,6 +17,7 @@ struct SakuApp: App {
                 .environmentObject(authViewModel)
                 .opensLegalLinksInApp()
                 .onChange(of: scenePhase) { _, phase in
+                    Analytics.scenePhaseChanged(active: phase == .active)
                     guard phase == .active else { return }
                     DraftStore.shared.ingestSharedText()
                     PlusPurchases.shared.startListening()

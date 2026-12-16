@@ -44,7 +44,23 @@ final class PlusPurchases: ObservableObject {
     // MARK: Buying
 
     func purchase(_ plan: PlusPlan) async -> Outcome {
+        let name: AnalyticsValue = plan == .yearly ? "yearly" : "monthly"
+        Analytics.track(.purchaseStarted, ["plan": name])
+        let outcome = await performPurchase(plan)
+        switch outcome {
+        case .success: Analytics.track(.purchaseSucceeded, ["plan": name, "trial": .bool(lastWasTrial)])
+        case .cancelled: Analytics.track(.purchaseFailed, ["kind": "cancelled"])
+        case .failed: Analytics.track(.purchaseFailed, ["kind": "other"])
+        case .pending, .heldByOtherAccount: break
+        }
+        return outcome
+    }
+
+    private var lastWasTrial = false
+
+    private func performPurchase(_ plan: PlusPlan) async -> Outcome {
         failureCode = ""
+        lastWasTrial = false
         if products[plan] == nil { await loadProducts() }
         guard let product = products[plan] else { return fail("no-product") }
         guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return fail("no-session") }
@@ -56,6 +72,7 @@ final class PlusPurchases: ObservableObject {
                 guard PlusOwnership.mayOffer(token: tx.appAccountToken, userId: userId, originalID: String(tx.originalID),
                                              held: PlusStore.shared.heldOriginalTx) else { return .heldByOtherAccount }
                 PlusStore.shared.useAppStore()
+                lastWasTrial = tx.offerType == .introductory
                 let answer = await offer(tx, jws: verification.jwsRepresentation, userId: userId, transfer: false, trustWhenUnreachable: true)
                 await tx.finish()
                 switch answer {
@@ -78,6 +95,12 @@ final class PlusPurchases: ObservableObject {
     /// `transfer`, a subscription another account holds comes back as `.heldByOther` and nothing changes; with it (the user
     /// confirmed), the server moves it here and the other account goes back to Gratis.
     func restore(transfer: Bool = false) async -> RestoreResult {
+        let result = await performRestore(transfer: transfer)
+        Analytics.track(.purchaseRestored, ["ok": .bool(result == .restored)])
+        return result
+    }
+
+    private func performRestore(transfer: Bool) async -> RestoreResult {
         try? await AppStore.sync()
         guard let userId = try? await SupabaseSDK.client.auth.session.user.id else { return .failed }
         var found = false

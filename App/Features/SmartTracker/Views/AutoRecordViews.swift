@@ -419,6 +419,7 @@ struct AutoRecordView: View {
         .hidesSmartButton()
         .plusOffer($plusReason)
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh += 1 } }
+        .trackScreen("auto_record")
     }
 
     private func sectionLabel(_ text: String) -> some View {

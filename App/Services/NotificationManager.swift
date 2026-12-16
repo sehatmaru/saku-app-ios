@@ -17,7 +17,8 @@ final class NotificationManager: @unchecked Sendable {
         let center = UNUserNotificationCenter.current()
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .notDetermined else { return }
-        _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
+        let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        Analytics.track(.notificationPermission, ["result": granted ? "granted" : "denied"])
     }
 
     /// Drops every reminder still waiting (account reset).

@@ -85,6 +85,7 @@ struct CategoriesView: View {
         .detailPage(addLabel: L("Tambah kategori")) { add() }
         .plusOffer($limitReason)
         .task { if loadsOnAppear { await load() } else { replayRows() } }
+        .trackScreen("categories")
     }
 
     private func load() async {

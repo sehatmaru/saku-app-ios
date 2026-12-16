@@ -186,6 +186,7 @@ struct TransactionListView: View {
                 }
             }
         }
+        .trackScreen("transactions")
     }
 
     // MARK: Swipe to delete

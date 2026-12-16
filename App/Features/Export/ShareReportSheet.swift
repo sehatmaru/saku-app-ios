@@ -63,6 +63,7 @@ struct ShareReportSheet: View {
         guard plus.isPlus else { showsPreview = true; return }
         let model = viewModel.reportModel(interval: interval, cycle: cycle, userName: authViewModel.currentUser?.displayName ?? "",
                                           isPrivate: hidesBalances)
+        Analytics.track(.featureUsed, ["feature": "export", "action": "pdf"])
         if let url = PdfReport.write(model) { sharing = ExportFile(urls: [url]) } else { failed = true }
     }
 }

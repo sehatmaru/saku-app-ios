@@ -78,6 +78,8 @@ struct PlusPaywallView: View {
     var body: some View {
         withPurchaseUI(setup != nil ? AnyView(setupBody) : asPage ? AnyView(pageBody) : AnyView(sheetBody))
             .task { await purchases.loadProducts() }
+    
+        .onAppear { Analytics.track(.paywallViewed, ["source": reason == .general ? "settings" : "limit_reached"]) }
     }
 
     /// The success screen, the error alert and the dismiss guard that both forms share.

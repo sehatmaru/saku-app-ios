@@ -319,6 +319,8 @@ struct AccountListView: View {
                 }
             }
         }
+    
+        .trackScreen("wallets")
     }
 
     // MARK: Header

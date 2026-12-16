@@ -127,13 +127,20 @@ struct SetupOnboardingView: View {
             authViewModel.errorMessage = nil
             restoreDraft()
             if name.isEmpty { name = initialName }
+            trackStep()
         }
+        .onChange(of: step) { _, _ in trackStep() }
         .onChange(of: draft) { _, value in
             if didRestore, phase == .steps { SetupDraftStore.save(value, owner: draftOwner) }
         }
     }
 
+    private func trackStep() {
+        Analytics.track(.setupStepViewed, ["step": .int(step), "flow": isGuest ? "guest" : "account"])
+    }
+
     private func move(to newStep: Int) {
+        if newStep < step { Analytics.track(.setupStepBack, ["step": .int(step), "flow": isGuest ? "guest" : "account"]) }
         isForward = newStep > step
         isNameFocused = false
         withAnimation(.settle(0.5)) { step = newStep }
@@ -340,6 +347,7 @@ struct SetupOnboardingView: View {
             defer { isCheckingCode = false }
             do {
                 try await SupabaseSDK.redeemReferralCode(code)
+                Analytics.track(.referralCodeApplied, ["ok": true])
                 referralAccepted = true
                 move(to: 2)
             } catch {
@@ -348,6 +356,7 @@ struct SetupOnboardingView: View {
                     referralAccepted = true
                     move(to: 2)
                 } else {
+                    Analytics.track(.referralCodeApplied, ["ok": false])
                     referralMessage = ReferralFailure.message(for: error)
                 }
             }

@@ -54,6 +54,7 @@ struct ExportView: View {
         .alert(L("Data belum lengkap dimuat. Periksa koneksi lalu coba lagi."), isPresented: $showsLoadFailure) {
             Button("Tutup", role: .cancel) {}
         }
+        .trackScreen("export")
     }
 
     // MARK: Transactions (US1)
@@ -149,6 +150,7 @@ struct ExportView: View {
         case .all:
             interval = nil
         }
+        Analytics.track(.featureUsed, ["feature": "export", "action": "csv"])
         let csv = viewModel.transactionsCsv(interval: interval, delimiter: delimiter)
         share(csv, name: fileName("transaksi", interval: interval))
     }

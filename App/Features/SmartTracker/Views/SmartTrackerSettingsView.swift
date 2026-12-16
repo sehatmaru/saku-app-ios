@@ -29,7 +29,7 @@ struct SmartTrackerSettingsView: View {
                 }
                 wayRow(.siri, isGuest ? L("Perlu akun") : L("Catat lewat perintah suara Siri")) {
                     if isGuest { lock } else {
-                        Toggle(SmartWay.siri.title, isOn: Binding(get: { siri }, set: { siri = $0; SmartTrackerWays.siri = $0 }))
+                        Toggle(SmartWay.siri.title, isOn: Binding(get: { siri }, set: { siri = $0; SmartTrackerWays.siri = $0; Analytics.track(.settingChanged, ["setting": "siri", "value": $0 ? "on" : "off"]) }))
                             .labelsHidden().tint(Color.appPrimary)
                     }
                 }
@@ -38,7 +38,7 @@ struct SmartTrackerSettingsView: View {
 
                 sectionLabel(L("Pengingat"))
                 wayRow(.reminder, L("Diingatkan 5 jam dan 1 hari setelah draf masuk")) {
-                    Toggle(SmartWay.reminder.title, isOn: Binding(get: { reminder }, set: { reminder = $0; SmartTrackerWays.reminder = $0; DraftStore.shared.rescheduleReminder() }))
+                    Toggle(SmartWay.reminder.title, isOn: Binding(get: { reminder }, set: { reminder = $0; SmartTrackerWays.reminder = $0; DraftStore.shared.rescheduleReminder(); Analytics.track(.settingChanged, ["setting": "draft_reminder", "value": $0 ? "on" : "off"]) }))
                         .labelsHidden().tint(Color.appPrimary)
                 }
 

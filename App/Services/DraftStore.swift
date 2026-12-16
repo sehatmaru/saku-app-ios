@@ -219,6 +219,7 @@ final class DraftStore: ObservableObject {
         }
         drafts.insert(contentsOf: marked, at: 0)
         persist()
+        for d in marked { Analytics.track(.draftCreated, ["way": .string(Analytics.wayName(d.source)), "engine": d.reader == .ai ? "ai" : "local"]) }
         return marked
     }
 
@@ -296,7 +297,8 @@ final class DraftStore: ObservableObject {
         RunningInstallments.compute(installments: installments, transactions: recent, accounts: accounts, periodEnd: Date())
     }
 
-    func discard(_ id: UUID) {
+    func discard(_ id: UUID, tracked: Bool = true) {
+        if tracked, let d = drafts.first(where: { $0.id == id }) { Analytics.track(.draftDiscarded, ["way": .string(Analytics.wayName(d.source))]) }
         drafts.removeAll { $0.id == id }
         persist()
         pruneImages(after: 75)
@@ -401,6 +403,8 @@ final class DraftStore: ObservableObject {
         guard draft.isComplete, let amount = draft.amount else { throw SaveError.incomplete }
         if draft.kind == .cardPayment && draft.accountId == nil { try await saveOutsideCardPayment(draft); return nil }
         guard let accountId = draft.accountId else { throw SaveError.incomplete }
+        Analytics.way = Analytics.wayName(draft.source)
+        defer { Analytics.way = nil }
         let repo = SupabaseRepository.shared
         let account = accounts.first { $0.id == accountId }
         let created: Transaction
@@ -417,7 +421,8 @@ final class DraftStore: ObservableObject {
                                               description: draft.savedTitle, note: nil, date: draft.date)
         }
         if draft.kind == .expense { await applyPlans(of: draft, to: created, account: account) }
-        discard(draft.id)
+        Analytics.track(.draftSaved, ["way": .string(Analytics.wayName(draft.source))])
+        discard(draft.id, tracked: false)
         NotificationCenter.default.post(name: .dataDidChange, object: nil)
         return created.id
     }

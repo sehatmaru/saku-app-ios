@@ -97,6 +97,7 @@ struct SmartTrackerConsentSheet: View {
     private func agree() {
         if isPreview { dismiss(); onAgree(); return }
         // agree now (works offline); the profile is updated in the background and retried at next launch
+        Analytics.track(.aiConsent, ["granted": true])
         SmartTrackerConsent.isGranted = true
         SmartTrackerConsent.since = Date()
         SmartTrackerConsent.markPromptSeen(for: profileId?.uuidString)
@@ -108,6 +109,7 @@ struct SmartTrackerConsentSheet: View {
 
     private func decline() {
         if !isPreview {
+            Analytics.track(.aiConsent, ["granted": false])
             SmartTrackerConsent.markPromptSeen(for: profileId?.uuidString)
             if SmartTrackerConsent.isGranted {
                 SmartTrackerConsent.isGranted = false

@@ -18,6 +18,7 @@ struct ProfileView: View {
     }
 
     @State private var showLogoutAlert = false
+    @State private var analyticsOn = Analytics.isEnabled
     /// The ✦ button would sit on top of the pop-up's Batal button, so it steps aside while the pop-up is open.
     @State private var smartButtonHold = SmartButtonHold()
     @State private var showsPayday = false
@@ -128,7 +129,10 @@ struct ProfileView: View {
             }
             .sheet(isPresented: $showsTheme) {
                 ThemeSheet(selection: appTheme.rawValue) { raw in
-                    if let option = ThemeOption(rawValue: raw) { appTheme = option }
+                    if let option = ThemeOption(rawValue: raw) {
+                        appTheme = option
+                        Analytics.track(.settingChanged, ["setting": "theme", "value": option == .light ? "light" : option == .dark ? "dark" : "system"])
+                    }
                 }
             }
             .sheet(isPresented: $showsLanguage) {
@@ -137,6 +141,7 @@ struct ProfileView: View {
                     // Cached dashboard state holds pre-rendered text (health tips, month labels).
                     AppDataCache.shared.clearAll()
                     appLanguage = code
+                    Analytics.track(.settingChanged, ["setting": "language", "value": code == "en" ? "en" : "id"])
                 }
             }
             .sheet(isPresented: $showsExport) {
@@ -171,6 +176,7 @@ struct ProfileView: View {
                            confirmTitle: L("Keluar")) { showLogoutAlert = false; authViewModel.logout() }
         }
         .id(stackReset)
+        .trackScreen("profile")
     }
 
     // MARK: - Header and status cards (design "Profil Revamp" 1a)
@@ -512,6 +518,13 @@ struct ProfileView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(RowPressStyle())
+            }
+
+            row(icon: "chart.bar", title: L("Bantu perbaiki Sakuu"), subtitle: L("Kirim data pemakaian tanpa nominal, nama, dan catatan")) {
+                Toggle(L("Bantu perbaiki Sakuu"), isOn: Binding(get: { analyticsOn }, set: { on in
+                    analyticsOn = on
+                    if on { Analytics.turnOn() } else { Analytics.turnOff() }
+                })).labelsHidden().tint(Color.appPrimary)
             }
 
             #if DEBUG

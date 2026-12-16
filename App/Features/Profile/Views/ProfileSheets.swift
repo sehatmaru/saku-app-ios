@@ -699,6 +699,7 @@ struct ExportSheet: View {
         defer { isBuilding = false }
         let model = viewModel.reportModel(interval: reportPeriod, cycle: cycle,
                                           userName: authViewModel.currentUser?.displayName ?? "", isPrivate: hidesBalances)
+        Analytics.track(.featureUsed, ["feature": "export", "action": "pdf"])
         if let url = PdfReport.write(model) { sharing = ExportFile(urls: [url]) } else { showsFailure = true }
     }
 }

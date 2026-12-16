@@ -219,14 +219,18 @@ final class AuthViewModel: ObservableObject {
     func signInWithGoogle() {
         isGoogleLoading = true
         errorMessage = nil
+        Analytics.track(.signinStarted, ["method": "google"])
         Task {
             do {
                 let authResponse = try await SupabaseSDK.client.auth.signInWithIdToken(credentials: try await googleCredentials())
+                Analytics.track(.signinSucceeded, ["method": "google", "is_new": .bool(abs(authResponse.user.createdAt.timeIntervalSinceNow) < 120)])
                 let name = authResponse.user.userMetadata["full_name"]?.stringValue ?? authResponse.user.userMetadata["name"]?.stringValue
                 try await fetchProfileAndSetUser(authUserId: authResponse.user.id, email: authResponse.user.email ?? "", displayName: name)
             } catch is CancellationError {
                 return
             } catch {
+                Analytics.track(.signinFailed, ["method": "google", "kind": SignInErrorText.analyticsKind(for: error)])
+                Analytics.track(.errorShown, ["area": "sign_in", "kind": SignInErrorText.analyticsKind(for: error) == "network" ? "network" : "unknown"])
                 errorMessage = SignInErrorText.message(for: error)
             }
             isGoogleLoading = false
@@ -241,12 +245,14 @@ final class AuthViewModel: ObservableObject {
         guard !isAppleLoading else { return }
         isAppleLoading = true
         errorMessage = nil
+        Analytics.track(.signinStarted, ["method": "apple"])
         Task {
             defer { isAppleLoading = false }
             do {
                 let apple = try await appleSignIn.request()
                 let credentials = OpenIDConnectCredentials(provider: .apple, idToken: apple.idToken, nonce: apple.nonce)
                 let authResponse = try await SupabaseSDK.client.auth.signInWithIdToken(credentials: credentials)
+                Analytics.track(.signinSucceeded, ["method": "apple", "is_new": .bool(abs(authResponse.user.createdAt.timeIntervalSinceNow) < 120)])
                 // Apple sends the name on the first sign-in only; later ones fall back to what the account already holds.
                 let name = apple.fullName
                     ?? authResponse.user.userMetadata["full_name"]?.stringValue
@@ -255,6 +261,8 @@ final class AuthViewModel: ObservableObject {
             } catch is CancellationError {
                 return
             } catch {
+                Analytics.track(.signinFailed, ["method": "apple", "kind": SignInErrorText.analyticsKind(for: error)])
+                Analytics.track(.errorShown, ["area": "sign_in", "kind": SignInErrorText.analyticsKind(for: error) == "network" ? "network" : "unknown"])
                 errorMessage = SignInErrorText.message(for: error)
             }
         }
@@ -268,6 +276,7 @@ final class AuthViewModel: ObservableObject {
         isLoading = true
         errorMessage = nil
         defer { isLoading = false }
+        Analytics.track(.signinStarted, ["method": "guest"])
         do {
             // Reuse the guest session from a failed earlier attempt instead of minting another user.
             let existing = try? await SupabaseSDK.client.auth.session
@@ -283,9 +292,13 @@ final class AuthViewModel: ObservableObject {
             let summary = try await applySetup(setup, profileId: profile.id)
             try await fetchProfileAndSetUser(authUserId: session.user.id, email: "", displayName: setup.name)
             welcome = summary
+            Analytics.track(.signinSucceeded, ["method": "guest", "is_new": true])
+            Analytics.track(.setupCompleted, ["flow": "guest"])
         } catch is CancellationError {
             return
         } catch {
+            Analytics.track(.signinFailed, ["method": "guest", "kind": SignInErrorText.analyticsKind(for: error)])
+                Analytics.track(.errorShown, ["area": "sign_in", "kind": SignInErrorText.analyticsKind(for: error) == "network" ? "network" : "unknown"])
             errorMessage = SignInErrorText.message(for: error)
         }
     }
@@ -305,6 +318,7 @@ final class AuthViewModel: ObservableObject {
             OnboardingProgress.markComplete(authUserId: authUserId)
             // best effort: the server also sends the welcome email on its own 10 minutes after the first wallet
             try? await SupabaseSDK.completeSetup()
+            Analytics.track(.setupCompleted, ["flow": "account"])
             welcome = summary
             withAnimation(.easeInOut(duration: 0.4)) { needsSetup = false }
         } catch is CancellationError {
@@ -319,6 +333,8 @@ final class AuthViewModel: ObservableObject {
     /// can be done later in the app. Returns what the welcome screen shows.
     private func applySetup(_ setup: OnboardingSetup, profileId: UUID) async throws -> SetupWelcome {
         let repo = SupabaseRepository.shared
+        Analytics.way = "setup"
+        defer { Analytics.way = nil }
         // A retry after a partial failure must not duplicate wallets.
         if try await repo.fetchAccounts(userId: profileId.uuidString).isEmpty {
             // The main wallet is the first one that holds money: not a card, not an investment.
@@ -373,6 +389,8 @@ final class AuthViewModel: ObservableObject {
                 : L("Permintaan belum terkirim dan akunmu belum berubah. Coba lagi sebentar lagi.")
             return false
         }
+        Analytics.track(.accountDeleteRequested)
+        Analytics.flushNow()
         await forgetAccountOnThisDevice()
         return true
     }
@@ -506,6 +524,7 @@ final class AuthViewModel: ObservableObject {
         DraftStore.shared.isGuest = false
         guestLinkStep = .none
         linkSucceeded = true
+        Analytics.track(.guestLinked, ["method": linkProvider == .apple ? "apple" : "google"])
         Haptics.welcome()
     }
 
@@ -581,6 +600,8 @@ final class AuthViewModel: ObservableObject {
 
     func logout() {
         Haptics.logout()
+        Analytics.track(.signedOut)
+        Analytics.flushNow()
         Task {
             try? await SupabaseSDK.client.auth.signOut()
             resetLocalAccountState()

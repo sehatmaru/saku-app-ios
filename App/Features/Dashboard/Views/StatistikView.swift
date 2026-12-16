@@ -83,6 +83,7 @@ struct StatistikView: View {
                 AddTransactionView(categories: data.categories, accounts: data.accounts, userId: userId, onSave: {})
             }
         }
+        .trackScreen("reports")
     }
 
     // MARK: Periods

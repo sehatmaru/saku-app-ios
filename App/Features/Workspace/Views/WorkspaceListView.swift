@@ -46,6 +46,7 @@ struct WorkspaceListView: View {
         .navigationTitle(L("Workspace"))
         .navigationBarTitleDisplayMode(.inline)
         .task { await store.load() }
+        .trackScreen("workspace")
     }
 
     private var joinRow: some View {

@@ -33,6 +33,7 @@ struct AdvancedSearchView: View {
         }
         .background(Color.appBackground)
         .pinnedFooter { bottomBar }
+        .trackScreen("search")
     }
 
     // MARK: Top bar

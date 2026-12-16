@@ -24,6 +24,14 @@ enum SignInErrorText {
         return L("Belum bisa masuk. Coba lagi sebentar lagi.")
     }
 
+    /// For analytics: `cancelled`, `network` or `other`, never the SDK text.
+    static func analyticsKind(for error: Error) -> AnalyticsValue {
+        if error is CancellationError { return "cancelled" }
+        let ns = error as NSError
+        if ns.domain == googleDomain, ns.code == googleCanceled { return "cancelled" }
+        return isConnectionProblem(ns) ? "network" : "other"
+    }
+
     /// Looks through the underlying errors too: AppAuth wraps the URLSession error.
     private static func isConnectionProblem(_ error: NSError, depth: Int = 0) -> Bool {
         if error.domain == NSURLErrorDomain, offlineCodes.contains(error.code) { return true }

@@ -145,6 +145,7 @@ struct DashboardView: View {
                 )
             }
         }
+        .trackScreen("dashboard")
     }
 
     /// A small notice when a friend's first transaction made this account's AI help grow (Fitur 2 US3). Free real
