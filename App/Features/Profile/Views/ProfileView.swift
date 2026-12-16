@@ -509,7 +509,7 @@ struct ProfileView: View {
             }
 
             NavigationLink(destination: ReleaseHistoryView().detailPage()) {
-                row(icon: "clock.arrow.circlepath", title: L("Riwayat versi"),
+                row(icon: "clock.arrow.circlepath", title: L("Change log"),
                     subtitle: L("Versi %@ (%lld)", AppUpdateStore.currentVersion, AppUpdateStore.currentBuild)) { chevron }
                     .contentShape(Rectangle())
             }

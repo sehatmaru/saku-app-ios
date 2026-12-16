@@ -7273,6 +7273,16 @@
         }
       }
     },
+    "Change log": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change log"
+          }
+        }
+      }
+    },
     "Cicilan": {
       "localizations": {
         "en": {
@@ -8779,6 +8789,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Used for"
+          }
+        }
+      }
+    },
+    "Diperbarui ke Sakuu v%@ (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updated to Sakuu v%@ (%lld)"
           }
         }
       }
@@ -20623,16 +20643,6 @@
         }
       }
     },
-    "Riwayat versi": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Version history"
-          }
-        }
-      }
-    },
     "Riwayat versi belum bisa dimuat.": {
       "localizations": {
         "en": {
@@ -28171,16 +28181,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "What will be rated"
-          }
-        }
-      }
-    },
-    "Yang baru di Sakuu": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "What's new in Sakuu"
           }
         }
       }

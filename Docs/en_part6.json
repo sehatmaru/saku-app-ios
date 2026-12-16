@@ -2267,12 +2267,12 @@
   "Versi %@ (%lld) sudah tersedia.": "Version %@ (%lld) is available.",
   "Perbarui Sakuu untuk lanjut": "Update Sakuu to continue",
   "Versi yang kamu pakai sudah tidak bisa dipakai lagi. Perbarui ke versi terbaru untuk melanjutkan.": "The version you have can no longer be used. Update to the latest version to continue.",
-  "Yang baru di Sakuu": "What's new in Sakuu",
   "Versi %@ (%lld)": "Version %@ (%lld)",
-  "Riwayat versi": "Version history",
   "Riwayat versi belum bisa dimuat.": "Version history could not be loaded.",
   "Catatan tiap versi akan muncul di sini.": "The notes for each version will show up here.",
   "Versi yang kamu pakai": "Your version",
   "Peningkatan": "Improved",
-  "Perbaikan": "Fixed"
+  "Perbaikan": "Fixed",
+  "Diperbarui ke Sakuu v%@ (%lld)": "Updated to Sakuu v%@ (%lld)",
+  "Change log": "Change log"
 }

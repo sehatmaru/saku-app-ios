@@ -74,8 +74,7 @@ struct WhatsNewSheet: View {
     let release: AppRelease
 
     var body: some View {
-        SmartSheet(tone: .neutral, icon: "sparkles", title: L("Yang baru di Sakuu"),
-                   message: L("Versi %@ (%lld)", release.version, release.build),
+        SmartSheet(tone: .neutral, icon: "sparkles", title: L("Diperbarui ke Sakuu v%@ (%lld)", release.version, release.build),
                    extra: { ReleaseNotes(release: release) },
                    footer: { SmartSheetFooter(primary: L("Mengerti"), onPrimary: { dismiss() }) })
     }
@@ -117,20 +116,34 @@ extension View {
     func appUpdateHost() -> some View { modifier(AppUpdateHost()) }
 }
 
-/// Profil › Riwayat versi: every build with its notes, newest first.
+/// The notes of one build in a sheet, opened from the change log.
+struct ReleaseDetailSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let release: AppRelease
+
+    var body: some View {
+        SmartSheet(tone: .neutral, icon: "clock.arrow.circlepath", title: L("Versi %@ (%lld)", release.version, release.build),
+                   message: release.date.map { $0.formatted(.dateTime.day().month(.wide).year()) },
+                   extra: { ReleaseNotes(release: release) },
+                   footer: { SmartSheetFooter(primary: L("Tutup"), onPrimary: { dismiss() }) })
+    }
+}
+
+/// Profil › Change log: one row per build, newest first; a row opens its notes.
 struct ReleaseHistoryView: View {
     @ObservedObject private var store = AppUpdateStore.shared
+    @State private var selected: AppRelease?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                Text("Riwayat versi").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
+                Text("Change log").font(.app(34, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
 
                 if !store.history.isEmpty {
-                    VStack(alignment: .leading, spacing: 28) {
-                        ForEach(store.history) { release in entry(release) }
+                    VStack(spacing: 0) {
+                        ForEach(store.history) { release in row(release) }
                     }
-                    .padding(.top, 24)
+                    .padding(.top, 16)
                 } else if store.historyFailed {
                     ErrorStateView(message: L("Riwayat versi belum bisa dimuat.")) { Task { await store.loadHistory() } }.padding(.top, 40)
                 } else if store.historyLoaded {
@@ -146,20 +159,29 @@ struct ReleaseHistoryView: View {
         .background(Color.appBackground)
         .hidesSmartButton()
         .task { await store.loadHistory() }
+        .sheet(item: $selected) { ReleaseDetailSheet(release: $0) }
     }
 
-    private func entry(_ release: AppRelease) -> some View {
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(L("Versi %@ (%lld)", release.version, release.build)).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
-                if release.build == AppUpdateStore.currentBuild {
-                    Text("Versi yang kamu pakai").font(.app(13, weight: .medium)).foregroundStyle(Color.appPrimaryText)
+    private func row(_ release: AppRelease) -> some View {
+        Button { selected = release } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Text(L("Versi %@ (%lld)", release.version, release.build)).font(.app(17, weight: .semibold)).foregroundStyle(Color.appText)
+                        if release.build == AppUpdateStore.currentBuild {
+                            Text("Versi yang kamu pakai").font(.app(13, weight: .medium)).foregroundStyle(Color.appPrimaryText)
+                        }
+                    }
+                    if let date = release.date {
+                        Text(date, format: .dateTime.day().month(.wide).year()).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                    }
                 }
+                Spacer(minLength: 8)
+                Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
             }
-            if let date = release.date {
-                Text(date, format: .dateTime.day().month(.wide).year()).font(.app(13)).foregroundStyle(Color.appTextSecondary).padding(.top, 2)
-            }
-            ReleaseNotes(release: release)
+            .padding(.vertical, 14)
+            .contentShape(Rectangle())
         }
+        .buttonStyle(RowPressStyle())
     }
 }
