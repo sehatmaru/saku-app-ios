@@ -50,7 +50,7 @@ struct ProfileView: View {
     }
 
     /// The free plan row opens the offer as a page.
-    @State private var showsPlusPage = false
+    @State private var plusOffer: PlusReason?
 
     private var appVersion: String {
         "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0") (\(AppUpdateStore.currentBuild))"
@@ -148,9 +148,7 @@ struct ProfileView: View {
             } message: {
                 Text("Gagal menyimpan. Coba lagi.")
             }
-                .navigationDestination(isPresented: $showsPlusPage) {
-                PlusPaywallView(reason: .general, asPage: true).detailPage()
-            }
+            .plusOffer($plusOffer)
             .onAppear {
                 viewModel.loadProfile(from: authViewModel.currentUser)
             }
@@ -235,7 +233,7 @@ struct ProfileView: View {
             if isPro {
                 NavigationLink(destination: PlusStatusView().detailPage()) { label }
             } else {
-                Button { showsPlusPage = true } label: { label }
+                Button { plusOffer = .general } label: { label }
             }
         }
         .buttonStyle(RowPressStyle())
