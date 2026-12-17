@@ -49,7 +49,6 @@ struct TransactionDetailView: View {
     @State private var errorMessage: String?
     @State private var shakeX: CGFloat = 0
     @State private var categoryShakeX: CGFloat = 0
-    @State private var closesAfterAlert = false
     @FocusState private var noteFocused: Bool
 
     enum PickerKind: String, Identifiable {
@@ -174,7 +173,7 @@ struct TransactionDetailView: View {
         }
         .sheet(item: $sheet) { pickerSheet($0) }
         .alert("Gagal menyimpan", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
-            Button("OK", role: .cancel) { if closesAfterAlert { dismiss() } }
+            Button("OK", role: .cancel) {}
         } message: { Text(errorMessage ?? "") }
     }
 
@@ -847,9 +846,9 @@ struct TransactionDetailView: View {
                 isSaving = false
                 // A8 (7): another member deleted this record meanwhile
                 let text = String(describing: error)
-                if text.contains("PGRST116") || text.contains("transaction_not_found") || text.contains("0 rows") {
-                    errorMessage = L("Catatan ini sudah dihapus oleh anggota lain.")
-                    closesAfterAlert = true
+                if text.contains("PGRST116") || text.contains("transaction_not_found") || text.contains("0 rows") || text.contains("Transaction not found") {
+                    ToastCenter.shared.show(L("Catatan ini sudah dihapus oleh anggota lain."), icon: .error)
+                    dismiss()
                     return
                 }
                 errorMessage = error.localizedDescription

@@ -76,7 +76,7 @@ struct ToastView: View {
                     .font(.system(size: 17))
                     .foregroundStyle(item.icon.tint)
             }
-            Text(item.text).font(.app(15, weight: .medium)).lineLimit(1)
+            Text(item.text).font(.app(15, weight: .medium)).lineLimit(2).fixedSize(horizontal: false, vertical: true)
             if let undo = item.undo {
                 Button(action: onUndo) {
                     Text(undo.title).font(.app(15, weight: .semibold)).foregroundStyle(Color(hex: "3DDC97"))
@@ -89,7 +89,8 @@ struct ToastView: View {
         .foregroundStyle(.white)
         .padding(.leading, item.undo == nil ? 12 : 20)
         .padding(.trailing, item.undo == nil ? 16 : 6)
-        .frame(height: item.undo == nil ? 40 : 48)
+        .padding(.vertical, 8)
+        .frame(minHeight: item.undo == nil ? 40 : 48)
         .background(Color(hex: "111111"), in: Capsule())
         // dark mode: the pill would melt into a black screen without an edge
         .overlay(Capsule().strokeBorder(Color.white.opacity(0.14), lineWidth: 1))

@@ -43,14 +43,9 @@ struct StatistikView: View {
                 }
                 .scrollIndicators(.hidden)
             } else if data.loadFailed {
-                VStack(spacing: 12) {
-                    Text("Statistik belum bisa dimuat. Periksa koneksi lalu coba lagi.")
-                        .font(.app(15)).foregroundStyle(Color.appTextSecondary).multilineTextAlignment(.center)
-                    Button(L("Coba lagi")) { Task { await data.load(userId: userId) } }
-                        .font(.app(16, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                ErrorStateView(message: L("Statistik belum bisa dimuat. Periksa koneksi lalu coba lagi.")) {
+                    Task { await data.load(userId: userId) }
                 }
-                .padding(32)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             }

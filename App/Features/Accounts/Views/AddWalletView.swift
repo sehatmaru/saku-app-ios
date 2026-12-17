@@ -187,6 +187,7 @@ struct AddWalletView: View {
         .foregroundStyle(Color.appText)
         .onChange(of: step) { _, _ in nameFocused = false }
         .plusOffer($plusReason)
+        .toastHost()
         .alert("Gagal menyimpan dompet", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}
         } message: {
@@ -890,8 +891,7 @@ struct AddWalletView: View {
         guard let type else { return }
         let walletName = trimmedName.isEmpty ? "Dompet baru" : trimmedName
         if nameTaken(walletName, type) {
-            saveMessage = L("Nama dompet ini sudah dipakai. Pakai nama lain.")
-            saveFailed = true
+            ToastCenter.shared.show(L("Nama dompet ini sudah dipakai. Pakai nama lain."), icon: .error)
             return
         }
         isSaving = true
