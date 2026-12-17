@@ -49,12 +49,8 @@ struct ProfileView: View {
         case system = "Sistem"
     }
 
-    /// The free card's "Coba Saku Plus" opens the offer as a page.
+    /// The free plan row opens the offer as a page.
     @State private var showsPlusPage = false
-    /// Entrance motion of the Plus hero (design "Profil Revamp"): pop-in and the trial ring growing.
-    @State private var heroIn = false
-    @State private var ringGrown = false
-    @State private var floating = false
 
     private var appVersion: String {
         "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0") (\(AppUpdateStore.currentBuild))"
@@ -80,19 +76,11 @@ struct ProfileView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
-                    ScreenHeader(title: L("Profil")) {}
-                    // Design "Profil Revamp" 1a: identity first, then status (the Plus card), then settings.
-                    if plus.isPlus {
-                        plusHeroCard.stEnter(0)
-                    } else {
-                        profileHeader.stEnter(0)
-                        if authViewModel.currentUser?.isGuest == true {
-                            guestCard.stEnter(1)
-                        } else {
-                            freePlusCard.stEnter(1)
-                        }
-                    }
+                    // Design "Profil Revamp": the hero, then the plan row (or the guest card), then settings.
+                    profileHeader.stEnter(0)
+                    if authViewModel.currentUser?.isGuest == true { guestCard.stEnter(1) }
                     VStack(alignment: .leading, spacing: 0) {
+                        if authViewModel.currentUser?.isGuest != true { subscriptionRow.stEnter(2) }
                         dataSection.stEnter(3)
                         featureSection.stEnter(4)
                         appearanceSection.stEnter(5)
@@ -189,150 +177,68 @@ struct ProfileView: View {
 
     // MARK: - Header and status cards (design "Profil Revamp" 1a)
 
-    /// Avatar, name and email in one row, with "Ubah" to edit. Guests have no profile to edit.
+    /// The hero (design "Profil Revamp"): a big name, the email and "Ubah profil" on the left, the photo on the right.
+    /// Guests have no profile to edit.
     private var profileHeader: some View {
         let isGuest = authViewModel.currentUser?.isGuest == true
-        return HStack(spacing: 14) {
-            InitialsAvatar(initials: authViewModel.currentUser?.initials ?? "U", size: 56, fontSize: 20,
-                           image: authViewModel.avatarImage, isLoading: authViewModel.isLoadingAvatar)
-            VStack(alignment: .leading, spacing: 2) {
+        return HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text(authViewModel.currentUser?.fullName ?? "User")
-                    .font(.app(20, weight: .semibold))
-                    .tracking(-0.2)
+                    .font(.app(34, weight: .bold))
+                    .tracking(0.2)
                     .foregroundStyle(Color.appText)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
                 Text(isGuest ? L("Belum tertaut ke akun") : authViewModel.currentUser?.email ?? "")
-                    .font(.app(14))
+                    .font(.app(15))
                     .foregroundStyle(Color.appTextSecondary)
-            }
-            .lineLimit(1)
-            Spacer(minLength: 8)
-            if !isGuest {
-                NavigationLink("Ubah") { ProfileEditView(viewModel: viewModel, authViewModel: authViewModel).detailPage() }
-                    .font(.app(15))
-                    .foregroundStyle(Color.appPrimary)
-            }
-        }
-        .padding(.horizontal, 24)
-        .padding(.top, 24)
-        .padding(.bottom, 18)
-    }
-
-    /// The green hero for Plus accounts: identity, the crown watermark and the status row with Kelola.
-    /// The plan ring: dashed, one segment per bar of Paket Saku (trial 7, yearly 12, monthly 10, grace 1 of 14), the lit ones
-    /// are what is left. They grow in one by one when the card opens.
-    private func planRing(_ bars: (total: Int, filled: Int), daysLeft: Int) -> some View {
-        let gap = bars.total > 12 ? 0.012 : 0.02
-        let size = 1 / Double(bars.total)
-        return ZStack {
-            ForEach(0..<bars.total, id: \.self) { i in
-                Circle()
-                    .trim(from: Double(i) * size + gap / 2, to: Double(i + 1) * size - gap / 2)
-                    .stroke(i < bars.filled ? Color.white : Color.white.opacity(0.28), style: StrokeStyle(lineWidth: 6, lineCap: .butt))
-                    .rotationEffect(.degrees(-90))
-                    .opacity(ringGrown ? 1 : 0)
-                    .animation(.easeOut(duration: 0.3).delay(0.3 + Double(i) * 0.06), value: ringGrown)
-            }
-            if daysLeft < 100 { Text("\(daysLeft)").font(.app(20, weight: .light)) }
-            else { Image(systemName: "sparkles").font(.system(size: 18)) }
-        }
-        .frame(width: 52, height: 52)
-    }
-
-    private var plusHeroCard: some View {
-        let trial = plus.entitlement.phase() == .trial
-        let daysLeft = plus.entitlement.daysLeft() ?? 0
-        return VStack(alignment: .leading, spacing: 16) {
-            HStack(spacing: 14) {
-                InitialsAvatar(initials: authViewModel.currentUser?.initials ?? "U", size: 56, fontSize: 20,
-                               image: authViewModel.avatarImage, isLoading: authViewModel.isLoadingAvatar)
-                    .overlay(Circle().strokeBorder(.white.opacity(0.9), lineWidth: 3))
-                    .overlay(alignment: .bottomTrailing) {
-                        Image(systemName: "crown.fill").font(.system(size: 12)).foregroundStyle(Color.appInvestment)
-                            .frame(width: 24, height: 24).background(.white, in: Circle())
-                            .offset(x: 4, y: 2)
-                            .scaleEffect(heroIn ? 1 : 0.6).opacity(heroIn ? 1 : 0)
-                            .animation(.spring(duration: 0.5, bounce: 0.35).delay(0.5), value: heroIn)
+                    .lineLimit(1)
+                    .padding(.top, 4)
+                if !isGuest {
+                    NavigationLink { ProfileEditView(viewModel: viewModel, authViewModel: authViewModel).detailPage() } label: {
+                        Text(L("Ubah profil")).font(.app(17, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                            .frame(minHeight: 44, alignment: .leading)
                     }
-                    .scaleEffect(heroIn ? 1 : 0.6).opacity(heroIn ? 1 : 0)
-                    .animation(.spring(duration: 0.6, bounce: 0.3).delay(0.15), value: heroIn)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(authViewModel.currentUser?.fullName ?? "User").font(.app(20, weight: .semibold)).tracking(-0.2)
-                    Text(authViewModel.currentUser?.email ?? "")
-                        .font(.app(14)).foregroundStyle(Color(light: 0xE3F4EC, dark: 0xE3F4EC))
-                }
-                .lineLimit(1)
-                Spacer(minLength: 8)
-                NavigationLink("Ubah") { ProfileEditView(viewModel: viewModel, authViewModel: authViewModel).detailPage() }
-                    .font(.app(15))
-                    .foregroundStyle(.white)
-            }
-            HStack(spacing: 12) {
-                if let bars = plus.entitlement.bars() { planRing(bars, daysLeft: daysLeft) }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(trial ? L("Sisa %lld hari", daysLeft) : L("Sakuu Pro aktif")).font(.app(16, weight: .semibold))
-                    Text(trial ? L("Uji coba Sakuu Pro s.d. %@", shortUntil) : L("s.d. %@", longUntil))
-                        .font(.app(13)).foregroundStyle(Color(light: 0xE3F4EC, dark: 0xE3F4EC))
-                        .minimumScaleFactor(0.8)
-                }
-                .lineLimit(1)
-                Spacer(minLength: 8)
-                NavigationLink(destination: PlusStatusView().detailPage()) {
-                    Text(L("Kelola")).font(.app(15, weight: .medium)).foregroundStyle(Color.appPrimary)
-                        .frame(height: 34).padding(.horizontal, 16).background(.white, in: Capsule())
+                    .padding(.top, 6)
                 }
             }
-            .padding(.top, 14)
-            .overlay(alignment: .top) { Rectangle().fill(.white.opacity(0.28)).frame(height: 1) }
+            Spacer(minLength: 8)
+            InitialsAvatar(initials: authViewModel.currentUser?.initials ?? "U", size: 84, fontSize: 30,
+                           image: authViewModel.avatarImage, isLoading: authViewModel.isLoadingAvatar)
         }
-        .foregroundStyle(.white)
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background {
-            ZStack(alignment: .topTrailing) {
-                Color.appPrimary
-                // the crown floats gently behind the card (design: floaty, 6s)
-                Image(systemName: "crown.fill")
-                    .font(.system(size: 104))
-                    .foregroundStyle(.white.opacity(0.14))
-                    .rotationEffect(.degrees(floating ? -6 : -12))
-                    .offset(x: 10, y: floating ? 2 : 10)
-                    .animation(.easeInOut(duration: 3).repeatForever(autoreverses: true), value: floating)
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 24))
         .padding(.horizontal, 24)
-        .padding(.top, 8)
-        .padding(.bottom, 6)
-        .onAppear { heroIn = true; floating = true; ringGrown = true }
+        .padding(.top, 16)
+        .padding(.bottom, 12)
     }
 
-
-    /// Free accounts: the quiet invitation with three benefits and one button.
-    private var freePlusCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 8) {
-                Image(systemName: "crown.fill").font(.system(size: 18)).foregroundStyle(Color.appInvestment)
-                Text(L("Coba Sakuu Pro")).font(.app(18, weight: .semibold))
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                benefit(L("Semua fitur terbuka"))
-                benefit(L("Bantuan AI tanpa batas"))
-                benefit(L("Ekspor dan laporan lengkap"))
-            }
-            PrimaryButton(title: L("Coba Sakuu Pro")) { showsPlusPage = true }
+    /// One row for the plan: "Sakuu Pro" (green) or "Sakuu Gratis" (grey). Pro opens the plan page, free opens the offer.
+    private var subscriptionRow: some View {
+        let isPro = plus.isPlus
+        let label = HStack(spacing: 14) {
+            Image("SakuMark").resizable().scaledToFill().frame(width: 24, height: 24)
+                .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                .frame(width: 24)
+            Text(L("Langganan")).font(.app(16)).foregroundStyle(Color.appText)
+            Spacer(minLength: 8)
+            Text(isPro ? L("Sakuu Pro") : L("Sakuu Gratis"))
+                .font(.app(14, weight: .semibold))
+                .foregroundStyle(isPro ? Color.appBackground : Color.appText)
+                .padding(.horizontal, 12)
+                .frame(height: 28)
+                .background(isPro ? Color.appPrimary : Color.appFill, in: RoundedRectangle(cornerRadius: 10, style: .continuous))
+            chevron
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.appFill, in: RoundedRectangle(cornerRadius: 20))
-        .padding(.horizontal, 24)
-        .padding(.bottom, 6)
-    }
-
-    private func benefit(_ text: String) -> some View {
-        HStack(spacing: 10) {
-            Image(systemName: "checkmark").font(.system(size: 14, weight: .semibold)).foregroundStyle(Color.appPrimary)
-            Text(text).font(.app(15))
+        .frame(minHeight: 48)
+        .padding(.vertical, 2)
+        .contentShape(Rectangle())
+        return Group {
+            if isPro {
+                NavigationLink(destination: PlusStatusView().detailPage()) { label }
+            } else {
+                Button { showsPlusPage = true } label: { label }
+            }
         }
+        .buttonStyle(RowPressStyle())
     }
 
     /// Guests cannot buy Plus yet: the honest ask is saving their data by signing in (design "Tautkan akun" 1a).

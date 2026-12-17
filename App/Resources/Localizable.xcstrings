@@ -14933,6 +14933,16 @@
         }
       }
     },
+    "Langganan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subscription"
+          }
+        }
+      }
+    },
     "Langganan Sakuu Pro di App Store tetap berjalan dan ditagih sampai kamu membatalkannya.": {
       "localizations": {
         "en": {
