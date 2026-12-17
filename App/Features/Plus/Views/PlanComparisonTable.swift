@@ -3,6 +3,8 @@ import SwiftUI
 /// Free next to Pro, in the style of the landing page. Limits come from `FreeLimits`, so the table follows the app.
 struct PlanComparisonTable: View {
     @ObservedObject private var workspaces = WorkspaceStore.shared
+    /// Sakuu Pro accounts see only what Pro includes, without the Gratis column.
+    var proOnly = false
 
     private static let columnWidth: CGFloat = 76
 
@@ -31,15 +33,17 @@ struct PlanComparisonTable: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
+            if !proOnly { header }
             ForEach(rows) { row in
                 rowView(row)
             }
         }
         .background(alignment: .trailing) {
-            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.appPrimary.opacity(0.10))
-                .frame(width: Self.columnWidth)
+            if !proOnly {
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(Color.appPrimary.opacity(0.10))
+                    .frame(width: Self.columnWidth)
+            }
         }
     }
 
@@ -63,7 +67,7 @@ struct PlanComparisonTable: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            freeCell(row.free).frame(width: Self.columnWidth)
+            if !proOnly { freeCell(row.free).frame(width: Self.columnWidth) }
             plusCell(row.free).frame(width: Self.columnWidth)
         }
         .frame(minHeight: 48)

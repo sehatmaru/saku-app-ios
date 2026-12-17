@@ -28155,6 +28155,16 @@
         }
       }
     },
+    "Uji coba": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trial"
+          }
+        }
+      }
+    },
     "Uji coba Sakuu Pro aktif sampai %@. Batalkan kapan saja.": {
       "localizations": {
         "en": {
