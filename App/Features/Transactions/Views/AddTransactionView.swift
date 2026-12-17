@@ -115,6 +115,12 @@ struct AddTransactionView: View {
         let money = "Rp" + account.balance.formattedAsDigits()
         return mode == .withdraw ? L("Melebihi nilai %@ %@", account.name, money) : L("Melebihi saldo %@ %@", account.name, money)
     }
+    /// An expense bigger than the wallet holds: a warning only, the person may still save (the balance then goes negative).
+    private var overBalanceWarning: String? {
+        guard style.type == .expense, !isTransfer, let account, !account.isCreditCard, !account.isInvestment,
+              amount > 0, Double(amount) > account.balance else { return nil }
+        return L("Melebihi saldo %@ %@", account.name, (account.balance < 0 ? "−Rp" : "Rp") + abs(account.balance).formattedAsDigits())
+    }
     private var isCardExpense: Bool { style.type == .expense && account?.isCreditCard == true }
     /// The plan that will actually be saved: only new card expenses can be split.
     private var planMonths: Int { isCardExpense ? installmentMonths : 0 }
@@ -357,7 +363,18 @@ struct AddTransactionView: View {
     /// Budget strip for expenses, new balance for income, route for transfers; they crossfade.
     private var info: some View {
         ZStack {
-            budgetStrip.opacity(style.type == .expense ? 1 : 0)
+            budgetStrip.opacity(style.type == .expense && overBalanceWarning == nil ? 1 : 0)
+            if let overBalanceWarning {
+                Label(overBalanceWarning, systemImage: "exclamationmark.circle.fill")
+                    .font(.app(13, weight: .bold))
+                    .foregroundStyle(panelColor)
+                    .padding(.horizontal, 12)
+                    .frame(height: 26)
+                    .background(.white, in: Capsule())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .opacity(style.type == .expense ? 1 : 0)
+            }
             Label(incomeText, systemImage: "wallet.bifold")
                 .font(.app(15, weight: .medium))
                 .monospacedDigit()
