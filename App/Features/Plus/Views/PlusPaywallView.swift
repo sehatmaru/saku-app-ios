@@ -24,7 +24,11 @@ enum LegalLinks {
 /// Prices come from the App Store only. nil until the products loaded: nothing here is ever a sample number.
 enum PlusPricing {
     @MainActor static func price(_ plan: PlusPlan) -> String? {
-        PlusPurchases.shared.products[plan]?.displayPrice
+        guard let product = PlusPurchases.shared.products[plan] else { return nil }
+        // the paywall's writing: Rp179,000 in English, Rp179.000 in Indonesian
+        let locale = Locale(identifier: AppLanguage.code == "en" ? "en_ID" : "id_ID")
+        return product.price.formatted(.currency(code: product.priceFormatStyle.currencyCode).presentation(.narrow)
+            .precision(.fractionLength(0)).locale(locale))
     }
 }
 

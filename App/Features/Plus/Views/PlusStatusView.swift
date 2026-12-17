@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// Profil › Paket Saku (design "Saku Gratis": 1a free, 2b trial, 3a active, 3b grace, 3c ended): the plan the account is on and where to manage it. The picker for every state lives in Profil › Menu uji.
+/// Profil › Langganan: the plan the account is on and where to manage it, in the paywall's style (states: free, trial, active, grace, ended). The picker for every state lives in Profil › Menu uji.
 struct PlusStatusView: View {
     @ObservedObject private var plus = PlusStore.shared
+    @ObservedObject private var purchases = PlusPurchases.shared
     @EnvironmentObject var authViewModel: AuthViewModel
     @Environment(\.openURL) private var openURL
     @State private var paywall: PlusReason?
@@ -14,28 +15,39 @@ struct PlusStatusView: View {
     private var until: String { plus.entitlement.until.map(AccountDeletion.dayText) ?? "" }
     private var userId: String { authViewModel.currentUser?.id ?? "" }
     private let subscriptionsURL = URL(string: "https://apps.apple.com/account/subscriptions")
-    /// The dark card of the design (ink-950).
-    private static let ink = Color(light: 0x111113, dark: 0x2A2A2E)
-
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                if onPlus || phase == .ended { statusHero.motion(.fup); tiles.padding(.top, 14) } else { freeHero.motion(.fup); table.padding(.top, 16) }
-                if onPlus || phase == .ended { Divider().overlay(Color.appDivider).padding(.top, 20).padding(.bottom, 6) } else { Spacer().frame(height: 8) }
-                manageRow
-                if !onPlus {
-                    Text("Data yang melebihi batas tetap aman dan tetap dipakai. Hanya penambahan baru yang tertahan.")
-                        .font(.app(13)).foregroundStyle(Color.appTextTertiary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
+            VStack(alignment: .leading, spacing: 20) {
+                header.stEnter(0)
+                if onPlus || phase == .ended {
+                    planBlock.stEnter(1)
+                    if let button = actionTitle {
+                        PrimaryButton(title: button) { ctaTapped() }.stEnter(2)
+                    }
+                } else {
+                    PrimaryButton(title: L("Coba Sakuu Pro")) { paywall = .general }.stEnter(1)
                 }
+                PlanComparisonTable().stEnter(3)
+                VStack(alignment: .leading, spacing: 0) {
+                    Divider().overlay(Color.appDivider).padding(.bottom, 2)
+                    manageRow
+                    if !onPlus {
+                        Text("Data yang melebihi batas tetap aman dan tetap dipakai. Hanya penambahan baru yang tertahan.")
+                            .font(.app(13)).foregroundStyle(Color.appTextTertiary).fixedSize(horizontal: false, vertical: true).padding(.top, 6)
+                    }
+                    legalLinks
+                }
+                .stEnter(4)
             }
             .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
             .id(phase)
         }
         .scrollIndicators(.hidden)
         .background(Color.appBackground)
-        .navigationTitle(L("Paket Sakuu"))
+        .navigationTitle(L("Langganan"))
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
+        .task { await purchases.loadProducts() }
         .plusOffer($paywall)
         .plusRestoreDialog(restoreFlow, done: {}, say: { failure = $0 })
         .alert(failure ?? "", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
@@ -43,114 +55,77 @@ struct PlusStatusView: View {
         }
     }
 
-    // MARK: Free (design 1a): dark card, then the Free vs Pro table
+    // MARK: Header, in the paywall's voice: a bold title, the state as a line under it
 
-    private var freeHero: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text("Kamu sedang memakai").font(.app(14)).foregroundStyle(.white.opacity(0.7))
-                Text("Sakuu Gratis").font(.app(30, weight: .semibold)).tracking(-0.3).foregroundStyle(.white)
+    private var header: some View {
+        let tag: String? = phase == .active ? L("Aktif") : phase == .grace ? L("Masa tenggang") : phase == .ended ? L("Berakhir") : nil
+        return VStack(alignment: .leading, spacing: 6) {
+            HStack(spacing: 10) {
+                Text(onPlus || phase == .ended ? "Sakuu Pro" : L("Sakuu Gratis"))
+                    .font(.app(28, weight: .bold)).tracking(-0.5)
+                    .foregroundStyle(onPlus ? Color.appPrimary : Color.appText)
+                if let tag {
+                    Text(tag).font(.app(12, weight: .semibold)).lineLimit(1).fixedSize()
+                        .foregroundStyle(phase == .grace ? Color.appWarning : Color.appTextSecondary)
+                        .padding(.horizontal, 10).frame(height: 24).background(Color.appFill, in: Capsule())
+                }
             }
-            PrimaryButton(title: L("Coba Sakuu Pro")) { paywall = .general }
+            Text(subtitle).font(.app(15)).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
         }
-        .padding(24).frame(maxWidth: .infinity, alignment: .leading)
-        .background(Self.ink, in: RoundedRectangle(cornerRadius: 28))
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var table: some View { PlanComparisonTable() }
-
-    // MARK: Plus states (design 2b trial, 3a active, 3b grace, 3c ended)
-
-    private var heroColor: Color {
+    private var subtitle: String {
         switch phase {
-        case .grace: Color.appWarning
-        case .ended: Self.ink
-        default: Color.appPrimary
+        case .trial: L("Uji coba gratis Sakuu Pro sedang berjalan.")
+        case .active: L("Semua fitur Sakuu Pro terbuka.")
+        case .grace: L("Pembayaran belum berhasil. Fitur Sakuu Pro masih terbuka sementara.")
+        case .ended: L("Datamu tetap aman. Penambahan yang melewati batas gratis tertahan.")
+        default: L("Kamu sedang memakai paket ini.")
         }
     }
 
-    private var statusHero: some View {
+    // MARK: Plan (trial, active, grace, ended): the price or the days left, the bar and one line
+
+    private var actionTitle: String? { phase == .grace ? L("Perbarui pembayaran") : phase == .ended ? L("Perpanjang Sakuu Pro") : nil }
+
+    private var planBlock: some View {
         let left = plus.entitlement.daysLeft() ?? 0
-        let big: String, unit: String, tag: String?, caption: String
+        let plan = plus.entitlement.plan
+        let big: String, unit: String, caption: String
         switch phase {
         case .trial:
-            big = "\(left)"; unit = L("hari lagi"); tag = nil
-            let trialPlan = plus.entitlement.plan
-            caption = PlusPricing.price(trialPlan).map { L("Ditagih %@ · %@ per %@", until, $0, trialPlan == .monthly ? L("bulan") : L("tahun")) }
+            big = "\(left)"; unit = L("hari lagi")
+            caption = PlusPricing.price(plan).map { L("Ditagih %@ · %@ per %@", until, $0, plan == .monthly ? L("bulan") : L("tahun")) }
                 ?? L("Ditagih %@ sesuai harga di App Store", until)
         case .active:
-            let monthly = plus.entitlement.plan == .monthly
-            big = PlusPricing.price(monthly ? .monthly : .yearly) ?? "–"; unit = monthly ? L("per bulan") : L("per tahun"); tag = L("Aktif")
-
+            big = PlusPricing.price(plan == .monthly ? .monthly : .yearly) ?? "–"
+            unit = "/ " + (plan == .monthly ? L("bulan") : L("tahun"))
             caption = L("Ditagih berikutnya %@", until)
         case .grace:
-            big = "\(left)"; unit = L("hari lagi"); tag = L("Masa tenggang")
+            big = "\(left)"; unit = L("hari lagi")
             caption = L("Pembayaran belum berhasil. Sakuu Pro berakhir %@ bila tidak diperbarui.", until)
         default:
-            big = L("Sakuu Pro berakhir"); unit = ""; tag = L("Berakhir")
+            big = ""; unit = ""
             caption = L("Berakhir %@. Datamu tetap aman.", until)
         }
         let (bars, filled) = plus.entitlement.bars() ?? (14, 0)
-        let button = phase == .grace ? L("Perbarui pembayaran") : (phase == .ended ? L("Perpanjang Sakuu Pro") : nil)
-        return VStack(alignment: .leading, spacing: 0) {
-            HStack {
-                Label { Text("Sakuu Pro").font(.app(15, weight: .semibold)) } icon: { Image(systemName: "sparkles").font(.system(size: 15)) }
-                Spacer()
-                if let tag {
-                    Text(tag).font(.app(12, weight: .semibold)).lineLimit(1).fixedSize()
-                        .padding(.horizontal, 10).frame(height: 24).background(.white.opacity(0.2), in: Capsule())
-                } else {
-                    Text("Trial").font(.app(13)).foregroundStyle(.white.opacity(0.8))
+        return VStack(alignment: .leading, spacing: 10) {
+            if !big.isEmpty {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(big).font(.app(44, weight: .light)).tracking(-1).monospacedDigit().lineLimit(1).minimumScaleFactor(0.7)
+                        .foregroundStyle(Color.appText)
+                    Text(unit).font(.app(16)).foregroundStyle(Color.appTextSecondary)
+                }
+                HStack(spacing: 3) {
+                    ForEach(0..<bars, id: \.self) { i in
+                        Capsule().fill(i < filled ? (phase == .grace ? Color.appWarning : Color.appPrimary) : Color.appFill).frame(height: 6)
+                    }
                 }
             }
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(big).font(.app(big.count > 4 ? (phase == .ended ? 34 : 44) : 56, weight: .ultraLight)).tracking(-1.5).lineLimit(1).minimumScaleFactor(0.6)
-                if !unit.isEmpty { Text(unit).font(.app(17)) }
-            }
-            .padding(.top, 8)
-            HStack(spacing: 3) {
-                ForEach(0..<bars, id: \.self) { i in
-                    Capsule().fill(i < filled ? Color.white : Color.white.opacity(0.3)).frame(height: 6)
-                        .motion(.tick, delay: 0.25 + Double(i) * 0.045)
-                }
-            }
-            .padding(.top, 14)
-            Text(caption).font(.app(13)).lineSpacing(2).foregroundStyle(.white.opacity(0.88)).fixedSize(horizontal: false, vertical: true).padding(.top, 12)
-            if let button {
-                Button { ctaTapped() } label: {
-                    Text(button).font(.app(15, weight: .semibold)).foregroundStyle(phase == .grace ? Color.appWarning : Self.ink)
-                        .frame(maxWidth: .infinity).frame(height: 44).background(.white, in: Capsule())
-                }
-                .buttonStyle(PressScaleStyle()).padding(.top, 16)
-                .motion(.pop, delay: 0.3)
-            }
+            Text(caption).font(.app(13)).lineSpacing(2).foregroundStyle(Color.appTextSecondary).fixedSize(horizontal: false, vertical: true)
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 20).padding(.top, 22).padding(.bottom, 20)
-        .background(heroColor, in: RoundedRectangle(cornerRadius: 28))
-    }
-
-    private var tiles: some View {
-        let locked = phase == .ended
-        let items = [("infinity", L("Tanpa batas")), ("bell", L("Notifikasi bank")), ("camera", L("Foto struk")),
-                     ("doc.richtext", L("Laporan PDF")), ("sparkles", L("AI tanpa batas"))]
-        return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
-            ForEach(Array(items.enumerated()), id: \.offset) { index, item in
-                VStack(alignment: .leading, spacing: 8) {
-                    Image(systemName: item.0).font(.system(size: 18)).foregroundStyle(locked ? Color.appTextTertiary : Color.appPrimary).frame(height: 22, alignment: .leading)
-                    Text(item.1).font(.app(12, weight: .medium)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
-                }
-                .padding(12).frame(maxWidth: .infinity, minHeight: 84, alignment: .topLeading)
-                .background(Color.appFill, in: RoundedRectangle(cornerRadius: 20))
-                .overlay(alignment: .topTrailing) {
-                    Image(systemName: locked ? "lock.fill" : "checkmark").font(.system(size: 8, weight: .bold)).foregroundStyle(.white)
-                        .frame(width: 16, height: 16).background(locked ? Color.appTextTertiary : Color.appPrimary, in: Circle())
-                        .motion(.chk, delay: Double(index) * 0.08 + 0.5).padding(10)
-                }
-                .motion(.tile, delay: Double(index) * 0.08 + 0.15)
-            }
-        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var manageRow: some View {
@@ -162,9 +137,21 @@ struct PlusStatusView: View {
                 Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.appTextTertiary)
             }
             .frame(minHeight: 56)
+            .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(RowPressStyle())
     }
+
+    /// The links the App Store asks for, as on the paywall.
+    private var legalLinks: some View {
+        HStack(spacing: 16) {
+            Link("Syarat", destination: LegalLinks.terms)
+            Link("Kebijakan Privasi", destination: LegalLinks.privacy)
+        }
+        .font(.app(12, weight: .medium)).foregroundStyle(Color.appTextSecondary)
+        .frame(maxWidth: .infinity).padding(.top, 16)
+    }
+
 
     // MARK: Actions
 
@@ -175,40 +162,5 @@ struct PlusStatusView: View {
     private func manageTapped() {
         if onPlus, let subscriptionsURL { openURL(subscriptionsURL); return }
         restoreFlow.start(done: {}, say: { failure = $0 })
-    }
-}
-
-/// The page's motion from the design: rise, slide in, grow, pop and bob, each with its own delay (seconds).
-private extension View {
-    func motion(_ kind: PlanMotion.Kind, delay: Double = 0) -> some View { modifier(PlanMotion(kind: kind, delay: delay)) }
-}
-
-private struct PlanMotion: ViewModifier {
-    enum Kind { case fup, fleft, tile, tick, chk, pop }
-    let kind: Kind
-    let delay: Double
-    @State private var on = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    private var curve: Animation {
-        switch kind {
-        case .fup, .fleft: .easeOut(duration: 0.5).delay(delay)
-        case .tile: .timingCurve(0.2, 0.9, 0.25, 1, duration: 0.7).delay(delay)
-        case .tick: .easeOut(duration: 0.4).delay(delay)
-        case .chk: .timingCurve(0.3, 1.5, 0.5, 1, duration: 0.5).delay(delay)
-        case .pop: .spring(duration: 0.5, bounce: 0.3).delay(delay)
-        }
-    }
-
-    func body(content: Content) -> some View {
-        let shown = on || reduceMotion
-        return content
-            .opacity(kind == .tick || shown ? 1 : 0)
-            .offset(x: kind == .fleft && !shown ? -16 : 0,
-                    y: kind == .fup && !shown ? 14 : kind == .tile && !shown ? 18 : 0)
-            .scaleEffect(x: kind == .tick && !shown ? 0 : 1, y: 1, anchor: .leading)
-            .scaleEffect(kind == .chk && !shown ? 0 : kind == .tile && !shown ? 0.94 : kind == .pop && !shown ? 0.88 : 1)
-            .animation(curve, value: on)
-            .onAppear { on = true }
     }
 }

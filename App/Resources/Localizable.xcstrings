@@ -8233,6 +8233,16 @@
         }
       }
     },
+    "Datamu tetap aman. Penambahan yang melewati batas gratis tertahan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your data is safe. Adding beyond the free limits is on hold."
+          }
+        }
+      }
+    },
     "Datamu tidak berubah. Coba lagi.": {
       "localizations": {
         "en": {
@@ -13019,6 +13029,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're on"
+          }
+        }
+      }
+    },
+    "Kamu sedang memakai paket ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is the plan you're on."
           }
         }
       }
@@ -18539,6 +18559,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Payment didn't go through"
+          }
+        }
+      }
+    },
+    "Pembayaran belum berhasil. Fitur Sakuu Pro masih terbuka sementara.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The payment didn't go through. Sakuu Pro features stay open for now."
           }
         }
       }
@@ -28141,6 +28171,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sakuu Pro trial until %@"
+          }
+        }
+      }
+    },
+    "Uji coba gratis Sakuu Pro sedang berjalan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your free Sakuu Pro trial is running."
           }
         }
       }
