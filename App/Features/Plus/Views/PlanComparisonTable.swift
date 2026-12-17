@@ -32,30 +32,40 @@ struct PlanComparisonTable: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
-            if !proOnly { header }
+        let table = VStack(spacing: 0) {
+            header
             ForEach(rows) { row in
                 rowView(row)
             }
         }
         .background(alignment: .trailing) {
-            if !proOnly {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.appPrimary.opacity(0.10))
-                    .frame(width: Self.columnWidth)
-            }
+            RoundedRectangle(cornerRadius: proOnly ? 24 : 16, style: .continuous)
+                .fill(proOnly ? Color.appPrimary : Color.appPrimary.opacity(0.10))
+                .frame(width: Self.columnWidth)
+        }
+        if proOnly {
+            // Pro accounts: one grey card, "Manfaat paket" on the left and the Pro column filled in green
+            table.padding(.horizontal, 16).padding(.vertical, 8)
+                .background(Color.appFill, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        } else {
+            table
         }
     }
 
     private var header: some View {
         HStack(spacing: 0) {
-            Spacer(minLength: 0)
-            Text(L("Gratis")).font(.app(13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
-                .frame(width: Self.columnWidth)
-            Text("Pro").font(.app(13, weight: .semibold)).foregroundStyle(Color.appPrimaryText)
+            if proOnly {
+                Text(L("Manfaat paket")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appText)
+                Spacer(minLength: 0)
+            } else {
+                Spacer(minLength: 0)
+                Text(L("Gratis")).font(.app(13, weight: .semibold)).foregroundStyle(Color.appTextSecondary)
+                    .frame(width: Self.columnWidth)
+            }
+            Text("Pro").font(.app(proOnly ? 15 : 13, weight: .semibold)).foregroundStyle(proOnly ? Color.white : Color.appPrimaryText)
                 .frame(width: Self.columnWidth)
         }
-        .frame(height: 40)
+        .frame(height: proOnly ? 48 : 40)
         .accessibilityHidden(true)
     }
 
@@ -86,9 +96,9 @@ struct PlanComparisonTable: View {
 
     @ViewBuilder private func plusCell(_ limit: Int?) -> some View {
         if limit != nil {
-            Image(systemName: "infinity").font(.system(size: 19, weight: .bold)).foregroundStyle(Color.appPrimary)
+            Image(systemName: "infinity").font(.system(size: 19, weight: .bold)).foregroundStyle(proOnly ? Color.white : Color.appPrimary)
         } else {
-            Image(systemName: "checkmark").font(.system(size: 16, weight: .bold)).foregroundStyle(Color.appPrimary)
+            Image(systemName: "checkmark").font(.system(size: 16, weight: .bold)).foregroundStyle(proOnly ? Color.white : Color.appPrimary)
         }
     }
 }

@@ -27,13 +27,10 @@ struct PlusStatusView: View {
                     freeHeader.stEnter(0)
                     PrimaryButton(title: L("Coba Sakuu Pro")) { paywall = .general }.stEnter(1)
                 }
-                // Pro sees what it has; free and ended see what Pro adds
-                PlanComparisonTable(proOnly: onPlus).stEnter(2)
-                if onPlus {
-                    manageButton.stEnter(3)
-                } else {
-                    restoreRow.stEnter(3)
-                }
+                // Pro: manage first, then what it has; free and ended see what Pro adds
+                if onPlus { manageButton.stEnter(2) }
+                PlanComparisonTable(proOnly: onPlus).stEnter(3)
+                if !onPlus { restoreRow.stEnter(4) }
             }
             .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
             .id(phase)

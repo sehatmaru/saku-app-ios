@@ -16053,6 +16053,16 @@
         }
       }
     },
+    "Manfaat paket": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan benefits"
+          }
+        }
+      }
+    },
     "Mantan anggota": {
       "localizations": {
         "en": {
