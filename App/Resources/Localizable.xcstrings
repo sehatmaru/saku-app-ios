@@ -5453,6 +5453,16 @@
         }
       }
     },
+    "Bergabung sejak": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joined"
+          }
+        }
+      }
+    },
     "Bergabung sejak %@": {
       "localizations": {
         "en": {
@@ -10073,6 +10083,16 @@
         }
       }
     },
+    "Foto profil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Profile photo"
+          }
+        }
+      }
+    },
     "Foto profil diperbarui": {
       "localizations": {
         "en": {
@@ -12979,6 +12999,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "You no longer have access to that Workspace. Sakuu has opened your main Workspace."
+          }
+        }
+      }
+    },
+    "Kamu punya 30 hari untuk membatalkan penghapusan akun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have 30 days to cancel the account deletion."
           }
         }
       }

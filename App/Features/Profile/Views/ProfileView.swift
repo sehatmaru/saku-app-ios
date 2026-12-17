@@ -584,14 +584,12 @@ struct ProfileView: View {
 struct ProfileEditView: View {
     @ObservedObject var viewModel: ProfileViewModel
     @ObservedObject var authViewModel: AuthViewModel
-    @ObservedObject private var plus = PlusStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var pickerItem: PhotosPickerItem?
     @State private var deletesAccount = false
     @State private var isSavingPhoto = false
-    /// Entrance motion of the avatar card (design "Ubah Profil": rise and pop).
-    @State private var entered = false
-    @FocusState private var nameFocused: Bool
+    @State private var showsName = false
+    @State private var showsPicker = false
     @AppStorage("memberSince") private var memberSince: Double = Date().timeIntervalSince1970
 
     private var isGuest: Bool { authViewModel.currentUser?.isGuest == true }
@@ -614,7 +612,7 @@ struct ProfileEditView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                // top bar: just back; the name's check mark saves, the photo saves itself
+                // top bar: just back; the photo saves itself, the name has its own sheet
                 HStack {
                     Button { dismiss() } label: {
                         Image(systemName: "chevron.left").font(.system(size: 22, weight: .bold))
@@ -626,12 +624,28 @@ struct ProfileEditView: View {
                 }
                 .padding(.horizontal, 20).padding(.top, 8)
 
-                Color.clear.frame(height: 10)
+                Text(L("Ubah profil"))
+                    .font(.app(34, weight: .bold)).tracking(0.2)
+                    .foregroundStyle(Color.appText)
+                    .padding(.horizontal, 24).padding(.top, 6).padding(.bottom, 12)
 
-                VStack(spacing: 22) {
-                    avatarCard
-                    infoSection
-                    if !isGuest { deleteCard }
+                VStack(alignment: .leading, spacing: 0) {
+                    photoRow
+                    Button { showsName = true } label: {
+                        row(L("Nama")) {
+                            Text(shownName).font(.app(16)).foregroundStyle(Color.appTextSecondary).lineLimit(1)
+                            chevron
+                        }
+                    }
+                    .buttonStyle(RowPressStyle())
+                    row(L("Email")) {
+                        Text(isGuest ? L("Mode tamu") : authViewModel.currentUser?.email ?? "")
+                            .font(.app(16)).foregroundStyle(Color.appTextSecondary).lineLimit(1)
+                    }
+                    row(L("Bergabung sejak")) {
+                        Text(memberSinceLabel).font(.app(16)).foregroundStyle(Color.appTextSecondary)
+                    }
+                    if !isGuest { deleteRow }
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 48)
@@ -640,9 +654,12 @@ struct ProfileEditView: View {
         .background(Color.appBackground)
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
-        .onAppear {
-            viewModel.loadProfile(from: authViewModel.currentUser)
-            entered = true
+        .onAppear { viewModel.loadProfile(from: authViewModel.currentUser) }
+        .sheet(isPresented: $showsName) {
+            ProfileNameSheet(original: authViewModel.currentUser?.displayName ?? trimmed, initial: viewModel.displayName) { value in
+                viewModel.displayName = value
+                return await save()
+            }
         }
         .navigationDestination(isPresented: $deletesAccount) {
             DeleteAccountView(authViewModel: authViewModel).detailPage()
@@ -651,51 +668,35 @@ struct ProfileEditView: View {
 
     // MARK: Pieces
 
-    /// Avatar, live name with the Plus badge, joined date and the photo actions.
-    private var avatarCard: some View {
-        VStack(spacing: 14) {
-            ZStack {
-                Circle().strokeBorder(Color.appPrimary.opacity(0.25), lineWidth: 2).frame(width: 104, height: 104)
-                // tapping the avatar changes the photo; it saves as soon as one is picked
-                PhotosPicker(selection: $pickerItem, matching: .images) {
-                    InitialsAvatar(initials: initials, size: 92, fontSize: 32, image: photo, isLoading: authViewModel.isLoadingAvatar)
-                        .overlay { if isSavingPhoto { Circle().fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(L("Ganti foto"))
-                .contextMenu {
-                    if photo != nil { Button(L("Hapus foto"), role: .destructive) { savePhoto(nil) } }
-                }
-                .scaleEffect(entered ? 1 : 0.6).opacity(entered ? 1 : 0)
-                .animation(.spring(duration: 0.6, bounce: 0.3).delay(0.1), value: entered)
-                Image(systemName: "camera").font(.system(size: 16)).foregroundStyle(Color.appPrimary)
-                    .frame(width: 32, height: 32).background(.white, in: Circle())
-                    .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
-                    .offset(x: 35, y: 32).allowsHitTesting(false)
-                    .scaleEffect(entered ? 1 : 0.6).opacity(entered ? 1 : 0)
-                    .animation(.spring(duration: 0.5, bounce: 0.35).delay(0.45), value: entered)
-            }
-            VStack(spacing: 4) {
-                HStack(spacing: 8) {
-                    Text(shownName).font(.app(22, weight: .semibold)).tracking(-0.3)
-                    if plus.isPlus { plusBadge }
-                }
-                Text(L("Bergabung sejak %@", memberSinceLabel))
-                    .font(.app(11)).foregroundStyle(Color.appTextSecondary)
+    private var chevron: some View {
+        Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextTertiary)
+    }
+
+    private func row<Trailing: View>(_ title: String, titleColor: Color = .appText, @ViewBuilder trailing: () -> Trailing) -> some View {
+        HStack(spacing: 12) {
+            Text(title).font(.app(16)).foregroundStyle(titleColor)
+            Spacer(minLength: 12)
+            trailing()
+        }
+        .frame(minHeight: 60)
+        .contentShape(Rectangle())
+    }
+
+    /// Tapping the row picks a photo and saves it at once; a long press offers "Hapus foto".
+    private var photoRow: some View {
+        Button { showsPicker = true } label: {
+            row(L("Foto profil")) {
+                InitialsAvatar(initials: initials, size: 44, fontSize: 16, image: photo, isLoading: authViewModel.isLoadingAvatar)
+                    .overlay { if isSavingPhoto { Circle().fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
+                chevron
             }
         }
-        .padding(.horizontal, 18).padding(.top, 24).padding(.bottom, 18)
-        .frame(maxWidth: .infinity)
-        .background(Color.appPrimary.opacity(0.12))
-        .overlay(alignment: .topTrailing) {
-            // the crown watermark peeking from the corner (design "Ubah Profil")
-            Image(systemName: "crown.fill").font(.system(size: 140))
-                .foregroundStyle(Color.appPrimary.opacity(0.08))
-                .offset(x: 18, y: -16)
+        .buttonStyle(RowPressStyle())
+        .photosPicker(isPresented: $showsPicker, selection: $pickerItem, matching: .images)
+        .accessibilityLabel(L("Ganti foto"))
+        .contextMenu {
+            if photo != nil { Button(L("Hapus foto"), role: .destructive) { savePhoto(nil) } }
         }
-        .clipShape(RoundedRectangle(cornerRadius: 24))
-        .opacity(entered ? 1 : 0).offset(y: entered ? 0 : 16)
-        .animation(.timingCurve(0.2, 0.9, 0.25, 1, duration: 0.6), value: entered)
         .onChange(of: pickerItem) { _, item in
             Task {
                 guard let data = try? await item?.loadTransferable(type: Data.self), let image = UIImage(data: data) else { return }
@@ -705,97 +706,20 @@ struct ProfileEditView: View {
         }
     }
 
-    private var plusBadge: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "crown.fill").font(.system(size: 12))
-            Text(verbatim: "Pro").font(.app(12, weight: .semibold))
-        }
-        .foregroundStyle(Color.appInvestment)
-        .frame(height: 22).padding(.horizontal, 9)
-        .background(Color.appInvestmentTint, in: Capsule())
-    }
-
-    /// Nama (with a live counter and a focus ring) and the locked email (design).
-    private var infoSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(L("Info akun")).font(.app(13, weight: .semibold))
-                .foregroundStyle(Color.appTextSecondary).tracking(0.2)
-
-            HStack(spacing: 10) {
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(L("Nama")).font(.app(12)).foregroundStyle(Color.appTextSecondary)
-                    TextField("", text: $viewModel.displayName, prompt: Text(L("Nama")).foregroundStyle(Color.appTextTertiary))
-                        .font(.app(17, weight: .medium)).foregroundStyle(Color.appText)
-                        .textContentType(.name).submitLabel(.done)
-                        .focused($nameFocused)
-                }
-                Spacer(minLength: 8)
-                Text("\(viewModel.displayName.count)/30")
-                    .font(.app(13)).foregroundStyle(Color.appTextTertiary).monospacedDigit()
-            }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(Color.appFill, in: RoundedRectangle(cornerRadius: 16))
-            .overlay(RoundedRectangle(cornerRadius: 16)
-                .strokeBorder(nameFocused ? Color.appPrimary : .clear, lineWidth: 1.5))
-            // the check mark appears beside the field only when the name changed
-            if changed {
-                Button { save() } label: {
-                    Group {
-                        if viewModel.isLoading { ProgressView().tint(.white) } else { Image(systemName: "checkmark").font(.system(size: 17, weight: .bold)) }
-                    }
-                    .foregroundStyle(.white).frame(width: 48, height: 48).background(Color.appPrimary, in: Circle())
-                }
-                .buttonStyle(PressScaleStyle()).disabled(viewModel.isLoading)
-                .accessibilityLabel(L("Simpan"))
-                .transition(.scale.combined(with: .opacity))
-            }
-            }
-            .animation(.spring(duration: 0.3, bounce: 0.2), value: changed)
-            .onChange(of: viewModel.displayName) { _, value in
-                if value.count > 30 { viewModel.displayName = String(value.prefix(30)) }
-            }
-
-            HStack(spacing: 12) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Email").font(.app(12)).foregroundStyle(Color.appTextSecondary)
-                    Text(authViewModel.currentUser?.isGuest == true ? L("Mode tamu") : authViewModel.currentUser?.email ?? "")
-                        .font(.app(17, weight: .medium)).foregroundStyle(Color.appTextSecondary).lineLimit(1)
-                }
-                Spacer(minLength: 8)
-                Image(systemName: "lock").font(.system(size: 16)).foregroundStyle(Color.appTextTertiary)
-            }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(Color.appFill, in: RoundedRectangle(cornerRadius: 16))
-
-        }
-    }
-
-    /// The quiet danger card that leads straight to the delete flow.
-    private var deleteCard: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: "trash").font(.system(size: 17)).foregroundStyle(Color.appError)
-                    .frame(width: 40, height: 40).background(Color.appError.opacity(0.12), in: Circle())
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(L("Hapus akun")).font(.app(16, weight: .semibold))
-                    Text(L("Semua transaksi, dompet, dan budget akan terhapus permanen dan tidak bisa dikembalikan."))
-                        .font(.app(14)).foregroundStyle(Color.appTextSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            // straight into the delete flow: it explains the 30 days, asks why and confirms by typing
+    /// Straight into the delete flow: it explains the 30 days, asks why and confirms by typing.
+    private var deleteRow: some View {
+        VStack(alignment: .leading, spacing: 4) {
             Button { deletesAccount = true } label: {
-                Text(L("Hapus akun")).font(.app(16, weight: .medium)).foregroundStyle(Color.appError)
-                    .frame(maxWidth: .infinity).frame(height: 46)
-                    .background(Color.appError.opacity(0.12), in: Capsule())
+                row(L("Hapus akun"), titleColor: Color.appError) {
+                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appError)
+                }
             }
-            .buttonStyle(PressScaleStyle())
+            .buttonStyle(RowPressStyle())
+            Text(L("Kamu punya 30 hari untuk membatalkan penghapusan akun."))
+                .font(.app(14)).foregroundStyle(Color.appTextSecondary)
+                .fixedSize(horizontal: false, vertical: true)
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color.appBackground, in: RoundedRectangle(cornerRadius: 24))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(Color.appError.opacity(0.25), lineWidth: 1))
+        .padding(.top, 28)
     }
 
     /// Saves the photo (nil removes it) on its own, leaving a half-typed name alone.
@@ -814,15 +738,64 @@ struct ProfileEditView: View {
         }
     }
 
-    private func save() {
-        guard changed, !viewModel.isLoading else { return }
-        Task {
-            if let updated = await viewModel.saveProfile(user: authViewModel.currentUser, photo: nil) {
-                authViewModel.currentUser = updated
-                ToastCenter.shared.show(L("Profil berhasil disimpan"))
-            } else if let error = viewModel.errorMessage {
-                ToastCenter.shared.show(error, icon: .error)
+    /// Saves the name; true when it went through (the sheet closes then).
+    private func save() async -> Bool {
+        guard changed, !viewModel.isLoading else { return false }
+        if let updated = await viewModel.saveProfile(user: authViewModel.currentUser, photo: nil) {
+            authViewModel.currentUser = updated
+            ToastCenter.shared.show(L("Profil berhasil disimpan"))
+            return true
+        } else if let error = viewModel.errorMessage {
+            ToastCenter.shared.show(error, icon: .error)
+        }
+        return false
+    }
+}
+
+/// Edits the name: a field with a counter, Batal and Simpan.
+private struct ProfileNameSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let original: String
+    let onSave: (String) async -> Bool
+    @State private var name: String
+    @State private var isSaving = false
+    @FocusState private var focused: Bool
+
+    init(original: String, initial: String, onSave: @escaping (String) async -> Bool) {
+        self.original = original
+        self.onSave = onSave
+        _name = State(initialValue: initial)
+    }
+
+    private var trimmed: String { name.trimmingCharacters(in: .whitespaces) }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(L("Nama")).font(.app(22, weight: .bold)).tracking(-0.3)
+                .padding(.horizontal, 24).padding(.top, 20)
+            HStack(spacing: 8) {
+                TextField("", text: $name, prompt: Text(L("Nama")).foregroundStyle(Color.appTextTertiary))
+                    .font(.app(17)).tint(.appPrimary)
+                    .textContentType(.name).submitLabel(.done)
+                    .focused($focused)
+                Text("\(name.count)/30").font(.app(13)).foregroundStyle(Color.appTextTertiary).monospacedDigit()
             }
+            .padding(.horizontal, 16).frame(height: 56)
+            .background(Color.appFill, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 8)
+            .onChange(of: name) { _, value in if value.count > 30 { name = String(value.prefix(30)) } }
+        }
+        .disabled(isSaving)
+        .onAppear { focused = true }
+        .filterSheet {
+            SmartSheetFooter(primary: L("Simpan"), isBusy: isSaving, isEnabled: !trimmed.isEmpty && trimmed != original, secondary: L("Batal"),
+                             onPrimary: {
+                                 isSaving = true
+                                 Task {
+                                     if await onSave(trimmed) { dismiss() }
+                                     isSaving = false
+                                 }
+                             }, onSecondary: { dismiss() })
         }
     }
 }
