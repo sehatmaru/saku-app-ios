@@ -75,13 +75,13 @@ struct PlusStatusView: View {
                 }
                 Spacer(minLength: 8)
                 HStack(spacing: 5) {
-                    Image(systemName: tagIcon).font(.system(size: 12, weight: .bold))
-                    Text(tag).font(.app(14, weight: .semibold)).lineLimit(1).fixedSize()
+                    Image(systemName: tagIcon).font(.system(size: 12, weight: .bold)).foregroundStyle(tagColor)
+                    Text(tag).font(.app(14, weight: .medium)).lineLimit(1).fixedSize().foregroundStyle(Color.appText)
                 }
-                .foregroundStyle(tagColor).padding(.horizontal, 12).frame(height: 34)
-                .background(tagColor.opacity(0.12), in: Capsule())
+                .padding(.horizontal, 12).frame(height: 34)
+                .background(Color.appFill, in: Capsule())
             }
-            if let startedOn {
+            if let startedOn = startedOn ?? estimatedStart {
                 HStack {
                     Text(L("Mulai Sakuu Pro")).font(.app(15)).foregroundStyle(Color.appTextSecondary)
                     Spacer()
@@ -118,19 +118,15 @@ struct PlusStatusView: View {
 
     private var actionTitle: String? { phase == .grace ? L("Perbarui pembayaran") : phase == .ended ? L("Perpanjang Sakuu Pro") : nil }
 
-    /// "Kelola langganan" in the app's own tint: a soft green pill with green text.
     private var manageButton: some View {
-        Button { manageTapped() } label: {
-            HStack(spacing: 8) {
-                Image(systemName: "creditcard").font(.system(size: 17, weight: .semibold))
-                Text(L("Kelola langganan")).font(.app(16, weight: .semibold))
-            }
-            .foregroundStyle(Color.appPrimary)
-            .frame(maxWidth: .infinity).frame(height: 52)
-            .background(Color.appPrimary.opacity(0.12), in: Capsule())
-            .contentShape(Capsule())
-        }
-        .buttonStyle(.plain)
+        EmptyStateButton(title: L("Kelola langganan"), icon: "creditcard", isFullWidth: true, isSecondary: true) { manageTapped() }
+    }
+
+    /// Without an App Store purchase to read (test accounts, a server-set plan) the start is the end date minus one period.
+    private var estimatedStart: Date? {
+        guard phase == .active || phase == .trial, let end = plus.entitlement.until else { return nil }
+        let component: Calendar.Component = phase == .trial ? .day : plus.entitlement.plan == .monthly ? .month : .year
+        return Calendar.current.date(byAdding: component, value: phase == .trial ? -7 : -1, to: end)
     }
 
     private var restoreRow: some View {
