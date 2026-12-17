@@ -612,23 +612,6 @@ struct ProfileEditView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                // top bar: just back; the photo saves itself, the name has its own sheet
-                HStack {
-                    Button { dismiss() } label: {
-                        Image(systemName: "chevron.left").font(.system(size: 22, weight: .bold))
-                            .foregroundStyle(Color.appPrimary)
-                            .frame(width: 40, height: 40).contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(L("Kembali"))
-                    Spacer()
-                }
-                .padding(.horizontal, 20).padding(.top, 8)
-
-                Text(L("Ubah profil"))
-                    .font(.app(34, weight: .bold)).tracking(0.2)
-                    .foregroundStyle(Color.appText)
-                    .padding(.horizontal, 24).padding(.top, 6).padding(.bottom, 12)
-
                 VStack(alignment: .leading, spacing: 0) {
                     photoRow
                     Button { showsName = true } label: {
@@ -648,18 +631,20 @@ struct ProfileEditView: View {
                     if !isGuest { deleteRow }
                 }
                 .padding(.horizontal, 24)
+                .padding(.top, 8)
                 .padding(.bottom, 48)
             }
         }
         .background(Color.appBackground)
-        .toolbar(.hidden, for: .navigationBar)
-        .navigationBarBackButtonHidden(true)
+        .navigationTitle(L("Ubah profil"))
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear { viewModel.loadProfile(from: authViewModel.currentUser) }
         .sheet(isPresented: $showsName) {
             ProfileNameSheet(original: authViewModel.currentUser?.displayName ?? trimmed, initial: viewModel.displayName) { value in
                 viewModel.displayName = value
                 return await save()
             }
+            .presentationDetents([.medium])
         }
         .navigationDestination(isPresented: $deletesAccount) {
             DeleteAccountView(authViewModel: authViewModel).detailPage()
@@ -672,20 +657,20 @@ struct ProfileEditView: View {
         Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appTextTertiary)
     }
 
-    private func row<Trailing: View>(_ title: String, titleColor: Color = .appText, @ViewBuilder trailing: () -> Trailing) -> some View {
+    private func row<Trailing: View>(_ title: String, titleColor: Color = .appText, minHeight: CGFloat = 48, @ViewBuilder trailing: () -> Trailing) -> some View {
         HStack(spacing: 12) {
             Text(title).font(.app(16)).foregroundStyle(titleColor)
             Spacer(minLength: 12)
             trailing()
         }
-        .frame(minHeight: 60)
+        .frame(minHeight: minHeight)
         .contentShape(Rectangle())
     }
 
     /// Tapping the row picks a photo and saves it at once; a long press offers "Hapus foto".
     private var photoRow: some View {
         Button { showsPicker = true } label: {
-            row(L("Foto profil")) {
+            row(L("Foto profil"), minHeight: 56) {
                 InitialsAvatar(initials: initials, size: 44, fontSize: 16, image: photo, isLoading: authViewModel.isLoadingAvatar)
                     .overlay { if isSavingPhoto { Circle().fill(.black.opacity(0.35)); ProgressView().tint(.white) } }
                 chevron
@@ -708,7 +693,8 @@ struct ProfileEditView: View {
 
     /// Straight into the delete flow: it explains the 30 days, asks why and confirms by typing.
     private var deleteRow: some View {
-        VStack(alignment: .leading, spacing: 4) {
+        VStack(alignment: .leading, spacing: 0) {
+            Rectangle().fill(Color.appDivider).frame(height: 1).padding(.bottom, 4)
             Button { deletesAccount = true } label: {
                 row(L("Hapus akun"), titleColor: Color.appError) {
                     Image(systemName: "chevron.right").font(.system(size: 13, weight: .semibold)).foregroundStyle(Color.appError)
@@ -718,8 +704,9 @@ struct ProfileEditView: View {
             Text(L("Kamu punya 30 hari untuk membatalkan penghapusan akun."))
                 .font(.app(14)).foregroundStyle(Color.appTextSecondary)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 0)
         }
-        .padding(.top, 28)
+        .padding(.top, 20)
     }
 
     /// Saves the photo (nil removes it) on its own, leaving a half-typed name alone.
@@ -786,7 +773,6 @@ private struct ProfileNameSheet: View {
             .onChange(of: name) { _, value in if value.count > 30 { name = String(value.prefix(30)) } }
         }
         .disabled(isSaving)
-        .onAppear { focused = true }
         .filterSheet {
             SmartSheetFooter(primary: L("Simpan"), isBusy: isSaving, isEnabled: !trimmed.isEmpty && trimmed != original, secondary: L("Batal"),
                              onPrimary: {
