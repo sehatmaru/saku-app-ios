@@ -3273,6 +3273,16 @@
         }
       }
     },
+    "Apa yang mau dicatat?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you like to record?"
+          }
+        }
+      }
+    },
     "Apakah pengeluaranmu membaik atau memburuk.": {
       "localizations": {
         "en": {
@@ -3289,6 +3299,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bank apps"
+          }
+        }
+      }
+    },
+    "Aplikasi sumber": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source app"
           }
         }
       }
@@ -7183,6 +7203,16 @@
         }
       }
     },
+    "Catat transaksi dari satu kalimat, misalnya \"kopi 25rb gopay\". Hasilnya masuk ke Konfirmasi transaksi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record a transaction from one sentence, for example \"coffee 25k gopay\". The result goes to Konfirmasi transaksi."
+          }
+        }
+      }
+    },
     "Catat transaksi lebih rutin": {
       "localizations": {
         "en": {
@@ -9579,6 +9609,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drafts from Quick add, Siri, Share and notifications show up here."
+          }
+        }
+      }
+    },
+    "Draf dari notifikasi masuk ke Konfirmasi transaksi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A draft from the notification was added to Konfirmasi transaksi."
           }
         }
       }
@@ -12003,6 +12043,16 @@
         }
       }
     },
+    "Isi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body"
+          }
+        }
+      }
+    },
     "Isi 0 jika belum ada tagihan bulan ini.": {
       "localizations": {
         "en": {
@@ -12069,6 +12119,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fill in the amount and details below."
+          }
+        }
+      }
+    },
+    "Isi notifikasi kosong. Cek variabel Isi di Shortcuts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The notification body is empty. Check the Body variable in Shortcuts."
           }
         }
       }
@@ -16483,6 +16543,16 @@
         }
       }
     },
+    "Membaca notifikasi bank atau e-wallet dan membuat draf. Notifikasi tanpa nominal diabaikan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reads a bank or e-wallet notification and makes a draft. Notifications without an amount are ignored."
+          }
+        }
+      }
+    },
     "Membaca notifikasi transaksi dari bank atau e-wallet, lalu menyimpannya sebagai draf.": {
       "localizations": {
         "en": {
@@ -17903,6 +17973,16 @@
         }
       }
     },
+    "Notifikasi sudah tercatat di Sakuu, jadi tidak dibuat draf baru. Bisa dibatalkan di Konfirmasi transaksi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This notification is already recorded in Sakuu, so no new draft was made. You can undo it in Konfirmasi transaksi."
+          }
+        }
+      }
+    },
     "Notifikasi transaksi dari bank atau e-wallet langsung jadi draf.": {
       "localizations": {
         "en": {
@@ -17999,6 +18079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Oke, sudah tercatat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay, it's recorded."
           }
         }
       }
@@ -23323,6 +23413,16 @@
         }
       }
     },
+    "Siri belum diaktifkan. Nyalakan di Profil > Smart Tracker.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siri is not turned on yet. Turn it on in Profil > Smart Tracker."
+          }
+        }
+      }
+    },
     "Sisa": {
       "localizations": {
         "en": {
@@ -23979,6 +24079,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice"
+          }
+        }
+      }
+    },
+    "Subjudul": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subtitle"
           }
         }
       }
@@ -25393,6 +25503,16 @@
         }
       }
     },
+    "Teks": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text"
+          }
+        }
+      }
+    },
     "Teks asli": {
       "localizations": {
         "en": {
@@ -26289,6 +26409,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "There is no amount in this image, so no draft was made."
+          }
+        }
+      }
+    },
+    "Tidak ada nominal, notifikasi diabaikan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No amount found, notification ignored."
           }
         }
       }

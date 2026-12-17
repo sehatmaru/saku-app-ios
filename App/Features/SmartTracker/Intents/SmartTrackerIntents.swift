@@ -1,4 +1,13 @@
 import AppIntents
+import Foundation
+
+/// Siri speaks the phone's language, so these replies follow the device rather than the in-app language setting.
+private func LI(_ key: String, _ args: CVarArg...) -> String {
+    let english = Locale.preferredLanguages.first?.hasPrefix("en") == true
+    let bundle = english ? Bundle.main.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:)) : nil
+    let format = bundle?.localizedString(forKey: key, value: key, table: nil) ?? key
+    return args.isEmpty ? format : String(format: format, locale: Locale(identifier: english ? "en_US" : "id_ID"), arguments: args)
+}
 
 /// Siri and Shortcuts: "Catat di Saku ...". The result joins "Konfirmasi transaksi"; nothing is saved without a look.
 struct RecordTransactionIntent: AppIntent {
@@ -9,11 +18,11 @@ struct RecordTransactionIntent: AppIntent {
     var text: String
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
-        guard SmartTrackerWays.siri else { return .result(dialog: "Siri belum diaktifkan. Nyalakan di Profil > Smart Tracker.") }
+        guard SmartTrackerWays.siri else { return .result(dialog: IntentDialog(stringLiteral: LI("Siri belum diaktifkan. Nyalakan di Profil > Smart Tracker."))) }
         let added = await MainActor.run { DraftStore.shared.add(text: text, source: .siri) }
         let count = added.count
         await DraftNotifier.announce(added)
-        return .result(dialog: "\(count) draf masuk ke Konfirmasi transaksi di Sakuu.")
+        return .result(dialog: IntentDialog(stringLiteral: LI("Oke, sudah tercatat.")))
     }
 }
 
@@ -30,8 +39,8 @@ struct ReadImageIntent: AppIntent {
     /// Only what the owner can act on gets a notification: Plus, the AI allowance, and the Smart Tracker agreement.
     /// A picture with no text or no amount stays quiet.
     private func stop(_ title: String, _ body: String) async -> IntentDialog {
-        await DraftNotifier.explain(title: L(title), body: L(body))
-        return IntentDialog(stringLiteral: L(title))
+        await DraftNotifier.explain(title: LI(title), body: LI(body))
+        return IntentDialog(stringLiteral: LI(title))
     }
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
@@ -42,19 +51,19 @@ struct ReadImageIntent: AppIntent {
         guard SmartTrackerConsent.isGranted else {
             return .result(dialog: await stop("Smart Tracker belum disetujui", "Buka Sakuu dan setujui Smart Tracker supaya gambar bisa dibaca."))
         }
-        guard let cg = ImageReader.downscaled(image.data) else { return .result(dialog: "Gambar tidak bisa dibuka.") }
+        guard let cg = ImageReader.downscaled(image.data) else { return .result(dialog: IntentDialog(stringLiteral: LI("Gambar tidak bisa dibuka."))) }
         let lines = await ImageReader.lines(in: cg)
-        guard !lines.isEmpty else { return .result(dialog: "Tidak ada teks di gambar ini.") }
+        guard !lines.isEmpty else { return .result(dialog: IntentDialog(stringLiteral: LI("Tidak ada teks di gambar ini."))) }
         let imageId = DraftImageStore.save(cg)
         let read = await MainActor.run { DraftStore.shared }.ingestPhoto(lines: lines, imageId: imageId)
         if read.drafts.isEmpty {
             if read.outOfQuota {
                 return .result(dialog: await stop("Jatah AI bulan ini habis", "Gambar ini belum terbaca. Jatah terisi lagi bulan depan."))
             }
-            return .result(dialog: "Tidak ada nominal di gambar ini, jadi tidak dibuat draf.")
+            return .result(dialog: IntentDialog(stringLiteral: LI("Tidak ada nominal di gambar ini, jadi tidak dibuat draf.")))
         }
         await DraftNotifier.announce(read.drafts)
-        return .result(dialog: "\(read.drafts.count) draf masuk ke Konfirmasi transaksi di Sakuu.")
+        return .result(dialog: IntentDialog(stringLiteral: LI("Oke, sudah tercatat.")))
     }
 }
 
@@ -83,10 +92,10 @@ struct RecordFromNotificationIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         SakuShortcut.notification.noteRun()
         // Recording from notifications is a Saku Plus feature; drafts already queued stay (US6, TC 17).
-        guard PlusStore.cachedIsPlus else { return .result(dialog: "Fitur ini butuh Sakuu Pro. Draf yang sudah ada tetap bisa diperiksa dan disimpan.") }
+        guard PlusStore.cachedIsPlus else { return .result(dialog: IntentDialog(stringLiteral: LI("Fitur ini butuh Sakuu Pro. Draf yang sudah ada tetap bisa diperiksa dan disimpan."))) }
         NotificationFilter.remember(title: notificationTitle)
         guard NotificationFilter.allows(title: notificationTitle, subtitle: subtitle) else {
-            return .result(dialog: "Notifikasi diabaikan sesuai pengaturan Notifikasi aplikasi.")
+            return .result(dialog: IntentDialog(stringLiteral: LI("Notifikasi diabaikan sesuai pengaturan Notifikasi aplikasi.")))
         }
         let result = await MainActor.run { () -> (added: Int, skipped: Int, drafts: [Draft]) in
             let store = DraftStore.shared
@@ -101,12 +110,12 @@ struct RecordFromNotificationIntent: AppIntent {
         if result.added > 0 { await DraftNotifier.announce(result.drafts) }
         // an empty body usually means the Shortcut's Body variable is not filled, which is worth saying
         let nothing = body.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && subtitle.isEmpty
-            ? "Isi notifikasi kosong. Cek variabel Isi di Shortcuts."
-            : "Tidak ada nominal, notifikasi diabaikan."
+            ? LI("Isi notifikasi kosong. Cek variabel Isi di Shortcuts.")
+            : LI("Tidak ada nominal, notifikasi diabaikan.")
         let dialog: IntentDialog = if result.added > 0 {
-            "Draf dari notifikasi masuk ke Konfirmasi transaksi."
+            IntentDialog(stringLiteral: LI("Draf dari notifikasi masuk ke Konfirmasi transaksi."))
         } else if result.skipped > 0 {
-            "Notifikasi sudah tercatat di Sakuu, jadi tidak dibuat draf baru. Bisa dibatalkan di Konfirmasi transaksi."
+            IntentDialog(stringLiteral: LI("Notifikasi sudah tercatat di Sakuu, jadi tidak dibuat draf baru. Bisa dibatalkan di Konfirmasi transaksi."))
         } else {
             IntentDialog(stringLiteral: nothing)
         }

@@ -1,0 +1,86 @@
+{
+  "sourceLanguage": "id",
+  "version": "1.0",
+  "strings": {
+    "Catat di ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat di ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Record in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Catat transaksi di ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catat transaksi di ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a transaction in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Baca gambar di ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca gambar di ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read an image in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Baca screenshot di ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baca screenshot di ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read a screenshot in ${applicationName}"
+          }
+        }
+      }
+    },
+    "Lihat draf di ${applicationName}": {
+      "localizations": {
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lihat draf di ${applicationName}"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show drafts in ${applicationName}"
+          }
+        }
+      }
+    }
+  }
+}

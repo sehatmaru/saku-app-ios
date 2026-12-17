@@ -12,6 +12,27 @@
 	<string>6.0</string>
 	<key>CFBundleDisplayName</key>
 	<string>Sakuu</string>
+	<key>INAlternativeAppNames</key>
+	<array>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Saku</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>sah koo</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Sakuu</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>sah koo</string>
+		</dict>
+		<dict>
+			<key>INAlternativeAppName</key>
+			<string>Sakuu App</string>
+			<key>INAlternativeAppNamePronunciationHint</key>
+			<string>sah koo ep</string>
+		</dict>
+	</array>
 	<key>CFBundleName</key>
 	<string>Sakuu</string>
 	<key>CFBundlePackageType</key>
