@@ -411,45 +411,95 @@ struct DashboardView: View {
         }
     }
 
-    /// 13a: labels stay, only the numbers shimmer.
+    /// Same order and sizes as the loaded Beranda: labels stay real text, only the numbers and bars shimmer.
     private var homeSkeleton: some View {
         VStack(alignment: .leading, spacing: 0) {
+            // saldo, bisa dipakai per hari, hari ke-N
             VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    Text("Total saldo")
-                        .font(.app(15))
-                        .foregroundStyle(Color.appTextSecondary)
-                    Spacer()
-                    SkeletonBlock(width: 128, height: 48, radius: 24)
+                Text("Total saldo")
+                    .font(.app(15))
+                    .foregroundStyle(Color.appTextSecondary)
+                SkeletonBlock(width: 240, height: 52, radius: 10)
+                    .padding(.top, 2)
+                SkeletonBlock(width: 200, height: 22, radius: 8)
+                    .padding(.top, 38)
+                VStack(alignment: .leading, spacing: 8) {
+                    SkeletonBlock(height: 8, radius: 4)
+                    SkeletonBlock(width: 110, height: 13)
                 }
-                SkeletonBlock(width: 250, height: 52, radius: 10)
-                    .padding(.top, 6)
-                RoundedRectangle(cornerRadius: 3).fill(Color.appFill)
-                    .frame(height: 6)
-                    .padding(.top, 28)
-                HStack {
-                    SkeletonBlock(width: 74, height: 14)
-                    Spacer()
-                    SkeletonBlock(width: 74, height: 14)
-                    Spacer()
-                    SkeletonBlock(width: 74, height: 14)
-                }
-                .padding(.top, 14)
+                .padding(.top, 17)
             }
             .padding(.horizontal, 24)
-            .padding(.vertical, 36)
+            .padding(.top, 28)
+            .padding(.bottom, 16)
+
+            // Kesehatan and Dompet
+            HStack(spacing: 10) {
+                SkeletonBlock(height: 48, radius: 24)
+                SkeletonBlock(height: 48, radius: 24)
+            }
+            .padding(.horizontal, 24)
+            .padding(.bottom, 4)
+
+            SectionDivider().padding(.top, 26)
+
+            // Periode ini
+            VStack(alignment: .leading, spacing: 0) {
+                SectionHeader(title: L("Periode ini"))
+                SkeletonBlock(height: 6, radius: 3)
+                    .padding(.top, 14)
+                HStack {
+                    HStack(spacing: 4) {
+                        Text(Lx("Masuk", en: "In")).foregroundStyle(Color.appTextSecondary)
+                        SkeletonBlock(width: 44, height: 14)
+                    }
+                    Spacer()
+                    HStack(spacing: 4) {
+                        Text(Lx("Keluar", en: "Out")).foregroundStyle(Color.appTextSecondary)
+                        SkeletonBlock(width: 44, height: 14)
+                    }
+                    Spacer()
+                    HStack(spacing: 4) {
+                        Text("Net").foregroundStyle(Color.appTextSecondary)
+                        SkeletonBlock(width: 44, height: 14)
+                    }
+                }
+                .font(.app(15))
+                .padding(.top, 12)
+                VStack(alignment: .leading, spacing: 6) {
+                    SkeletonBlock(width: 150, height: 30, radius: 8)
+                    Text(L("rata-rata / hari")).font(.app(13)).foregroundStyle(Color.appTextSecondary)
+                }
+                .padding(.top, 22)
+                SkeletonBlock(height: 260, radius: 14)
+                    .padding(.top, 18)
+            }
+            .padding(24)
+            .padding(.vertical, 4)
 
             SectionDivider()
 
+            // Budget: three rows
             VStack(alignment: .leading, spacing: 0) {
-                SectionHeader(title: L("Kesehatan finansial"))
-                SkeletonBlock(width: 110, height: 50, radius: 10)
-                    .padding(.top, 14)
-                SegmentBar(value: 0, count: 40, height: 22, spacing: 3)
-                    .padding(.top, 16)
+                SectionHeader(title: L("Budget"))
+                VStack(spacing: 22) {
+                    ForEach(0..<3, id: \.self) { _ in
+                        HStack(spacing: 14) {
+                            SkeletonBlock(width: 24, height: 24, radius: 12)
+                            VStack(alignment: .leading, spacing: 9) {
+                                HStack {
+                                    SkeletonBlock(width: 110, height: 16)
+                                    Spacer()
+                                    SkeletonBlock(width: 80, height: 15)
+                                }
+                                SkeletonBlock(height: 8, radius: 4)
+                            }
+                        }
+                    }
+                }
+                .padding(.top, 18)
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 28)
+            .padding(24)
         }
         .accessibilityLabel("Memuat")
     }
