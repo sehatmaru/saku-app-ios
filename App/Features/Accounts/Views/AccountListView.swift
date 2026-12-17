@@ -1267,7 +1267,8 @@ struct AccountListView: View {
 extension Account {
     /// A known bank, e-wallet, card issuer or platform keeps its brand colour; the saved colour is for wallets without one.
     var walletColor: Color {
-        if let icon, let brand = WalletIcon.allIcons.first(where: { $0.id == icon }) { return brand.color }
+        // "cash" is the generic cash icon, not a brand: the colour picked for the wallet wins over its grey default
+        if let icon, icon != "cash", let brand = WalletIcon.allIcons.first(where: { $0.id == icon }) { return brand.color }
         if let color, !color.isEmpty { return Color(hex: color) }
         return WalletIcon.resolve(icon)?.color ?? .appPrimary
     }
