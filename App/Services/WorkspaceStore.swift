@@ -118,11 +118,7 @@ final class WorkspaceStore: ObservableObject {
             case .accessLost: L("Kamu tidak lagi punya akses ke Workspace itu. Sakuu membuka Workspace utamamu.")
             case .defaultReset: L("Workspace default-mu sudah tidak tersedia. Sakuu membuka Workspace Pribadi. Catatanmu di Workspace itu tetap ada di sana.")
             case .becameOwner: L("Pemilik sebelumnya menyerahkan %@ kepadamu. Kamu sekarang bisa mengundang, mengeluarkan anggota, dan mengubah Workspace.", detail ?? "")
-            case .draftSaved:
-                // `detail` is "readOnly" when the Workspace turned read-only; otherwise this person lost access to it
-                detail == "readOnly"
-                    ? L("Workspace itu sekarang baca saja. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.")
-                    : L("Kamu sudah tidak ada di Workspace itu, jadi Sakuu membuka Workspace utamamu. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.")
+            case .draftSaved: L("Workspace ini tidak bisa diisi lagi, jadi catatanmu disimpan sebagai draf. Cek di Konfirmasi transaksi.")
             case .readOnly: L("Kamu belum bisa menambah catatan di sini. Catatan yang sudah ada tetap bisa dilihat.")
             case .ownerOnly: L("Kategori dan budget Workspace ini hanya diatur oleh Pemilik. Kamu tetap bisa melihatnya.")
             case .sharedChange: L("Perubahan tadi terlihat oleh semua anggota Workspace ini.")
