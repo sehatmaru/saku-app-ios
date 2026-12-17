@@ -17213,6 +17213,16 @@
         }
       }
     },
+    "Mulai Sakuu Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu Pro started"
+          }
+        }
+      }
+    },
     "Mulai dari mana?": {
       "localizations": {
         "en": {

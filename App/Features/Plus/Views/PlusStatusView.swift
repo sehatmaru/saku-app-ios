@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 /// Profil › Langganan: the plan the account is on and where to manage it, in the paywall's style (states: free, trial, active, grace, ended). The picker for every state lives in Profil › Menu uji.
 struct PlusStatusView: View {
@@ -8,6 +9,8 @@ struct PlusStatusView: View {
     @Environment(\.openURL) private var openURL
     @State private var paywall: PlusReason?
     @State private var failure: String?
+    /// When the first Sakuu Pro purchase was made, read from the App Store; nil until known or without a purchase.
+    @State private var startedOn: Date?
     @StateObject private var restoreFlow = PlusRestoreFlow()
 
     private var phase: PlusPhase { plus.entitlement.phase() }
@@ -41,6 +44,13 @@ struct PlusStatusView: View {
         .navigationBarTitleDisplayMode(.inline)
         .hidesSmartButton()
         .task { await purchases.loadProducts() }
+        .task {
+            for await result in StoreKit.Transaction.currentEntitlements {
+                if case .verified(let tx) = result, Entitlement.plan(forProduct: tx.productID) != nil {
+                    startedOn = tx.originalPurchaseDate; break
+                }
+            }
+        }
         .plusOffer($paywall)
         .plusRestoreDialog(restoreFlow, done: {}, say: { failure = $0 })
         .alert(failure ?? "", isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
@@ -60,13 +70,8 @@ struct PlusStatusView: View {
                 Image("SakuMark").resizable().scaledToFill().frame(width: 56, height: 56)
                     .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Sakuu Pro").font(.app(24, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appPrimary)
-                    HStack(spacing: 5) {
-                        Image(systemName: monthly ? "calendar" : "calendar.badge.checkmark").font(.system(size: 12, weight: .semibold))
-                        Text(monthly ? L("Bulanan") : L("Tahunan")).font(.app(13, weight: .semibold))
-                    }
-                    .foregroundStyle(Color.appPrimary).padding(.horizontal, 10).frame(height: 26)
-                    .background(Color.appPrimary.opacity(0.12), in: Capsule())
+                    Text("Sakuu Pro").font(.app(24, weight: .bold)).tracking(-0.4).foregroundStyle(Color.appText)
+                    Text(monthly ? L("Bulanan") : L("Tahunan")).font(.app(15)).foregroundStyle(Color.appTextSecondary)
                 }
                 Spacer(minLength: 8)
                 HStack(spacing: 5) {
@@ -75,6 +80,14 @@ struct PlusStatusView: View {
                 }
                 .foregroundStyle(tagColor).padding(.horizontal, 12).frame(height: 34)
                 .background(tagColor.opacity(0.12), in: Capsule())
+            }
+            if let startedOn {
+                HStack {
+                    Text(L("Mulai Sakuu Pro")).font(.app(15)).foregroundStyle(Color.appTextSecondary)
+                    Spacer()
+                    Text(AccountDeletion.dayText(startedOn)).font(.app(15, weight: .semibold)).foregroundStyle(Color.appText)
+                }
+                .padding(.top, 4)
             }
             if phase == .trial || phase == .grace {
                 let left = plus.entitlement.daysLeft() ?? 0
