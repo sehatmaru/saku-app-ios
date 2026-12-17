@@ -1,4 +1,6 @@
 {
+  "Workspace itu sekarang baca saja. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.": "That Workspace is read-only now. The entry you just typed was saved as a draft. Check it under Konfirmasi transaksi.",
+  "Kamu sudah tidak ada di Workspace itu, jadi Sakuu membuka Workspace utamamu. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.": "You're no longer in that Workspace, so Sakuu opened your main Workspace. The entry you just typed was saved as a draft. Check it under Konfirmasi transaksi.",
   "%@ jatuh tempo hari ini": "%@ is due today",
   "Tagihan %@ jatuh tempo hari ini": "%@ bill is due today",
   "%@ H-%lld": "%@ D-%lld",

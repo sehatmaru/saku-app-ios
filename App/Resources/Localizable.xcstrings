@@ -13003,6 +13003,16 @@
         }
       }
     },
+    "Kamu sudah tidak ada di Workspace itu, jadi Sakuu membuka Workspace utamamu. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You're no longer in that Workspace, so Sakuu opened your main Workspace. The entry you just typed was saved as a draft. Check it under Konfirmasi transaksi."
+          }
+        }
+      }
+    },
     "Kamu tidak bisa memakai kodemu sendiri.": {
       "localizations": {
         "en": {
@@ -28551,6 +28561,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Workspace can't take new records, so your entry was saved as a draft. Check it under Konfirmasi transaksi."
+          }
+        }
+      }
+    },
+    "Workspace itu sekarang baca saja. Catatan yang tadi kamu ketik disimpan sebagai draf. Cek di Konfirmasi transaksi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That Workspace is read-only now. The entry you just typed was saved as a draft. Check it under Konfirmasi transaksi."
           }
         }
       }

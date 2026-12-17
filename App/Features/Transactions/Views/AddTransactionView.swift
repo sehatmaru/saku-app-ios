@@ -1005,7 +1005,7 @@ struct AddTransactionView: View {
                 // K44: a new record refused because access is gone or the Workspace turned read-only is kept as a draft
                 if WorkspaceStore.isRejection(error) {
                     // the draft first: reloading the Workspace list rebuilds the whole app and closes this screen
-                    saveAsDraft(amount: value, description: description)
+                    saveAsDraft(amount: value, description: description, readOnly: String(describing: error).contains("space_read_only"))
                     _ = await WorkspaceStore.shared.handleRejection(error, quiet: true)
                     return
                 }
@@ -1015,7 +1015,7 @@ struct AddTransactionView: View {
     }
 
     /// K44: nothing is typed twice. The draft has no wallet or category (they belonged to the Workspace we lost) and lands in the default Workspace.
-    private func saveAsDraft(amount: Double, description: String?) {
+    private func saveAsDraft(amount: Double, description: String?, readOnly: Bool) {
         var draft = Draft()
         draft.kind = isTransfer ? .transfer : (style.type == .income ? .income : .expense)
         draft.amount = amount
@@ -1023,7 +1023,7 @@ struct AddTransactionView: View {
         draft.date = date
         DraftStore.shared.add([draft])
         NotificationCenter.default.post(name: .dataDidChange, object: nil)
-        WorkspaceStore.shared.tell(.draftSaved)
+        WorkspaceStore.shared.tell(.draftSaved, detail: readOnly ? "readOnly" : nil)
         dismiss()
     }
 
