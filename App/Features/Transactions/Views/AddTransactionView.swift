@@ -996,7 +996,7 @@ struct AddTransactionView: View {
                             let bill = try await SupabaseRepository.shared.createSubscription(
                                 accountId: account.id, name: description ?? category?.name ?? "Tagihan", amount: value,
                                 frequency: frequency, nextBillingDate: Self.dayString(nextRepeatDate),
-                                categoryId: category?.id, note: nil
+                                categoryId: category?.id, note: nil, sourceTransactionId: created.id
                             )
                             await NotificationManager.shared.schedule(for: bill)
                         } catch {
