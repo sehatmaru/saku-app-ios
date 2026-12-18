@@ -101,7 +101,9 @@ struct NotificationSettingsView: View {
                 }
             }
             NotificationPrefs.set(kind, on)
-            if kind == .announcements { await PushRegistration.refresh() }
+            choices[kind] = on
+            // the server copy follows in the background: the switch must not wait for the network
+            if kind == .announcements { Task { await PushRegistration.refresh() } }
             Analytics.track(.settingChanged, ["setting": .string(kind.analyticsName), "value": on ? "on" : "off"])
             if !on {
                 await NotificationManager.shared.removePending(for: kind)
