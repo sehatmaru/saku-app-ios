@@ -111,10 +111,10 @@ struct RootView: View {
         .workspaceHost()
         // someone may have removed this person from a Workspace, or handed it over, while the app was away
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active, authViewModel.currentUser != nil { Task { await workspaceStore.load() } }
+            if phase == .active, authViewModel.currentUser != nil { Task { await workspaceStore.load(); await PushRegistration.refresh() } }
         }
         .task(id: authViewModel.currentUser?.id) {
-            if authViewModel.currentUser != nil { await workspaceStore.load() } else { workspaceStore.reset() }
+            if authViewModel.currentUser != nil { await workspaceStore.load(); await PushRegistration.refresh() } else { workspaceStore.reset() }
         }
         // a guest who saved their account is no longer a guest: AI and the rest open up
         .onChange(of: authViewModel.currentUser?.isGuest) { _, isGuest in DraftStore.shared.isGuest = isGuest == true }
@@ -122,5 +122,6 @@ struct RootView: View {
         .preferredColorScheme(appTheme.colorScheme)
         .environment(\.locale, AppLanguage.locale)
         .id(appLanguage)
+        .onChange(of: appLanguage) { _, _ in Task { await PushRegistration.refresh() } }
     }
 }

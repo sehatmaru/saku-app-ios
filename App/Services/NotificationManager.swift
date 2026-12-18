@@ -19,6 +19,7 @@ final class NotificationManager: @unchecked Sendable {
         guard settings.authorizationStatus == .notDetermined else { return }
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         NotificationPrefs.setAll(granted)
+        await PushRegistration.refresh()
         Analytics.track(.notificationPermission, ["result": granted ? "granted" : "denied"])
     }
 
@@ -125,7 +126,9 @@ final class NotificationManager: @unchecked Sendable {
         let notYet = UNNotificationAction(identifier: Self.notYetAction, title: L("Belum"), options: [])
         let category = UNNotificationCategory(identifier: Self.lateCategory, actions: [record, notYet],
                                               intentIdentifiers: [], options: [])
-        UNUserNotificationCenter.current().setNotificationCategories([category])
+        let announcement = UNNotificationCategory(identifier: NotificationRouter.announcementCategory, actions: [],
+                                                  intentIdentifiers: [], options: [.customDismissAction])
+        UNUserNotificationCenter.current().setNotificationCategories([category, announcement])
     }
 
     // MARK: Investment value reminders (Fitur 7 US3)

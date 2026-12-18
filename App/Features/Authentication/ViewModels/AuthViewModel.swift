@@ -398,6 +398,7 @@ final class AuthViewModel: ObservableObject {
 
     /// Signs out everywhere and forgets what this device kept for the account.
     private func forgetAccountOnThisDevice() async {
+        await PushRegistration.unregister()
         try? await SupabaseSDK.client.auth.signOut()
         GIDSignIn.sharedInstance.signOut()
         NotificationManager.shared.cancelAll()
@@ -604,6 +605,7 @@ final class AuthViewModel: ObservableObject {
         Analytics.track(.signedOut)
         Analytics.flushNow()
         Task {
+            await PushRegistration.unregister()
             try? await SupabaseSDK.client.auth.signOut()
             resetLocalAccountState()
             currentUser = nil

@@ -101,6 +101,7 @@ struct NotificationSettingsView: View {
                 }
             }
             NotificationPrefs.set(kind, on)
+            if kind == .announcements { await PushRegistration.refresh() }
             Analytics.track(.settingChanged, ["setting": .string(kind.analyticsName), "value": on ? "on" : "off"])
             if !on {
                 await NotificationManager.shared.removePending(for: kind)

@@ -14,6 +14,10 @@ final class NotificationRouter: NSObject, ObservableObject, UNUserNotificationCe
     /// Set when the user taps "setujui baca gambar" from the share extension; Beranda opens the agreement sheet and clears it.
     /// The investment wallet whose "Perbarui nilai" the user was reminded of; Dompet opens it and clears this.
     @Published var pendingInvestmentId: String?
+    /// Where an announcement (Push Manager) asked to land; Dashboard opens it and clears this.
+    @Published var pendingDestination: String?
+    nonisolated static let announcementCategory = "SAKU_ANNOUNCEMENT"
+    nonisolated static let announcementDestinations: Set<String> = ["home", "transactions", "budgets", "reports", "profile", "subscription", "workspace"]
 
     /// The reminder is about a card or wallet of another Workspace: open that one first, so the sheet finds it.
     static func openSpace(_ id: String?) {
@@ -43,10 +47,27 @@ final class NotificationRouter: NSObject, ObservableObject, UNUserNotificationCe
         let requestId = response.notification.request.identifier
         let title = content.title
         let body = content.body
+        let deliveryId = content.userInfo["d"] as? String
+        let destination = content.userInfo["dest"] as? String
         nonisolated(unsafe) let finish = completionHandler
 
         Task { @MainActor in
             defer { finish() }
+            if category == NotificationRouter.announcementCategory {
+                if let deliveryId {
+                    if action == UNNotificationDismissActionIdentifier {
+                        await PushRegistration.report(delivery: deliveryId, event: "dismissed")
+                    } else if action == UNNotificationDefaultActionIdentifier {
+                        await PushRegistration.report(delivery: deliveryId, event: "opened")
+                    }
+                }
+                if action == UNNotificationDefaultActionIdentifier {
+                    Analytics.track(.notificationOpened, ["kind": "announcement"])
+                    let safe = destination.flatMap { NotificationRouter.announcementDestinations.contains($0) ? $0 : nil } ?? "home"
+                    NotificationRouter.shared.pendingDestination = safe
+                }
+                return
+            }
             if route == DraftNotifier.route {
                 Analytics.track(.notificationOpened, ["kind": "draft_new"])
                 NotificationRouter.shared.opensDrafts = true
@@ -88,4 +109,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         _ = UIViewController.sakuWatchesPops
         return true
     }
+
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        Task { @MainActor in PushRegistration.tokenReceived(deviceToken) }
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {}
 }

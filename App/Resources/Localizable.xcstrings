@@ -12653,6 +12653,26 @@
         }
       }
     },
+    "Kabar Sakuu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakuu news"
+          }
+        }
+      }
+    },
+    "Kabar dan pembaruan dari Sakuu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "News and updates from Sakuu"
+          }
+        }
+      }
+    },
     "Kalau Nanti saja, AI mati. Smart Tracker tetap jalan dengan aturan di perangkat.": {
       "localizations": {
         "en": {
@@ -19099,6 +19119,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reminder before payday "
+          }
+        }
+      }
+    },
+    "Pengumuman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Announcements"
           }
         }
       }

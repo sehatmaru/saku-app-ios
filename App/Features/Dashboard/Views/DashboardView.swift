@@ -94,6 +94,7 @@ struct DashboardView: View {
         }
         .onChange(of: notificationRouter.pendingCardId) { _, _ in openPendingRecord() }
         .onChange(of: notificationRouter.opensDrafts) { _, _ in openDraftsIfRequested() }
+        .onChange(of: notificationRouter.pendingDestination) { _, _ in openAnnouncementDestination() }
         .onChange(of: notificationRouter.pendingInvestmentId) { _, id in if id != nil { openWalletsPage() } }
         .overlay {
             if selectedTab != .home || homePath.isEmpty, viewModel.hasLoadedOnce, let userId = authViewModel.currentUser?.id {
@@ -103,7 +104,7 @@ struct DashboardView: View {
                 }
             }
         }
-        .onAppear { openDraftsIfRequested(); askAIConsentOnce(); announceReferralReward() }
+        .onAppear { openDraftsIfRequested(); openAnnouncementDestination(); askAIConsentOnce(); announceReferralReward() }
         // the welcome screen after setup sits over Beranda: the AI question waits until it is gone
         .onReceive(PlusStore.shared.$profileApplied) { ready in
             guard ready, authViewModel.currentUser?.isGuest == false else { return }
@@ -172,6 +173,18 @@ struct DashboardView: View {
     }
 
     /// Tapping the "new drafts" notification: read what was shared, then show Konfirmasi transaksi.
+    /// An announcement was tapped: the tab it names opens. Pages this version does not have yet land on Beranda.
+    private func openAnnouncementDestination() {
+        guard let destination = notificationRouter.pendingDestination else { return }
+        notificationRouter.pendingDestination = nil
+        switch destination {
+        case "transactions": selectedTab = .transactions
+        case "budgets": selectedTab = .budget
+        case "profile", "subscription", "workspace": selectedTab = .profile
+        default: selectedTab = .home
+        }
+    }
+
     private func openDraftsIfRequested() {
         guard notificationRouter.opensDrafts else { return }
         notificationRouter.opensDrafts = false

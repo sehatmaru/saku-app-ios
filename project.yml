@@ -48,6 +48,7 @@ targets:
       - package: GoogleSignIn
         product: GoogleSignInSwift
       - target: SakuuShare
+      - target: SakuuPush
   SakuuTests:
     type: bundle.unit-test
     platform: iOS
@@ -86,6 +87,18 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_FILE: Extensions/Share/Info.plist
         CODE_SIGN_ENTITLEMENTS: Extensions/Share/SakuuShare.entitlements
+        SKIP_INSTALL: YES
+
+  SakuuPush:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Extensions/Push
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.sakuu.app.push
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Extensions/Push/Info.plist
         SKIP_INSTALL: YES
 
 schemes:

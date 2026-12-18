@@ -4,17 +4,18 @@ import UserNotifications
 /// The notification types a person can switch on or off (Profil > Pengaturan > Notifikasi). The choice lives on this
 /// device only. `NotificationManager.add` and the draft notifiers read it before they schedule anything.
 enum NotificationKind: String, CaseIterable, Identifiable {
-    case cardDue, cardLate, subscription, draftNew, draftReminder, investment
+    case cardDue, cardLate, subscription, draftNew, draftReminder, investment, announcements
 
     var id: String { rawValue }
 
     enum Group: CaseIterable {
-        case bills, notes, assets
+        case bills, notes, assets, news
         var title: String {
             switch self {
             case .bills: Lx("Tagihan", en: "Bills")
             case .notes: Lx("Catatan", en: "Notes")
             case .assets: Lx("Aset", en: "Assets")
+            case .news: Lx("Kabar Sakuu", en: "Sakuu news")
             }
         }
         var kinds: [NotificationKind] { NotificationKind.allCases.filter { $0.group == self } }
@@ -25,6 +26,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .cardDue, .cardLate, .subscription: .bills
         case .draftNew, .draftReminder: .notes
         case .investment: .assets
+        case .announcements: .news
         }
     }
 
@@ -36,6 +38,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .draftNew: L("Draf baru masuk")
         case .draftReminder: L("Draf belum disimpan")
         case .investment: L("Nilai investasi")
+        case .announcements: L("Pengumuman")
         }
     }
 
@@ -47,6 +50,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .draftNew: L("Saat Catat otomatis membuat draf")
         case .draftReminder: L("5 jam dan 1 hari setelah draf masuk")
         case .investment: L("Mengingatkan memperbarui nilai")
+        case .announcements: L("Kabar dan pembaruan dari Sakuu")
         }
     }
 
@@ -58,6 +62,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .draftNew: "tray.and.arrow.down"
         case .draftReminder: "bell"
         case .investment: "chart.line.uptrend.xyaxis"
+        case .announcements: "megaphone"
         }
     }
 
@@ -70,6 +75,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .draftNew: "notif_draft_new"
         case .draftReminder: "draft_reminder"
         case .investment: "notif_investment"
+        case .announcements: "notif_announcements"
         }
     }
 
@@ -81,7 +87,7 @@ enum NotificationKind: String, CaseIterable, Identifiable {
         case .subscription: "subscription-"
         case .draftReminder: "draft-reminder-"
         case .investment: NotificationManager.investmentPrefix
-        case .draftNew: nil
+        case .draftNew, .announcements: nil
         }
     }
 
