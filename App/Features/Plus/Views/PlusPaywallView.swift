@@ -21,6 +21,16 @@ enum LegalLinks {
     static var privacy: URL { URL(string: base + (english ? "/en/privacy" : "/privasi"))! }
 }
 
+extension Decimal {
+    /// 179000 is whole; 9.99 is not. Prices keep their cents so a $9.99 price never reads $10.
+    var isWholeNumber: Bool { self == self.rounded(0, .plain) }
+    fileprivate func rounded(_ scale: Int, _ mode: NSDecimalNumber.RoundingMode) -> Decimal {
+        var value = self, result = Decimal()
+        NSDecimalRound(&result, &value, scale, mode)
+        return result
+    }
+}
+
 /// Prices come from the App Store only. nil until the products loaded: nothing here is ever a sample number.
 enum PlusPricing {
     @MainActor static func price(_ plan: PlusPlan) -> String? {
@@ -28,7 +38,7 @@ enum PlusPricing {
         // the paywall's writing: Rp179,000 in English, Rp179.000 in Indonesian
         let locale = Locale(identifier: AppLanguage.code == "en" ? "en_ID" : "id_ID")
         return product.price.formatted(.currency(code: product.priceFormatStyle.currencyCode).presentation(.narrow)
-            .precision(.fractionLength(0)).locale(locale))
+            .precision(.fractionLength(product.price.isWholeNumber ? 0 : 2)).locale(locale))
     }
 }
 
@@ -60,7 +70,7 @@ struct PlusPaywallView: View {
     private func money(_ price: Decimal, _ product: Product) -> String {
         let locale = Locale(identifier: AppLanguage.code == "en" ? "en_ID" : "id_ID")
         return price.formatted(.currency(code: product.priceFormatStyle.currencyCode).presentation(.narrow)
-            .precision(.fractionLength(0)).locale(locale))
+            .precision(.fractionLength(price.isWholeNumber ? 0 : 2)).locale(locale))
     }
     private var yearlyPrice: String? { purchases.products[.yearly].map { money($0.price, $0) } }
     private var monthlyPrice: String? { purchases.products[.monthly].map { money($0.price, $0) } }
