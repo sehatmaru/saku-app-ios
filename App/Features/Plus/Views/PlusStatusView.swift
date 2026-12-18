@@ -33,7 +33,7 @@ struct PlusStatusView: View {
                 // Pro: manage first, then what it has; free and ended see what Pro adds
                 if onPlus { manageButton.stEnter(2) }
                 PlanComparisonTable(proOnly: onPlus).stEnter(3)
-                if !onPlus { restoreRow.stEnter(4) }
+                restoreButton.stEnter(4)
             }
             .padding(.horizontal, 24).padding(.top, 8).padding(.bottom, 40)
             .id(phase)
@@ -129,18 +129,14 @@ struct PlusStatusView: View {
         return Calendar.current.date(byAdding: component, value: phase == .trial ? -7 : -1, to: end)
     }
 
-    private var restoreRow: some View {
-        Button { manageTapped() } label: {
-            HStack(spacing: 14) {
-                Image(systemName: "arrow.clockwise").font(.system(size: 18)).foregroundStyle(Color.appTextSecondary).frame(width: 24)
-                Text(L("Pulihkan pembelian")).font(.app(16)).foregroundStyle(Color.appText)
-                Spacer()
-                Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundStyle(Color.appTextTertiary)
-            }
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+    /// A text button under the benefits, the design system's tertiary action.
+    private var restoreButton: some View {
+        Button { restoreFlow.start(done: {}, say: { failure = $0 }) } label: {
+            Text(L("Pulihkan pembelian")).font(.app(15, weight: .semibold)).foregroundStyle(Color.appPrimary)
+                .frame(maxWidth: .infinity, minHeight: 44)
+                .contentShape(Rectangle())
         }
-        .buttonStyle(RowPressStyle())
+        .buttonStyle(.plain)
     }
 
     // MARK: Actions
@@ -150,7 +146,6 @@ struct PlusStatusView: View {
     }
 
     private func manageTapped() {
-        if onPlus, let subscriptionsURL { openURL(subscriptionsURL); return }
-        restoreFlow.start(done: {}, say: { failure = $0 })
+        if let subscriptionsURL { openURL(subscriptionsURL) }
     }
 }
