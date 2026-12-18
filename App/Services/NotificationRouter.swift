@@ -17,7 +17,12 @@ final class NotificationRouter: NSObject, ObservableObject, UNUserNotificationCe
     /// Where an announcement (Push Manager) asked to land; Dashboard opens it and clears this.
     @Published var pendingDestination: String?
     nonisolated static let announcementCategory = "SAKU_ANNOUNCEMENT"
-    nonisolated static let announcementDestinations: Set<String> = ["home", "transactions", "budgets", "reports", "profile", "subscription", "workspace"]
+    /// A Profil page an announcement asked for; Profil opens it and clears this.
+    @Published var pendingProfilePage: String?
+    nonisolated static let announcementDestinations: Set<String> = [
+        "home", "transactions", "budgets", "reports", "profile", "subscription", "workspace",
+        "paywall", "add_transaction", "wallets", "drafts", "categories", "notifications", "invite", "whats_new",
+    ]
 
     /// The reminder is about a card or wallet of another Workspace: open that one first, so the sheet finds it.
     static func openSpace(_ id: String?) {

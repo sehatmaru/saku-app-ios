@@ -12,6 +12,7 @@ struct DashboardView: View {
     @State private var showsSwitcher = false
     @ObservedObject private var workspaceStore = WorkspaceStore.shared
     @State private var showAddSheet = false
+    @State private var announcementPaywall: PlusReason?
 @StateObject private var tabAvatar = TabAvatarCache()
 @ObservedObject private var draftStore = DraftStore.shared
 @State private var showsAIConsent = false
@@ -59,6 +60,7 @@ struct DashboardView: View {
     var body: some View {
         tabs
         .onChange(of: showAddSheet) { _, isShown in if isShown { Haptics.add() } }
+        .sheet(item: $announcementPaywall) { PlusPaywallView(reason: $0) }
         .tint(.appPrimary)
         .onAppear {
             if !didWelcome {
@@ -177,10 +179,26 @@ struct DashboardView: View {
     private func openAnnouncementDestination() {
         guard let destination = notificationRouter.pendingDestination else { return }
         notificationRouter.pendingDestination = nil
+        let profilePages: Set<String> = ["subscription", "workspace", "categories", "notifications", "invite", "whats_new"]
         switch destination {
         case "transactions": selectedTab = .transactions
         case "budgets": selectedTab = .budget
-        case "profile", "subscription", "workspace": selectedTab = .profile
+        case "profile": selectedTab = .profile
+        case "wallets": openWalletsPage()
+        case "drafts": openDraftsPage()
+        case "add_transaction":
+            if WorkspaceStore.shared.allowsWriting() { showAddSheet = true } else { selectedTab = .home }
+        case "paywall":
+            // a guest cannot buy and a Pro account has nothing to buy: both go to the Langganan page instead
+            if authViewModel.currentUser?.isGuest == true || PlusStore.shared.isPlus {
+                selectedTab = .profile
+                notificationRouter.pendingProfilePage = "subscription"
+            } else {
+                announcementPaywall = .general
+            }
+        case let page where profilePages.contains(page):
+            selectedTab = .profile
+            notificationRouter.pendingProfilePage = page
         default: selectedTab = .home
         }
     }

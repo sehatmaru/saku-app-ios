@@ -71,6 +71,23 @@ struct ProfileView: View {
     /// Bumped by "Tautkan akun" on the notice: a new stack puts Profil back at its top, where the Apple and Google buttons are.
     @State private var stackReset = 0
     @State private var showsAutoRecord = false
+    @State private var announcedPage: AnnouncedPage?
+    @ObservedObject private var notificationRouter = NotificationRouter.shared
+
+    /// The Profil pages an announcement can open (Push Manager destinations).
+    private enum AnnouncedPage: String, Identifiable {
+        case subscription, workspace, categories, notifications, invite, whats_new
+        var id: String { rawValue }
+    }
+
+    /// An announcement asked for one of these pages: Profil goes back to its top first, then pushes it.
+    private func openAnnouncedPage() {
+        guard let name = notificationRouter.pendingProfilePage else { return }
+        notificationRouter.pendingProfilePage = nil
+        guard let page = AnnouncedPage(rawValue: name) else { return }
+        stackReset += 1
+        Task { try? await Task.sleep(for: .milliseconds(400)); announcedPage = page }
+    }
 
     var body: some View {
         NavigationStack {
@@ -151,9 +168,21 @@ struct ProfileView: View {
             .sheet(item: $plusOffer) { PlusPaywallView(reason: $0) }
             .onAppear {
                 viewModel.loadProfile(from: authViewModel.currentUser)
+                openAnnouncedPage()
             }
             .onChange(of: authViewModel.profileLinkRequests) { _, _ in stackReset += 1 }
             .navigationDestination(isPresented: $showsAutoRecord) { AutoRecordView().detailPage() }
+            .navigationDestination(item: $announcedPage) { page in
+                switch page {
+                case .subscription: PlusStatusView().detailPage()
+                case .workspace: WorkspaceListView().detailPage()
+                case .categories: CategoriesView()
+                case .notifications: NotificationSettingsView().detailPage()
+                case .invite: ReferralView().detailPage()
+                case .whats_new: ReleaseHistoryView().detailPage()
+                }
+            }
+            .onChange(of: notificationRouter.pendingProfilePage) { _, _ in openAnnouncedPage() }
             .onReceive(NotificationCenter.default.publisher(for: .openAutoRecord)) { _ in
                 stackReset += 1
                 Task { try? await Task.sleep(for: .milliseconds(400)); showsAutoRecord = true }
