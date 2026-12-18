@@ -64,6 +64,12 @@ extension Category {
 }
 
 extension Array where Element == Category {
+    /// What a picker offers: the shown categories, plus the one already in use even when it is hidden.
+    func offered(by preferences: [CategoryPreference], keeping id: String?) -> [Category] {
+        let lists = arranged(by: preferences)
+        return lists.shown + lists.hidden.filter { $0.id == id }
+    }
+
     /// Splits categories into the ones to offer and the hidden ones, each in the user's order
     /// (custom order first, then by name). Hidden ones still resolve in history.
     func arranged(by preferences: [CategoryPreference]) -> (shown: [Category], hidden: [Category]) {

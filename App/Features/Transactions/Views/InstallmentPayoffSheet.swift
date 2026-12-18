@@ -18,6 +18,7 @@ struct InstallmentPayoffSheet: View {
     @State private var fee = ""
     @State private var category: Category?
     @State private var pickerKind: PickerKind?
+    @State private var preferences: [CategoryPreference] = []
     @State private var isSaving = false
     @State private var errorMessage: String?
 
@@ -83,13 +84,14 @@ struct InstallmentPayoffSheet: View {
             category = category ?? categories.first { $0.systemKey == "expense_bills_subscriptions" }
                 ?? categories.first { $0.type == .expense && $0.name == "Tagihan & Langganan" }
         }
+        .task { preferences = (try? await SupabaseRepository.shared.fetchCategoryPreferences()) ?? preferences }
         .sheet(item: $pickerKind) { kind in
             switch kind {
             case .wallet:
                 WalletPickerSheet(title: L("Dari dompet"), accounts: wallets, selectedId: wallet?.id, mainId: nil, recentIds: [],
                                   onDone: { pickerKind = nil }, onPick: { wallet = $0; pickerKind = nil })
             case .category:
-                CategoryPickerSheet(title: L("Kategori biaya"), categories: categories.filter { $0.type == .expense }, selectedId: category?.id,
+                CategoryPickerSheet(title: L("Kategori biaya"), categories: categories.filter { $0.type == .expense }.offered(by: preferences, keeping: category?.id), selectedId: category?.id,
                                     frequentIds: [], onDone: { pickerKind = nil }, onPick: { category = $0; pickerKind = nil })
             }
         }

@@ -21,9 +21,16 @@ struct DraftFieldSheet: View {
     /// Applies a change to the draft the sheet was opened for.
     let edit: ((inout Draft) -> Void) -> Void
     let close: () -> Void
+    /// Hidden categories stay out of the category sheet.
+    @State private var preferences: [CategoryPreference] = []
+
+    private func offeredCategories(_ type: CategoryType) -> [Category] {
+        categories.filter { $0.type == type && !CategoryCatalog.isSystem($0) }.offered(by: preferences, keeping: draft.categoryId)
+    }
 
     var body: some View {
         content
+            .task { preferences = (try? await SupabaseRepository.shared.fetchCategoryPreferences()) ?? preferences }
             // Kategori, Dompet and Tanggal open half height and drag up to full; Tipe and Nominal fit their content.
             .environment(\.fixedSheetDetents, kind != .type && kind != .amount)
     }
@@ -44,7 +51,7 @@ struct DraftFieldSheet: View {
             }
         case .category:
             let type: CategoryType = draft.kind == .income ? .income : .expense
-            CategoryPickerSheet(title: L("Kategori"), categories: categories.filter { $0.type == type && !CategoryCatalog.isSystem($0) },
+            CategoryPickerSheet(title: L("Kategori"), categories: offeredCategories(type),
                                 selectedId: draft.categoryId, frequentIds: frequentCategoryIds(type), onDone: close) { category in
                 edit { $0.categoryId = category.id }
                 close()
@@ -109,7 +116,7 @@ struct DraftFieldSheet: View {
     }
 
     private func frequentCategoryIds(_ type: CategoryType) -> [String] {
-        let allowed = Set(categories.filter { $0.type == type && !CategoryCatalog.isSystem($0) }.map(\.id))
+        let allowed = Set(offeredCategories(type).map(\.id))
         let kind: Transaction.TransactionType = type == .income ? .income : .expense
         let counts = lastMonth.filter { $0.type == kind }.compactMap(\.categoryId).filter(allowed.contains)
             .reduce(into: [String: Int]()) { $0[$1, default: 0] += 1 }

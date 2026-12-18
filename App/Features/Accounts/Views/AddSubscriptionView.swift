@@ -18,6 +18,7 @@ struct AddSubscriptionView: View {
     @State private var amount = 0
     @State private var nameText = ""
     @State private var selectedCategory: Category?
+    @State private var preferences: [CategoryPreference] = []
     @State private var billingDay: Int
     @State private var bump = false
     @State private var shake: CGFloat = 0
@@ -46,6 +47,8 @@ struct AddSubscriptionView: View {
 
     private var color: Color { account.walletColor }
     private var expenseCategories: [Category] { categories.filter { $0.type == .expense } }
+    /// The category sheet leaves hidden categories out, except the one already chosen.
+    private var offeredCategories: [Category] { expenseCategories.offered(by: preferences, keeping: selectedCategory?.id) }
     private var frequency: CardSubscription.Frequency { existing?.frequency ?? .monthly }
     private var others: [CardSubscription] { subscriptions.filter { $0.id != existing?.id } }
     private var othersMonthly: Double { others.filter(\.isActive).reduce(0) { $0 + $1.monthlyAmount } }
@@ -113,6 +116,7 @@ struct AddSubscriptionView: View {
         .background(Color.appBackground)
         .ignoresSafeArea(.keyboard)
         .onAppear { hasEntered = true; prefill() }
+        .task { preferences = (try? await SupabaseRepository.shared.fetchCategoryPreferences()) ?? preferences }
         .sheet(isPresented: $showCategorySheet) { categorySheet }
         .sheet(isPresented: $showDaySheet) { daySheet }
         .confirmationDialog("Hapus tagihan ini?", isPresented: $showDeleteConfirm, titleVisibility: .visible) {
@@ -460,7 +464,7 @@ struct AddSubscriptionView: View {
             sheetHeader(L("Kategori")) { showCategorySheet = false }
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 0), count: 4), spacing: 18) {
-                    ForEach(expenseCategories) { category in
+                    ForEach(offeredCategories) { category in
                         let isOn = category.id == selectedCategory?.id
                         Button {
                             withAnimation(.easeInOut(duration: 0.22)) { selectedCategory = category }
